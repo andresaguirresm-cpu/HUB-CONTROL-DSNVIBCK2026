@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hub de control · Discover Naviback</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Chakra+Petch:wght@600&family=Orbitron:wght@800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+<style>
+:root{--bg:#090807;--card:rgba(21,17,15,.82);--line:rgba(255,161,120,.08);--tx:#F5F3F2;--mu:#9C9087;--cy:#E67600;--sky:#F88E38;--bl:#F66C3B;--deep:#7A2900;--empty:rgba(255,255,255,.035);--label:270px;--grad:linear-gradient(90deg,#F66C3B,#E67600)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,sans-serif;font-size:13px;font-variant-numeric:tabular-nums}
+body{background:radial-gradient(ellipse 60% 420px at 45% 220px,rgba(230,118,0,.10),transparent 70%),var(--bg);min-height:100vh}
+svg{display:block}
+.rail{position:fixed;left:0;top:0;bottom:0;width:56px;background:rgba(12,10,8,.92);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:14px 0;gap:10px;z-index:20}
+.logo{width:30px;height:30px;border-radius:8px;background:var(--cy);color:#090807;display:grid;place-items:center;font-weight:600;font-size:12px;margin-bottom:14px;box-shadow:0 0 14px rgba(230,118,0,.5)}
+.ib{width:36px;height:36px;border-radius:10px;border:0;background:transparent;color:var(--mu);display:grid;place-items:center;cursor:default;padding:0}
+.ib svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ib.on{background:rgba(230,118,0,.12);color:var(--cy)}
+.ib.on svg{filter:drop-shadow(0 0 6px rgba(230,118,0,.55))}
+.sp{flex:1}
+main{position:relative;margin-left:56px;padding:56px 24px 40px;max-width:1700px}
+.corner{position:absolute;top:10px;right:24px;display:flex;gap:10px;align-items:center;z-index:5}
+.fbar{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
+.flab{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);margin-right:4px}
+.pill{position:relative;display:inline-flex;align-items:center;gap:6px;background:rgba(21,17,15,.9);border:1px solid var(--line);border-radius:10px;padding:0 10px 0 12px;height:36px;font-size:12px;color:var(--mu)}
+.pill select{appearance:none;-webkit-appearance:none;background:transparent;border:0;color:var(--tx);font:inherit;font-size:12px;max-width:190px;padding:8px 16px 8px 0;text-overflow:ellipsis;cursor:pointer}
+.pill select option{background:#15110F;color:var(--tx)}
+.pill:after{content:"▾";position:absolute;right:10px;font-size:10px;color:var(--mu);pointer-events:none}
+.pill select:focus-visible,.search input:focus-visible{outline:1px solid var(--cy);outline-offset:4px}
+.search input{background:rgba(21,17,15,.9);border:1px solid var(--line);border-radius:10px;height:36px;width:220px;padding:0 12px;color:var(--tx);font:inherit;font-size:12px}
+.search input::placeholder{color:var(--mu)}
+.bell{color:var(--mu)}
+.avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--bl),var(--cy));color:#090807;display:grid;place-items:center;font-weight:600;font-size:11px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;margin-bottom:28px}
+.side{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:16px 18px;position:relative}
+.ct{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:500;margin-bottom:12px;gap:12px}
+.ct svg{width:13px;height:13px;fill:none;stroke:var(--mu);stroke-width:1.5}
+.hero{position:relative;overflow:hidden;border-radius:14px;border:1px solid var(--line);background:rgba(11,9,7,.6);min-height:520px}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 5px rgba(230,118,0,.35))}
+.htitle{position:absolute;left:0;right:0;top:20px;text-align:center;pointer-events:none}
+.kick{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:13px;letter-spacing:.42em;text-transform:uppercase;color:#F88E38;padding-left:.42em}
+.htitle h1{margin:8px 0 6px;font-family:Orbitron,sans-serif;font-weight:800;font-size:clamp(40px,4.6vw,64px);letter-spacing:.06em;line-height:1.05;color:#F5F3F2;text-shadow:0 0 18px rgba(230,118,0,.55),0 0 2px rgba(248,142,56,.9)}
+.htitle p{margin:0;color:var(--mu);font-size:12px}
+.side .card:last-child{flex:1}
+.glassbar{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:rgba(21,17,15,.7);border:1px solid var(--line);border-radius:10px;padding:10px 20px;backdrop-filter:blur(12px);font-size:12px;white-space:nowrap}
+.big{font-weight:300;font-size:32px}
+.sub{font-size:11px;color:var(--mu)}
+.gnote{text-align:center;margin:-4px 0 14px;font-size:12px;color:var(--mu)}
+.lin{display:grid;grid-template-columns:1fr auto;gap:4px 8px;font-size:12px;color:var(--mu)}
+.lin b{font-weight:500;color:var(--tx)}
+.bar{height:4px;border-radius:2px;background:rgba(255,255,255,.07);grid-column:1/-1}
+.bar i{display:block;height:100%;border-radius:2px;background:var(--grad);box-shadow:0 0 6px rgba(230,118,0,.5)}
+.pr{display:grid;grid-template-columns:86px 1fr 34px;gap:8px;align-items:center;margin-bottom:10px;font-size:12px}
+.pr b{font-weight:500;text-align:right;color:var(--mu)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:11px;color:var(--mu);margin-bottom:6px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.sw{width:14px;height:14px;border-radius:3px;background:var(--empty)}
+.sw.s-act{background:var(--cy);box-shadow:0 0 8px rgba(230,118,0,.45)}
+.cell.s-act{background:var(--cy)}
+.sw.s-pend,.cell.s-pend{background:rgba(248,142,56,.28)}
+.sw.s-mat,.cell.s-mat{background:transparent;box-shadow:inset 0 0 0 1.5px var(--sky)}
+.hcard{margin-bottom:16px}
+.hhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;font-size:13px;font-weight:500}
+.tbtn{all:unset;cursor:pointer;font-size:11px;color:var(--mu);margin-left:14px}
+.tbtn:hover{color:var(--cy)}.tbtn:focus-visible{outline:1px solid var(--cy);outline-offset:2px}
+.scroll{overflow-x:auto;padding:16px 14px;margin:-16px -14px}.grid{min-width:900px}
+.row{display:grid;grid-template-columns:var(--label) repeat(28,minmax(0,1fr));column-gap:3px;align-items:center;margin-bottom:3px}
+.lab{padding-right:10px;min-width:0}
+.name{font-size:12px;font-weight:400;color:#DDD9D6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pre{color:var(--mu);font-weight:500;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em}
+.row.sub .lab{padding-left:18px;cursor:pointer}
+.row.sub .lab:hover .name{color:#FFFFFF}
+.row.sub .lab:focus-visible{outline:1px solid var(--cy);outline-offset:2px}
+.nodate{color:var(--mu);font-weight:400}
+.months{margin-top:10px;margin-bottom:2px}
+.month{border-left:1px solid var(--line);padding-left:5px;font-size:11px;letter-spacing:.08em;color:var(--mu);font-weight:500}
+.dh{text-align:center;font-size:11px;color:var(--mu);line-height:1.25;padding-bottom:4px}
+.dh b{display:block;font-weight:500;color:var(--tx)}
+.dhrow{border-bottom:1px solid var(--line);margin-bottom:6px}
+.grow{margin-top:8px}
+.gbtn{all:unset;cursor:pointer;display:flex;align-items:baseline;gap:8px;padding:2px 0;font-size:15px;font-weight:600;letter-spacing:.04em;color:#F5F3F2;text-transform:uppercase;white-space:nowrap}
+.gbtn:focus-visible{outline:1px solid var(--cy);outline-offset:3px}
+.chev{display:inline-block;font-size:11px;color:var(--mu);width:10px;transition:transform .12s}
+.gbtn.closed .chev{transform:rotate(-90deg)}
+.gcount{font-size:11px;font-weight:400;color:var(--mu);text-transform:none}
+.empty{font-size:12px;color:var(--mu);padding:14px 0 2px}
+.cell{position:relative;height:20px;border-radius:5px;background:var(--empty)}
+.cell.hit{cursor:pointer}
+.cell.hit:hover,.cell.hit:focus-visible{outline:2px solid var(--tx);outline-offset:1px;position:relative;z-index:2}
+.tip{position:fixed;z-index:50;width:300px;background:rgba(21,17,15,.94);border:1px solid rgba(255,161,120,.16);border-radius:12px;backdrop-filter:blur(12px);padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.5);pointer-events:none;opacity:0;transition:opacity .1s}
+.tip.on{opacity:1}
+.tdate{font-weight:500;font-size:14px;padding-bottom:6px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.tst{font-weight:600;font-size:13px;color:var(--cy);margin-bottom:2px}
+.tmsg{font-size:12px;color:var(--mu);margin-top:6px}
+.thint{font-size:11px;color:var(--mu);margin-top:8px}
+.tl{font-size:12px;padding:2px 0}.tl span{color:var(--mu)}
+.layer{margin-bottom:28px}
+.sechead{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.sechead h2{font-family:Anton,sans-serif;font-weight:400;font-size:36px;letter-spacing:.02em;text-transform:uppercase;color:#F5F3F2;margin:0;line-height:1.1}
+.sechead span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
+.backdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .2s;z-index:60}
+.backdrop.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:380px;max-width:100vw;background:rgba(21,17,15,.96);border-left:1px solid rgba(255,161,120,.16);backdrop-filter:blur(16px);z-index:70;transform:translateX(100%);visibility:hidden;transition:transform .22s,visibility 0s .22s;padding:24px 22px 28px;overflow-y:auto}
+.drawer.on{transform:none;visibility:visible;transition:transform .22s}
+.dclose{position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--mu);font-size:18px;line-height:1;cursor:pointer}
+.dclose:hover{color:var(--tx)}.dclose:focus-visible{outline:1px solid var(--cy);outline-offset:2px}
+.dk{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);margin:6px 36px 8px 0}
+.dt{font-size:24px;font-weight:500;line-height:1.2;margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.dchip{font-size:11px;padding:4px 9px;border-radius:6px;background:rgba(230,118,0,.12);color:var(--sky)}
+.dchip.m{background:rgba(246,108,59,.14);color:#FFB09D}
+.quote{border-left:2px solid var(--cy);padding:4px 0 4px 12px;margin:0 0 16px;font-size:13px;color:#DDD9D6}
+.fact{display:grid;grid-template-columns:120px 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:12px}
+.fact span{color:var(--mu)}.fact b{font-weight:400;color:#DDD9D6}
+.dnote{margin-top:14px;font-size:12px;color:var(--mu);line-height:1.5}
+.hcount{font-size:11px;color:var(--cy);margin-left:4px;min-width:0}
+.lab,.cell{transition:opacity .3s}
+.row.dim .lab,.row.dim .cell{opacity:.28;animation:dimIn .3s ease}
+.pr.dim{opacity:.28;animation:dimIn .3s ease}
+.pr.hlbar span{color:#F5F3F2}
+.pr.hlbar .bar i{box-shadow:0 0 6px #FF9422,0 0 14px rgba(255,148,34,.7)}
+.row.rowhit{position:relative}
+.row.rowhit .lab{position:relative}
+.row.rowhit .lab::before{content:"";position:absolute;left:0;top:2px;bottom:2px;width:2px;border-radius:1px;background:#FFDDBA;box-shadow:0 0 6px rgba(255,221,186,.75)}
+.row.rowhit .name{color:#F5F3F2}
+.row.rowhit::after{content:"";position:absolute;left:var(--label);right:0;top:0;bottom:0;pointer-events:none;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.14) 50%,transparent 58%) no-repeat;background-size:220% 100%;background-position:130% 0;animation:sweep .9s ease-out .15s 1 both}
+.cell.s-act::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:0 0 6px #FF9422,0 0 16px rgba(255,148,34,.75),0 0 32px rgba(230,118,0,.45);opacity:.3;animation:breath 2.4s ease-in-out infinite alternate;animation-delay:calc(var(--i)*85ms)}
+.cell.hl{animation:powerOn .35s both;animation-delay:calc(var(--i)*25ms)}
+.cell.hl.s-act{background:#F4F2F1}
+.cell.hl.s-pend{background:rgba(255,221,186,.75)}
+.cell.hl.s-mat{background:transparent;box-shadow:inset 0 0 0 2px #FFDDBA}
+.cell.hl::after,.cell.hl.s-act::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:0 0 4px #FFFFFF,0 0 12px #FFBF7D,0 0 28px rgba(255,148,34,.9),0 0 48px rgba(230,118,0,.55);opacity:1;transform:none;animation:none}
+.cell.hl::before{content:"";position:absolute;inset:0;border-radius:inherit;border:1.5px solid #FFDDBA;pointer-events:none;opacity:0;animation:ripple 1.8s ease-out infinite;animation-delay:calc(var(--i)*60ms + .4s)}
+@keyframes powerOn{0%{opacity:0}30%{opacity:1}55%{opacity:.6}100%{opacity:1}}
+@keyframes breath{from{opacity:.3;transform:scale(1)}to{opacity:1;transform:scale(1.04)}}
+@keyframes ripple{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.6);opacity:0}}
+@keyframes sweep{from{background-position:130% 0}to{background-position:-30% 0}}
+@keyframes dimIn{from{opacity:1}}
+@media (prefers-reduced-motion:reduce){.cell.hl,.row.dim .lab,.row.dim .cell,.pr.dim{animation:none!important;transition:none}.row.rowhit::after{display:none}.cell.s-act::after{animation:none!important;opacity:.6}.cell.hl::before{display:none}.cell.hl::after,.cell.hl.s-act::after{opacity:1}}
+@media(max-width:1100px){.layout{grid-template-columns:1fr}.hero{min-height:520px}}
+/* ---------- vía pública (014) ---------- */
+.vcard{margin-bottom:10px;--label:270px;color-scheme:dark}
+.vlegs{display:flex;flex-wrap:wrap;gap:6px 36px;margin:0 0 8px}
+.vlegs .legend{margin:0;align-items:center}
+.vlt{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);margin-right:2px}
+.vleg .sw.s-pend{background:var(--pend);border:1px solid var(--pendb)}
+.vleg .sw.s-act{border:1px solid var(--cy)}
+.vleg .sw.s-mat{background:transparent;box-shadow:none;border:1.5px solid var(--sky)}
+.vleg .shp.a{width:16px;height:16px;border-radius:3px;position:relative}
+.vleg .shp.a:after{content:"";position:absolute;inset:3px;background:linear-gradient(rgba(245,243,242,.85),rgba(245,243,242,.85)) center/1.5px 100% no-repeat,linear-gradient(rgba(245,243,242,.85),rgba(245,243,242,.85)) center/100% 1.5px no-repeat}
+.vleg .shp.m{width:10px;height:18px;border-radius:2px}
+.vleg .sw.s-fin{background:transparent;border:1px solid rgba(255,255,255,.35);opacity:.7}
+.vcity .scroll{scrollbar-width:none}
+.vcity .scroll::-webkit-scrollbar{display:none}
+.vcity .gbtn{flex-wrap:wrap}
+.vcity .gcount{flex-basis:100%;padding-left:18px;margin-top:1px}
+.vskip{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;font-size:12px;color:var(--cy)}
+.vskip:focus{position:static;display:inline-block;width:auto;height:auto;margin:0 0 6px;padding:4px 8px;border:1px solid var(--cy);border-radius:6px;background:rgba(21,17,15,.95)}
+.vcard{--pend:rgba(252,181,125,.4);--pendb:rgba(255,202,160,.95)}
+.cell.s-fin{background:rgba(255,255,255,.12)}
+.vleg .shp{display:inline-block;background:var(--pend);border:1px solid var(--pendb)}
+.vleg .shp.v{width:22px;height:12px;border-radius:7px}
+.vleg .shp.h{width:20px;height:14px;border-radius:3px;position:relative}
+.vleg .shp.h:after{content:"";position:absolute;left:50%;top:2px;bottom:2px;width:1.5px;margin-left:-.75px;background:rgba(245,243,242,.85)}
+.vleg .shp.l{width:12px;height:12px;border-radius:50%}
+.vleg .shp.l,.vleg .shp.wl{background:transparent;border:1.5px solid var(--mu)}
+.vleg .shp.wl{width:12px;height:12px;border-radius:50%;outline:1.5px dashed rgba(245,243,242,.6);outline-offset:3px}
+.vleg .shp.w{width:20px;height:14px;border-radius:7px;background:transparent;border:1px dashed rgba(255,221,186,.75)}
+.vleg .shp.c{background:rgba(12,10,8,.92);width:auto;height:auto;padding:2px 6px;border-radius:6px;background:rgba(12,10,8,.92);border:1px solid rgba(248,142,56,.55);font:600 8.5px 'Chakra Petch',sans-serif;letter-spacing:.06em;color:#FFDABF}
+.vsum{font-size:11px;color:var(--mu);padding-left:20px;margin-top:1px}
+.vcity .row.grow{margin-bottom:6px}
+.vcity .lab{overflow:visible}
+.vcity .gbtn{max-width:100%}
+.vbody{margin:4px 0 14px}
+.vbody[hidden]{display:none}
+.vmap{height:460px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#100D0B;position:relative}
+.vmap.leaflet-container{background:#100D0B;font-family:Inter,sans-serif;font-size:12px;outline:none}
+.vmap:focus-visible{outline:1px solid var(--cy);outline-offset:2px}
+.vmap .leaflet-tile-pane{filter:sepia(1) saturate(.5) brightness(.38) contrast(1.25)}
+.vmap .vlabels{opacity:.7}
+.vmap .leaflet-control-attribution{background:rgba(12,10,8,.72);color:#7E7167;font-size:9.5px;padding:1px 6px;border-radius:6px 0 0 0}
+.vmap .leaflet-control-attribution a{color:#978A80;text-decoration:none}
+.vmap .leaflet-bar{border:1px solid var(--line);box-shadow:none}
+.vmap .leaflet-bar a{background:rgba(21,17,15,.92);color:var(--tx);border-bottom:1px solid var(--line)}
+.vmap .leaflet-bar a:hover{background:rgba(230,118,0,.16);color:var(--cy)}
+.vnomap{display:grid;place-items:center;height:100%;color:var(--mu);font-size:12px}
+.vfoot{margin:6px 0 0;padding:0;list-style:none;font-size:11px;color:var(--mu);line-height:1.6}
+.vfoot li:before{content:"–";margin-right:8px}
+.vedit{all:unset;box-sizing:border-box;cursor:pointer;margin-left:auto;font-size:11px;color:var(--mu);border:1px solid var(--line);border-radius:8px;padding:7px 12px;background:rgba(21,17,15,.9)}
+.vedit:hover{color:var(--tx)}
+.vedit:focus-visible{outline:1px solid var(--cy);outline-offset:2px}
+.vedit[aria-pressed="true"]{color:var(--cy);border-color:rgba(230,118,0,.6);box-shadow:0 0 10px rgba(230,118,0,.25)}
+.vpanel{border:1px dashed rgba(248,142,56,.4);border-radius:10px;padding:10px 14px;margin:0 0 12px;font-size:12px;color:var(--mu)}
+.vpanel[hidden]{display:none}
+.vpanel b{color:var(--tx);font-weight:500}
+.vpanel ul{margin:6px 0 10px;padding:0;list-style:none;max-height:120px;overflow:auto}
+.vpanel li{padding:2px 0;font-size:11px}
+.vpanel li span{color:var(--sky)}
+.vexp{all:unset;cursor:pointer;font-size:11px;color:#090807;background:var(--cy);border-radius:7px;padding:6px 12px;font-weight:600}
+.vexp:focus-visible{outline:2px solid var(--tx);outline-offset:2px}
+.vedmode .vmap{border:1px dashed var(--cy)}
+.vrev{all:unset;cursor:pointer;font-size:11px;color:var(--cy);margin-left:8px;text-decoration:underline}
+.vrev:focus-visible{outline:1px solid var(--cy);outline-offset:2px}
+/* pines */
+.pnw{background:none;border:0}
+.pnw:focus-visible{outline:2px solid var(--tx);outline-offset:0}
+.pnw-a:focus-visible,.pnw-m:focus-visible{border-radius:4px}.pnw-v:focus-visible{border-radius:10px}.pnw-h:focus-visible{border-radius:5px}.pnw-l:focus-visible{border-radius:50%}
+.pn{position:absolute;left:50%;top:50%;background:var(--pend);border:1px solid var(--pendb);box-shadow:0 0 0 1px rgba(8,6,5,.55);transform:scale(var(--sc,1));transition:transform .12s,opacity .3s;--ln:rgba(245,243,242,.85)}
+.pnw-v .pn{width:28px;height:16px;margin:-8px 0 0 -14px}
+.pnw-h .pn{width:26px;height:18px;margin:-9px 0 0 -13px}
+.pnw-l .pn{width:16px;height:16px;margin:-8px 0 0 -8px}
+.pnw-a .pn{width:18px;height:18px;margin:-9px 0 0 -9px}
+.pnw-m .pn{width:12px;height:24px;margin:-12px 0 0 -6px}
+.pnw:hover .pn,.pnw:focus-visible .pn{--sc:1.22}
+.pn-a{border-radius:3px}.pn-m{border-radius:2px}.pn-v{border-radius:8px}.pn-h{border-radius:3px}.pn-l{border-radius:50%}
+.pn>i{position:absolute;left:50%;top:2px;bottom:2px;width:1.5px;margin-left:-.75px;background:var(--ln)}
+.pn-a>i{inset:3px;width:auto;margin:0;background:linear-gradient(var(--ln),var(--ln)) center/1.5px 100% no-repeat,linear-gradient(var(--ln),var(--ln)) center/100% 1.5px no-repeat}
+.pn-pend{background:var(--pend);border-color:var(--pendb)}
+.pn-act{background:var(--cy);border-color:var(--cy);--ln:rgba(9,8,7,.6)}
+.pn-mat{background:transparent;border:1.5px solid var(--sky);box-shadow:0 0 0 1px rgba(8,6,5,.55)}
+.pn-hit.pn-mat{background:transparent;border-color:#FFDDBA;border-width:2px}
+.pn-fin{background:transparent;border-color:rgba(255,255,255,.35);opacity:.7;box-shadow:none}
+.pn-act::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;box-shadow:0 0 6px #FF9422,0 0 16px rgba(255,148,34,.75),0 0 32px rgba(230,118,0,.45);opacity:.3;animation:breath 2.4s ease-in-out infinite alternate;animation-delay:calc(var(--i)*85ms)}
+.pn-hit{animation:powerOn .35s both;animation-delay:calc(var(--i)*25ms);border-color:#FFDDBA}
+.pn-hit.pn-act{background:#F4F2F1}
+.pn-hit.pn-pend{background:rgba(255,221,186,.75)}
+.pn-hit::after,.pn-hit.pn-act::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;box-shadow:0 0 4px #FFFFFF,0 0 12px #FFBF7D,0 0 28px rgba(255,148,34,.9),0 0 48px rgba(230,118,0,.55);opacity:1;animation:none}
+.pn-hit.pn-rip::before{content:"";position:absolute;inset:-1px;border-radius:inherit;border:1.5px solid #FFDDBA;pointer-events:none;opacity:0;animation:ripple 1.8s ease-out infinite;animation-delay:calc(var(--i)*60ms + .4s)}
+.pn-off{opacity:.28}
+.pnw.pn-warn::before{content:"";position:absolute;left:50%;top:50%;pointer-events:none;border:1.5px dashed rgba(245,243,242,.6)}
+.pnw-v.pn-warn::before{width:38px;height:26px;margin:-13px 0 0 -19px;border-radius:13px}
+.pnw-h.pn-warn::before{width:36px;height:28px;margin:-14px 0 0 -18px;border-radius:6px}
+.pnw-l.pn-warn::before{width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%}
+.pnw-a.pn-warn::before{width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:6px}
+.pnw-m.pn-warn::before{width:22px;height:34px;margin:-17px 0 0 -11px;border-radius:5px}
+.vedmode .pnw,.vedmode .cbw{cursor:grab}
+/* centros: placeholder de logo (reemplazable via campo logo) con punto en la coordenada real y linea guia */
+.cbw{background:none;border:0;overflow:visible}
+.cd{position:absolute;left:-2px;top:-2px;width:4px;height:4px;border-radius:50%;background:#FFBF7D;box-shadow:0 0 0 1px rgba(8,6,5,.6)}
+.cln{position:absolute;background:rgba(248,142,56,.4)}
+.cln-n{left:0;top:-9px;width:1px;height:9px}.cln-s{left:0;top:0;width:1px;height:9px}.cln-e{left:0;top:0;height:1px;width:10px}.cln-w{left:-10px;top:0;height:1px;width:10px}
+.cb{position:absolute;left:0;top:0;white-space:nowrap;display:flex;align-items:center;justify-content:center;padding:3px 7px;min-height:18px;background:rgba(12,10,8,.92);border:1px solid rgba(248,142,56,.55);border-radius:7px;box-shadow:0 0 8px rgba(230,118,0,.25);font:600 9px/1 'Chakra Petch',sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#FFDABF}
+.cb-n{transform:translate(-50%,calc(-100% - 9px))}.cb-s{transform:translate(-50%,9px)}.cb-e{transform:translate(10px,-50%)}.cb-w{transform:translate(calc(-100% - 10px),-50%)}
+.cb img{display:block;height:16px;width:auto}
+.cbw{transition:opacity .3s}
+.cbw:hover .cb,.cbw:focus-visible .cb{border-color:var(--sky);box-shadow:0 0 12px rgba(248,142,56,.5)}
+.cbw:focus-visible{outline:none}.cbw:focus-visible .cb{outline:2px solid var(--tx);outline-offset:2px}
+.cbw.cb-off{opacity:.3}
+.cbw.pn-warn .cb{border-style:dashed}
+@media (max-width:700px){.vmap{height:380px}.vedit{margin-left:0}}
+@media (prefers-reduced-motion:reduce){.pn-hit,.pn-off{animation:none!important;transition:none}.pn-act::after{animation:none!important;opacity:.6}.pn-hit.pn-rip::before{display:none}.pn-hit::after,.pn-hit.pn-act::after{opacity:1}.pn{transition:none}}
+
+
+/* etiqueta de material de otro equipo (AON/IM) pagado por Medios pagos */
+.tagaon{display:inline-block;margin-left:6px;padding:0 6px;border:1px solid rgba(252,181,125,.45);border-radius:4px;font-size:10px;letter-spacing:.04em;color:#FCB57D;vertical-align:1px;white-space:nowrap}
+/* día enfocado: columna iluminada en todos los heatmaps */
+.cell.dcol{outline:1px solid rgba(255,255,255,.5);outline-offset:1px;z-index:1}
+.cell.dcol.hit{outline:2px solid #FFFFFF;filter:brightness(1.3);box-shadow:0 0 10px rgba(255,255,255,.55)}
+.cell.dcol.s-mat{box-shadow:inset 0 0 0 1.5px #FFFFFF,0 0 10px rgba(255,255,255,.55)}
+.dh.dcol{color:#FFFFFF}.dh.dcol b{color:#FFFFFF;text-shadow:0 0 8px rgba(255,255,255,.8)}
+@media (prefers-reduced-motion:reduce){.cell.dcol.hit{box-shadow:none}}
+.cell.hit.dcol:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+/* destacar / seleccionar en el mapa: anillo, el color sigue diciendo el estado */
+.pn-hit{outline:2px solid #FFFFFF;outline-offset:2px}
+.pn-sel{--sc:1.55;z-index:5}
+/* mapa + panel lateral de locales */
+.vsplit{display:grid;grid-template-columns:290px minmax(0,1fr);gap:10px}
+.vsplit .vside{order:-1}
+.vside{height:460px;overflow-y:auto;border:1px solid rgba(255,161,120,.16);border-radius:12px;background:rgba(21,17,15,.6);padding:8px}
+.vsh{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);padding:4px 6px 8px}
+.vsg+.vsg{margin-top:4px}
+.vst{display:flex;align-items:center;gap:7px;width:100%;background:transparent;border:1px solid transparent;border-radius:8px;color:var(--tx);font:inherit;font-size:13px;padding:7px 8px;cursor:pointer;text-align:left}
+.vst b{margin-left:auto;font-weight:600;color:var(--mu)}
+.vst .chev{display:inline-block;transition:transform .15s;font-size:11px;color:var(--mu)}.vst[aria-expanded="false"] .chev{transform:rotate(-90deg)}
+.vst .shp{display:inline-block;flex:none}
+.vst:hover{background:rgba(248,142,56,.07)}.vst.on{border-color:#FFFFFF;background:rgba(244,242,241,.08)}
+.vst:focus-visible,.vsi:focus-visible{outline:1px solid var(--cy);outline-offset:1px}
+.vsg ul{list-style:none;margin:2px 0 6px;padding:0 0 0 18px}
+.vsi{display:block;width:100%;text-align:left;background:transparent;border:0;border-left:2px solid transparent;color:var(--tx);font:inherit;padding:5px 8px;cursor:pointer;border-radius:0 6px 6px 0}
+.vsi .a{display:block;font-size:12px;line-height:1.3}.vsi .s{display:block;font-size:11px;color:var(--mu);margin-top:1px}
+.vsi:hover{background:rgba(248,142,56,.07)}.vsi.on{border-left-color:#FFFFFF;background:rgba(244,242,241,.1)}
+@media (max-width:900px){.vsplit{grid-template-columns:1fr}.vsplit .vside{order:0;height:auto;max-height:none}}
+.logo.disc{background:radial-gradient(circle at 34% 30%,#FFB27A 0,#FF6000 55%,#C24400 100%);border-radius:50%;box-shadow:0 0 14px rgba(255,96,0,.5)}
+.hempty{padding:26px 8px 18px;color:var(--mu);font-size:13px;text-align:center;letter-spacing:.02em}
+a.ib{cursor:pointer;text-decoration:none}
+.ib:focus-visible{outline:1px solid #E67600;outline-offset:2px}
+#vEdit{display:none!important}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="exp" viewBox="0 0 14 14"><rect x="1" y="1" width="12" height="12" rx="3"/><path d="M8 4h2v2M6 10H4V8"/></symbol>
+<symbol id="i-est" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+<symbol id="i-res" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+<symbol id="i-mat" viewBox="0 0 24 24"><path d="M12 3l9 5v8l-9 5-9-5V8z M3 8l9 5 9-5M12 13v8"/></symbol>
+<symbol id="i-set" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4"/></symbol>
+</defs></svg>
+<aside class="rail">
+<div class="logo disc" role="img" aria-label="Discover"></div>
+<a class="ib on" href="index.html" title="Estado" aria-label="Estado" aria-current="page"><svg><use href="#i-est"/></svg></a>
+<a class="ib" href="resultados.html" title="Resultados" aria-label="Resultados"><svg><use href="#i-res"/></svg></a>
+<button class="ib" title="Próximamente" aria-label="Materiales, próximamente" aria-disabled="true"><svg><use href="#i-mat"/></svg></button>
+<div class="sp"></div>
+<button class="ib" title="Próximamente" aria-label="Ajustes, próximamente" aria-disabled="true"><svg><use href="#i-set"/></svg></button>
+</aside>
+<main>
+<div class="corner"><span class="ib bell"><svg viewBox="0 0 24 24"><use href="#i-bell"/></svg></span><span class="avatar">AA</span></div>
+<section class="layout">
+<div class="hero" id="hero">
+<canvas id="emblem"></canvas>
+<div class="htitle"><div class="kick">Hub de control</div><h1 id="htl" aria-label="Naviback">NAVIBACK</h1><p>Estado del ecosistema · datos al 15/12</p></div>
+<div class="glassbar">Discover Naviback · 8 – 30 dic</div>
+</div>
+<aside class="side">
+<div class="card"><div class="ct">Avance de campaña<svg><use href="#exp"/></svg></div><div id="gauge"></div><div class="gnote" id="gnote"></div><div class="lin" id="elapsed"></div></div>
+<div class="card"><div class="ct">Avance por equipo<svg><use href="#exp"/></svg></div><div id="prog"></div></div>
+</aside>
+</section>
+<div class="fbar"><span class="flab">Destacar</span>
+<label class="pill">Equipo:<select id="fTeam"></select></label>
+<label class="pill">Etapa:<select id="fStage"></select></label>
+<label class="pill">Mensaje:<select id="fMsg"></select></label>
+<label class="pill">Vía pública:<select id="fTipo"></select></label>
+<label class="search"><input id="fQ" type="search" placeholder="Buscar acción…" aria-label="Buscar acción"></label>
+<button class="tbtn" id="clear" type="button">Limpiar</button><span class="hcount" id="hcount" aria-live="polite"></span></div>
+<div class="layer"><div class="sechead"><h2>Aparecer</h2><span>8–27 dic</span></div><section class="card hcard" id="card1"></section></div>
+<div class="layer"><div class="sechead"><h2>Activar</h2><span>8–30 dic</span></div><section class="card hcard" id="card2"></section></div>
+<div class="layer"><div class="sechead"><h2>Hacer volver</h2><span>24–30 dic</span></div><section class="card hcard" id="card4"></section></div>
+<div class="layer" id="viaLayer"><div class="sechead"><h2>Vía pública</h2><span>Pantallas Corporación Favorita</span><button class="vedit" id="vEdit" type="button" aria-pressed="false">Modo edición de ubicaciones</button></div><section class="card vcard" id="card3"></section><ul class="vfoot" id="viaFoot"></ul></div>
+</main>
+<div class="tip" id="tip" role="tooltip"></div>
+<div class="backdrop" id="bd"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" aria-hidden="true"><button class="dclose" id="dClose" type="button" aria-label="Cerrar">×</button><div id="dBody"></div></aside>
+<script>
+const MASTER={"meta":{"version":"naviback-0","mensajes":{"activar_registro":{"valor":"Regístrate en Naviback y tus compras de diciembre pueden regresarte USD 1.000 en Cashback. · CTA Regístrate"}},"claves_mensaje":{"pantalla":{"msg":"activar_registro","msgs":["activar_registro"]}},"notas_pdm":[],"notas_via":["Circuito de pantallas de Corporación Favorita en la capa ACTIVAR: 40 locales (Supermaxi, Megamaxi y Akí) en 2 ciudades, 96 filas del archivo. Una fila puede agrupar varias pantallas (\"X4\", \"son 5 pantallas\").","Se muestran solo Quito y Guayaquil; el archivo del proveedor incluye 58 locales en total."],"ciudades_via":["Quito","Guayaquil"],"tipos_via":{"smx":"Supermaxi","mgx":"Megamaxi","aki":"Akí"},"formas_via":{"smx":"l","mgx":"l","aki":"l"},"leyenda_via":[["l","Local con pantallas · ubicación confirmada"],["wl","Ubicación por validar"]]},"centros":[],"acciones":[{"id":"flow-dv360-aparecer-awareness","equipo":"medios","medio":"DV360","stage":"APARECER","capa":"APARECER","nombre":"DV360 · AWARENESS","short":"DV360 · AWARENESS","kind":"range","fila_flow":10,"id_campana":"57908522","campos":{"start":{"valor":"2026-12-08"},"end":{"valor":"2026-12-23"},"due":{"valor":null},"mensaje":{"valor":"Concepto + mecánica · CTA registro; copy final PENDIENTE"},"estado_activacion":{"valor":"activo"},"estado_material":{"valor":"entregado"}},"detalle":{"valor":{"where":"Base cerrada · Solo Discover (81.211) · DV360","format":"PRE-ROLL · CPM 6.5","material":"Producción Paid Digital","investment":"USD 583,34 bruto · USD 583,34 plataforma (flow RAM OS)","note":"Solo awareness.","blocks":[["ID campaña",["57908522"]]]}}},{"id":"flow-meta-aparecer-aon-pieza-1","equipo":"medios","medio":"Meta Ads","stage":"APARECER","capa":"APARECER","nombre":"META · AON · PIEZA 1","short":"META · AON · PIEZA 1","kind":"range","fila_flow":11,"id_campana":"120253591479190116","campos":{"start":{"valor":"2026-12-08"},"end":{"valor":"2026-12-23"},"due":{"valor":null},"mensaje":{"valor":"Reel oculto tripleta Naviback · copy final PENDIENTE"},"estado_activacion":{"valor":"activo"},"estado_material":{"valor":"entregado"}},"detalle":{"valor":{"where":"Base cerrada · Solo Discover (81.211) · META","format":"STORIES + REELS (FB + IG) · CPV 0.03","material":"Material del equipo AON","investment":"USD 480,00 bruto · USD 417,39 plataforma (flow RAM OS)","note":"Una pieza = una fila. Dark post Instagram; excluir Facebook. Comparte pool Meta AON/IM base USD 1.080.","blocks":[["ID campaña",["120253591479190116"]]]}},"material_equipo":"AON"},{"id":"flow-meta-aparecer-aon-pieza-2","equipo":"medios","medio":"Meta Ads","stage":"APARECER","capa":"APARECER","nombre":"META · AON · PIEZA 2","short":"META · AON · PIEZA 2","kind":"range","fila_flow":12,"id_campana":"120253614328730116","campos":{"start":{"valor":"2026-12-08"},"end":{"valor":"2026-12-23"},"due":{"valor":null},"mensaje":{"valor":"Álbum Facebook ·"},"estado_activacion":{"valor":"activo"},"estado_material":{"valor":"entregado"}},"detalle":{"valor":{"where":"Base cerrada · Solo Discover (81.211) · META","format":"FEED VIDEO (FB + IG) · CPM 0.9","material":"Material del equipo AON","investment":"USD 240,00 bruto · USD 208,70 plataforma (flow RAM OS)","note":"Condicional a que el álbum sea pautable; si no, USD 240 base vuelven al mismo pool Meta AON/IM. Formato RAM OS PENDIENTE porque el catálogo no contiene 'Álbum FB'.","blocks":[["ID campaña",["120253614328730116"]]]}},"material_equipo":"AON"},{"id":"flow-meta-aon-reels","equipo":"medios","medio":"Meta Ads","stage":"APARECER","capa":"APARECER","nombre":"META · AON REELS","short":"META · AON REELS","kind":"range","fila_flow":13,"id_campana":"120253628797870116","campos":{"start":{"valor":"2026-12-08"},"end":{"valor":"2026-12-27"},"due":{"valor":null},"mensaje":{"valor":"-"},"estado_activacion":{"valor":"activo"},"estado_material":{"valor":"entregado"}},"detalle":{"valor":{"where":"Base cerrada · Solo Discover (81.211) · META","format":"STORIES + REELS (FB + IG) · CPV 0.08","material":"Material del equipo AON","investment":"USD 720,00 bruto · USD 626,09 plataforma (flow RAM OS)","note":"Pool TikTok AON base USD 720. Spark Ads si existe código/autorización; si no, In-Feed no Spark. Formato queda PENDIENTE hasta confirmar autorización.","blocks":[["ID campaña",["120253628797870116"]]]}},"material_equipo":"AON"},{"id":"flow-meta-aparecer-im-pieza-4","equipo":"medios","medio":"Meta Ads","stage":"APARECER","capa":"APARECER","nombre":"META · IM · PIEZA 4","short":"META · IM · PIEZA 4","kind":"range","fila_flow":14,"id_campana":"120253647168500116","campos":{"start":{"valor":"2026-12-10"},"end":{"valor":"2026-12-23"},"due":{"valor":null},"mensaje":{"valor":"Reel IM Naviback"},"estado_activacion":{"valor":"activo"},"estado_material":{"valor":"entregado"}},"detalle":{"valor":{"where":"Base cerrada · Solo Discover (81.211) · META","format":"STORIES + REELS (FB + IG) · CPM 0.9","material":"Material del equipo IM","investment":"USD 360,00 bruto · USD 313,04 plataforma (flow RAM OS)","note":"Una pieza = una fila. Solo Meta/Instagram; excluir Facebook. Comparte pool Meta AON/IM base USD 1.080.","blocks":[["ID campaña",["120253647168500116"]]]}},"material_equipo":"IM"},{"id":"flow-meta-saludo-de-navidad-aon","equipo":"medios","medio":"Meta Ads","stage":"HACER VOLVER","capa":"SALUDO DE NAVIDAD","nombre":"META · AON · SALUDO DE NAVIDAD","short":"META · AON · SALUDO DE NAVIDAD","kind":"range","fila_flow":15,"id_campana":null,"campos":{"start":{"valor":"2026-12-24"},"end":{"valor":"2026-12-25"},"due":{"valor":null},"mensaje":{"valor":"Saludo de Navidad · Reel Meta/Instagram · copy final PENDIENTE"},"estado_activacion":{"valor":"pendiente"},"estado_material":{"valor":"pendiente"}},"detalle":{"valor":{"where":"Base cerrada · Solo Discover (81.211) · META","format":"STORIES + REELS (FB + IG) · CPM 0.9","material":"Material del equipo AON","investment":"USD 300,00 bruto · USD 260,87 plataforma (flow RAM OS)","note":"Nueva etapa Saludo de Navidad. Reel entregado por AON y amplificado con Paid únicamente el 24 y 25 de diciembre. Una pieza = una fila; no entra a la matriz de producción Paid Digital. USD 300 base transferidos desde Meta ACTIVAR; el total Digital no cambia. Comparte el pool Meta AON/IM.","blocks":[["ID campaña",["pendiente"]]]}},"material_equipo":"AON"},{"id":"flow-meta-activar-registro","equipo":"medios","medio":"Meta Ads","stage":"ACTIVAR","capa":"ACTIVAR","nombre":"META · REGISTRO","short":"META · REGISTRO","kind":"range","fila_flow":16,"id_campana":"120253591035420116","campos":{"start":{"valor":"2026-12-08"},"end":{"valor":"2026-12-30"},"due":{"valor":null},"mensaje":{"valor":"Regístrate, compra con Discover y acumula USD 200 · copy final PENDIENTE"},"estado_activacion":{"valor":"activo"},"estado_material":{"valor":"entregado"}},"detalle":{"valor":{"where":"Base cerrada · Solo Discover (81.211) · META","format":"FEED IMAGE (FB + IG) · CPA 3","material":"Producción Paid Digital","investment":"USD 20.898,33 bruto · USD 18.172,46 plataforma (flow RAM OS)","note":"Pool Meta performance después de transferir USD 300 al Saludo de Navidad. Formatos exactos PENDIENTE; estrategia menciona estáticos/dinámicos. CPA USD 3,00 es estimación de planeación aprobada y trazable a la especificación/contexto; NO es benchmark gobernado. Landing, thank-you y evento homologado PENDIENTE.","blocks":[["ID campaña",["120253591035420116"]]]}}},{"id":"flow-google-activar-registro","equipo":"medios","medio":"Google Ads","stage":"ACTIVAR","capa":"ACTIVAR","nombre":"GOOGLE · REGISTRO","short":"GOOGLE · REGISTRO","kind":"range","fila_flow":17,"id_campana":"24619609679","campos":{"start":{"valor":"2026-12-08"},"end":{"valor":"2026-12-23"},"due":{"valor":null},"mensaje":{"valor":"Regístrate, compra con Discover y acumula USD 200 · copy final PENDIENTE"},"estado_activacion":{"valor":"activo"},"estado_material":{"valor":"entregado"}},"detalle":{"valor":{"where":"Base cerrada · Solo Discover (81.211) · GOOGLE","format":"DEMAND GEN — IMAGE · CPA 3.5","material":"Producción Paid Digital","investment":"USD 9.085,00 bruto · USD 8.652,38 plataforma (flow RAM OS)","note":"Customer Match; expansión/Auto-Apply OFF y control diario. Formato exacto PENDIENTE entre Demand Gen image/video. CPA USD 3,50 es estimación de planeación aprobada y trazable a la especificación/contexto; NO es benchmark gobernado. Landing, thank-you y evento homologado PENDIENTE.","blocks":[["ID campaña",["24619609679"]]]}}},{"id":"flow-meta-hacer-volver-urgencia","equipo":"medios","medio":"Meta Ads","stage":"HACER VOLVER","capa":"HACER VOLVER","nombre":"META · URGENCIA","short":"META · URGENCIA","kind":"range","fila_flow":18,"id_campana":null,"campos":{"start":{"valor":"2026-12-26"},"end":{"valor":"2026-12-30"},"due":{"valor":null},"mensaje":{"valor":"Urgencia de registro antes del cierre · copy final PENDIENTE"},"estado_activacion":{"valor":"pendiente"},"estado_material":{"valor":"pendiente"}},"detalle":{"valor":{"where":"Base cerrada · Solo Discover (81.211) · META","format":"FEED IMAGE (FB + IG) · CPA 3","material":"Producción Paid Digital","investment":"USD 3.208,33 bruto · USD 2.789,85 plataforma (flow RAM OS)","note":"Continuidad del pool Meta con cambio de piezas/mensaje. Formatos exactos PENDIENTE. CPA USD 3,00 es estimación de planeación aprobada; NO es benchmark gobernado. Landing, thank-you y evento homologado PENDIENTE.","blocks":[["ID campaña",["pendiente"]]]}}},{"id":"flow-google-hacer-volver-urgencia","equipo":"medios","medio":"Google Ads","stage":"HACER VOLVER","capa":"HACER VOLVER","nombre":"GOOGLE · URGENCIA","short":"GOOGLE · URGENCIA","kind":"range","fila_flow":19,"id_campana":null,"campos":{"start":{"valor":"2026-12-26"},"end":{"valor":"2026-12-30"},"due":{"valor":null},"mensaje":{"valor":"Urgencia de registro antes del cierre · copy final PENDIENTE"},"estado_activacion":{"valor":"pendiente"},"estado_material":{"valor":"pendiente"}},"detalle":{"valor":{"where":"Base cerrada · Solo Discover (81.211) · GOOGLE","format":"DEMAND GEN — IMAGE · CPA 3.5","material":"Producción Paid Digital","investment":"USD 1.375,00 bruto · USD 1.309,52 plataforma (flow RAM OS)","note":"Continuidad Customer Match con cambio de piezas/mensaje; expansión/Auto-Apply OFF. Formato exacto PENDIENTE. CPA USD 3,50 es estimación de planeación aprobada; NO es benchmark gobernado. Landing, thank-you y evento homologado PENDIENTE.","blocks":[["ID campaña",["pendiente"]]]}}}],"puntos_via_publica":[{"id":"fav-smx-guayaquil-villa-club","tipo":"smx","ciudad":"Guayaquil","centro":null,"stages":["ACTIVAR"],"fuera_pdm":false,"local":"Supermaxi Villa Club","formatos":[{"canal":"Canal N.º 1 · Deli","formato":"Pantallas horizontales","fila":"SMX GYE VILLA CLUB X4 DELI","ref":"TOTAL!D17"},{"canal":"Canal N.º 2 · Entrada","formato":"Videowall 1x2 con pantallas horizontales","fila":"SMX GYE VILLA CLUB X2P","ref":"TOTAL!D96"}],"inv":"Incluida en el circuito (USD 8.500 con fee, por confirmar)","due_txt":" · 2 días hábiles antes de salir (pantallas piden 2–3 días)","fuente_txt":"Fuente: circuito de pantallas de Corporación Favorita. La ubicación del pin sale de buscar el local en OpenStreetMap y no es un dato del proveedor. Una fila del archivo puede agrupar varias pantallas.","nota":"","campos":{"direccion":{"valor":null},"proveedor":{"valor":"Corporación Favorita"},"medida":{"valor":null},"start":{"valor":"2026-12-07"},"end":{"valor":"2026-12-23"},"due":{"valor":"2026-12-03"},"mensaje":{"valor":"pantalla"},"lat":{"valor":-2.133632},"lng":{"valor":-79.902773},"conf":{"valor":"media"},"query_used":{"valor":"Villa Club, Guayaquil, Ecuador"},"estado_activacion":{"valor":"pendiente"},"estado_material":{"valor":"pendiente"}}},{"id":"fav-smx-guayaquil-plaza-batan","tipo":"smx","ciudad":"Guayaquil","centro":null,"stages":["ACTIVAR"],"fuera_pdm":false,"local":"Supermaxi Plaza Batan","formatos":[{"canal":"Canal N.º 1 · Deli","formato":"Pantallas horizontales","fila":"SMX GYE PLAZA BATAN X4 DELI","ref":"TOTAL!D18"},{"canal":"Canal N.º 2 · Entrada","formato":"Videowall 1x2 con pantallas horizontales","fila":"SMX GYE PLAZA BATAN X2P CAJAS 4K","ref":"TOTAL!D97"},{"canal":"Canal N.º 2 · Entrada","formato":"Videowall 1x2 con pantallas horizontales","fila":"SMX GYE PLAZA BATAN X2P INGRESO","ref":"TOTAL!D98"},{"canal":"Canal N.º 3 · Maxipets","formato":"Totem / vertical","fila":"SMX GYE PLAZA BATAN MAXIPETS P","ref":"TOTAL!D179"}],"inv":"Incluida en el circuito (USD 8.500 con fee, por confirmar)","due_txt":" · 2 días hábiles antes de salir (pantallas piden 2–3 días)","fuente_txt":"Fuente: circuito de pantallas de Corporación Favorita. La ubicación del pin sale de buscar el local en OpenStreetMap y no es un dato del proveedor. Una fila del archivo puede agrupar varias pantallas.","nota":"","campos":{"direccion":{"valor":null},"proveedor":{"valor":"Corporación Favorita"},"medida":{"valor":null},"start":{"valor":"2026-12-07"},"end":{"valor":"2026-12-23"},"due":{"valor":"2026-12-03"},"mensaje":{"valor":"pantalla"},"lat":{"valor":-2.190057},"lng":{"valor":-79.886867},"conf":{"valor":"baja"},"query_used":{"valor":"Guayaquil, Ecuador"},"estado_activacion":{"valor":"pendiente"},"estado_material":{"valor":"pendiente"}}},{"id":"fav-smx-guayaquil-via-a-la-costa","tipo":"smx","ciudad":"Guayaquil","centro":null,"stages":["ACTIVAR"],"fuera_pdm":false,"local":"Supermaxi Via a La Costa","formatos":[{"canal":"Canal N.º 1 · Deli","formato":"Pantallas horizontales","fila":"SMX GYE VIA A LA COSTA DELI X4","ref":"TOTAL!D19"},{"canal":"Canal N.º 2 · Entrada","formato":"Videowall 1x2 con pantallas horizontales","fila":"SMX GYE VIA A LA COSTA X2P","ref":"TOTAL!D99"}],"inv":"Incluida en el circuito (USD 8.500 con fee, por confirmar)","due_txt":" · 2 días hábiles antes de salir (pantallas piden 2–3 días)","fuente_txt":"Fuente: circuito de pantallas de Corporación Favorita. La ubicación del pin sale de buscar el local en OpenStreetMap y no es un dato del proveedor. Una fila del archivo puede agrupar varias pantallas.","nota":"","campos":{"direccion":{"valor":null},"proveedor":{"valor":"Corporación Favorita"},"medida":{"valor":null},"start":{"valor":"2026-12-07"},"end":{"valor":"2026-12-23"},"due":{"valor":"2026-12-03"},"mensaje":{"valor":"pantalla"},"lat":{"valor":-2.189981},"lng":{"valor":-80.046509},"conf":{"valor":"media"},"query_used":{"valor":"Via a La Costa, Guayaquil, Ecuador"},"estado_activacion":{"valor":"pendiente"},"estado_material":{"valor":"pendiente"}}},{"id":"fav-smx-guayaquil-alban-borja","tipo":"smx","ciudad":"Guayaquil","centro":null,"stages":["ACTIVAR"],"fuera_pdm":false,"local":"Supermaxi Alban Borja","formatos":[{"canal":"Canal N.º 1 · Deli","formato":"Pantallas horizontales","fila":"SMX GYE ALBAN BORJA DELI X4","ref":"TOTAL!D20"},{"canal":"Canal N.º 2 · Entrada","formato":"Videowall 1x2 con pantallas horizontales","fila":"SMX GYE ALBAN BORJA X2P INGRESO","ref":"TOTAL!D100"}],"inv":"Incluida en el circuito (USD 8.500 con fee, por confirmar)","due_txt":" · 2 días hábiles antes de salir (pantallas piden 2–3 días)","fuente_txt":"Fuente: circuito de pantallas de Corporación Favorita. La ubicación del pin sale de buscar el local en OpenStreetMap y no es un dato del proveedor. Una fila del archivo puede agrupar varias pantallas.","nota":"","campos":{"direccion":{"valor":null},"proveedor":{"valor":"Corporación Favorita"},"medida":{"valor":null},"start":{"valor":"2026-12-07"},"end":{"valor":"2026-12-23"},"due":{"valor":"2026-12-03"},"mensaje":{"valor":"pantalla"},"lat":{"valor":-2.168693},"lng":{"valor":-79.916651},"conf":{"valor":"media"},"query_used":{"valor":"Alban Borja, Guayaquil, Ecuador"},"estado_activacion":{"valor":"pendiente"},"estado_material":{"valor":"pendiente"}}},{"id":"fav-mgx-guayaquil-mall-del-sur","tipo":"mgx","ciudad":"Guayaquil","centro":null,"stages":["ACTIVAR"],"fuera_pdm":false,"local":"Megamaxi Mall del Sur","formatos":[{"canal":"Canal N.º 1 · Deli","formato":"Pantallas horizontales","fila":"MGX GYE MALL DEL SUR DELI X4 (7 pantallas)","ref":"TOTAL!D21"},{"canal":"Canal N.º 3 · Maxipets","formato":"Totem / vertical","fila":"MGX GYE MALL DEL SUR MAXIPETS P","ref":"TOTAL!D178"},{"canal":"Canal N.º 4 · Diversos","formato":"Tecnología","fila":"MGX GYE MALL DEL SUR X2L 2X1 TECNOLOGIA","ref":"TOTAL!D260"}],"inv":"Incluida en el circuito (USD 8.500 con fee, por confirmar)","due_txt":" · 2 días hábiles antes de salir (pantallas piden 2–3 días)","fuente_txt":"Fuente: circuito de pantallas de Corporación Favorita. La ubicación del pin sale de buscar el local en OpenStreetMap y no es un dato del proveedor. Una fila del archivo puede agrupar varias pantallas.","nota":"","campos":{"direccion":{"valor":null},"proveedor":{"valor":"Corporación Favorita"},"medida":{"valor":null},"start":{"valor":"2026-12-07"},"end":{"valor":"2026-12-23"},"due":{"valor":"2026-12-03"},"mensaje":{"valor":"pantalla"},"lat":{"valor":-2.229784},"lng":{"valor":-79.898078},"conf":{"valor":"alta"},"query_used":{"valor":"Megamaxi Mall del Sur, Guayaquil, Ecuador"},"estado_activacion":{"valor":"pendiente"},"estado_material":{"valor":"pendiente"}}},{"id":"fav-smx-guayaquil-ciudad-celeste","tipo":"smx","ciudad":"Guayaquil","centro":null,"stages":["ACTIVAR"],"fuera_pdm":false,"local":"Supermaxi Ciudad Celeste","formatos":[{"canal":"Canal N.º 1 · Deli","formato":"Pantallas horizontales","fila":"SMX GYE CIUDAD CELESTE DELI X4","ref":"TOTAL!D22"},{"canal":"Canal N.º 2 · Entrada","formato":"Videowall 1x2 con pantallas horizontales","fila":"SMX GYE CIUDAD CELESTE X2P","ref":"TOTAL!D101"}],"inv":"Incluida en el circuito (USD 8.500 con fee, por confirmar)","due_txt":" · 2 días hábiles antes de salir (pantallas piden 2–3 días)","fuente_txt":"Fuente: circuito de pantallas de Corporación Favorita. La ubicación del pin sale de buscar el local en OpenStreetMap y no es un dato del proveedor. Una fila del archivo puede agrupar varias pantallas.","nota":"","campos":{"direccion":{"valor":null},"proveedor":{"valor":"Corporación Favorita"},"medida":{"valor":null},"start":{"valor":"2026-12-07"},"end":{"valor":"2026-12-23"},"due":{"valor":"2026-12-03"},"mensaje":{"valor":"pantalla"},"lat":{"valor":-2.190057},"lng":{"valor":-79.886867},"conf":{"valor":"baja"},"query_used":{"valor":"Guayaquil, Ecuador"},"estado_activacion":{"valor":"pendiente"},"estado_material":{"valor":"pendiente"}}},{"id":"fav-smx-guayaquil-urdesa","tipo":"smx","ciudad":"Guayaquil","centro":null,"stages":["ACTIVAR"],"fuera_pdm":false,"local":"Supermaxi Urdesa","formatos":[{"canal":"Canal N.º 1 · Deli","formato":"Pantallas horizontales","fila":"SMX GYE URDESA DELI X4","ref":"TOTAL!D23"},{"canal":"Canal N.º 2 · Entrada","formato":"Videowall 1x2 con pantallas horizontales","fila":"SMX GYE URDESA X2P 4K","ref":"TOTAL!D102"}],"inv":"Incluida en el circuito (USD 8.500 con fee, por confirmar)","due_txt":" · 2 días hábiles antes de salir (pantallas piden 2–3 días)","fuente_txt":"Fuente: circuito de pantallas de Corporación Favorita. La ubicación del pin sale de buscar el local en OpenStreetMap y no es un dato del proveedor. Una fila del archivo puede agrupar varias pantallas.","nota":"","campos":{"direccion":{"valor":null},"proveedor":{"valor":"Corporación Favorita"},"medida":{"valor":null},"start":{"valor":"2026-12-07"},"end":{"valor":"2026-12-23"},"due":{"valor":"2026-12-03"},"mensaje":{"valor":"pantalla"},"lat":{"valor":-2.170532},"lng":{"valor":-79.906071},"conf":{"valor":"alta"},"query_used":{"valor":"Supermaxi Urdesa, Guayaquil, Ecuador"},"estado_activacion":{"valor":"pendiente"},"estado_material":{"valor":"pendiente"}}},{"id":"fav-mgx-guayaquil-mall-del-norte","tipo":"mgx","ciudad":"Guayaquil","centro":null,"stages":["ACTIVAR"],"fuera_pdm":false,"local":"Megamaxi Mall del Norte","formatos":[{"canal":"Canal N.º 1 · Deli","formato":"Pantallas horizontales","fila":"MGX GYE MALL DEL NORTE DELI X4","ref":"TOTAL!D24"},{"canal":"Canal N.º 3 · Maxipets","formato":"Totem / vertical","fila":"MGX GYE MALL DEL NORTE MAXIPETS P","ref":"TOTAL!D176"},{"canal":"Canal N.º 4 · Diversos","formato":"Ropa","fila":"MGX GYE MALL DEL NORTE MODA","ref":"TOTAL!D240"}],"inv":"Incluida en el circuito (USD 8.500 con fee, por confirmar)","due_txt":" · 2 días hábiles antes de salir (pantallas piden 2–3 días)","fuente_txt":"Fuente: circuito de pantallas de Corporación Favorita. La ubicación del pin sale de buscar el local en OpenStreetMap y no es un dato del proveedor. Una fila del archivo puede agrupar varias pantallas.","nota":"","campos":{"direccion":{"valor":null},"proveedor":{"valor":"Corporación Favorita"},"medida":{"valor":null},"start":{"valor":"2026-12-07"},"end":{"valor":"2026-12-23"},"due":{"valor":"2026-12-03"},"mensaje":{"valor":"pantalla"},"lat":{"valor":-2.155512},"lng":{"valor":-79.891557},"conf":{"valor":"alta"},"query_used":{"valor":"Megamaxi Mall del Norte, Guayaquil, Ecuador"},"estado_activacion":{"valor":"pendiente"},"estado_material":{"valor":"pendiente"}}},{"id":"fav-smx-quito-tumbaco-chiviqui","tipo":"smx","ciudad":"Quito","centro":null,"stages":["ACTIVAR"],"fuera_pdm":false,"local":"Supermaxi Tumbaco Chiviqui","formatos":[{"canal":"Canal N.º 1 · Deli","formato":"Pantallas horizontales","fila":"SMX UIO TUMBACO CHIVIQUI CERAMICA DELI 1 L webOS","ref":"TOTAL!D33"},{"canal":"Canal N.º 1 · Deli","formato":"Pantallas horizontales","fila":"SMX UIO TUMBACO CHIVIQUI CERAMICA DELI 2 LD webOS","ref":"TOTAL!D34"},{"canal":"Canal N.º 1 · Deli","formato":"Pantallas horizontales","fila":"SMX UIO TUMBACO CHIVIQUI CERAMICA DELI 3 LD webOS","ref":"TOTAL!D35"},{"canal":"Canal N.º 1 · Deli","formato":"Pantallas horizontales","fila":"SMX UIO TUMBACO CHIVIQUI CERAMICA DELI 4 LD webOS","ref":"TOTAL!D36"},{"canal":"Canal N.º 2 · Entrada","formato":"Videowall 1x2 con pantallas horizontales","fila":"SMX UIO TUMBACO CHIVIQUI DELI VWX2P","ref":"TOTAL!D110"},{"canal":"Canal N.º 3 · Maxipets","formato":"Totem / vertical","fila":"SMX UIO TUMBACO CHIVIQUI MAXIPETS PT","ref":"TOTAL!D197"},{"canal":"Canal N.º 4 · Diversos","formato":"Perfumería","fila":"SMX UIO TUMBACO CHIVIQUI PERFUMERIA L1 - maquillaje","ref":"TOTAL!D220"},{"canal":"Canal N.º 4 · Diversos","formato":"Perfumería","fila":"SMX UIO TUMBACO CHIVIQUI PERFUMERIA L2","ref":"TOTAL!D221"},{"canal":"Canal N.º 4 · Diversos","formato":"Perfumería","fila":"SMX UIO TUMBACO CHIVIQUI PERFUMERIA L3","ref":"TOTAL!D222"},{"canal":"Canal N.º 4 · Diversos","formato":"Perfumería","fila":"SMX UIO TUMBACO CHIVIQUI PERFUMERIA L4","ref":"TOTAL!D223"},{"canal":"Canal N.º 4 · Diversos","formato":"Perfumería","fila":"SMX UIO TUMBACO CHIVIQUI PERFUMERIA L5","ref":"TOTAL!D224"}],"inv":"Incluida en el circuito (USD 8.500 con fee, por confirmar)","due_txt":" · 2 días hábiles antes de salir (pantallas piden 2–3 días)","fuente_txt":"Fuente: circuito de pantallas de Corporación Favorita. La ubicación del pin sale de buscar el local en OpenStreetMap y no es un dato del proveedor. Una fila del archivo puede agrupar varias pantallas.","nota":"","campos":{"direccion":{"valor":null},"proveedor":{"valor":"Corporación Favorita"},"medida":{"valor":null},"start":{"valor":"2026-12-07"},"end":{"valor":"2026-12-23"},"due":{"valor":"2026-12-03"},"mensaje":{"valor":"pantalla"},"lat":{"valor":-0.224734},"lng":{"valor":-78.375798},"conf":{"valor":"media"},"query_used":{"valor":"Tumbaco Chiviqui, Quito, Ecuador"},"estado_activacion":{"valor":"pendiente"},"estado_material":{"valor":"pendiente"}}},{"id":"fav-smx-quito-guajalo","tipo":"smx","ciudad":"Quito","centro":null,"stages":["ACTIVAR"],"fuera_pdm":false,"local":"Supermaxi Guajalo","formatos":[{"canal":"Canal N.º 1 · Deli","formato":"Pantallas horizontales","fila":"SMX UIO GUAJALO DELI X4","ref":"TOTAL!D37"},{"canal":"Canal N.º 2 · Entrada","formato":"Videowall 1x2 con pantallas horizontales","fila":"SMX UIO GUAJALO VW X2P","ref":"TOTAL!D111"},{"canal":"Canal N.º 3 · Maxipets","formato":"Totem / vertical","fila":"SMX UIO GUAJALO MAXIPETS P","ref":"TOTAL!D195"}],"inv":"Incluida en el circuito (USD 8.500 con fee, por confirmar)","due_txt":" · 2 días hábiles antes de salir (pantallas piden 2–3 días)","fuente_txt":"Fuente: circuito de pantallas de Corporación Favorita. La ubicación del pin sale de buscar el local en OpenStreetMap y no es un dato del proveedor. Una fila del archivo puede agrupar varias pantallas.","nota":"","campos":{"direccion":{"valor":null},"proveedor":{"valor":"Corporación Favorita"},"medida":{"valor":null},"start":{"valor":"2026-12-07"},"end":{"valor":"2026-12-23"},"due":{"valor":"2026-12-03"},"mensaje":{"valor":"pantalla"},"lat":{"valor":-0.291134},"lng":{"valor":-78.536151},"conf":{"valor":"media"},"query_used":{"valor":"Guajalo, Quito, Ecuador"},"estado_activacion":{"valor":"pendiente"},"estado_material":{"valor":"pendiente"}}},{"id":"fav-smx-quito-quicentro-norte","tipo":"smx","ciudad":"Quito","centro":null,"stages":["ACTIVAR"],"fuera_pdm":false,"local":"Supermaxi Quicentro Norte","formatos":[{"canal":"Canal N.º 1 · Deli","formato":"Pantallas horizontales","fila":"SMX UIO QUICENTRO NORTE DELI X4","ref":"TOTAL!D38"},{"canal":"Canal N.º 2 · Entrada","formato":"Videowall 1x2 con pantallas horizontales","fila":"SMX UIO QUICENTRO NORTE X2P","ref":"TOTAL!D112"}],"inv":"Incluida en el circuito (USD 8.500 con fee, por confirmar)","due_txt":" · 2 días hábiles antes de salir (pantallas piden 2–3 días)","fuente_txt":"Fuente: circuito de pantallas de Corporación Favorita. La ubicación del pin sale de buscar el local en OpenStreetMap y no es un dato del proveedor. Una fila del archivo puede agrupar varias pantallas.","nota":"","campos":{"direccion":{"valor":null},"proveedor":{"valor":"Corporación Favorita"},"medida":{"valor":null},"start":{"valor":"2026-12-07"},"end":{"valor":"2026-12-23"},"due":{"valor":"2026-12-03"},"mensaje":{"valor":"pantalla"},"lat":{"valor":-0.220164},"lng":{"valor":-78.512327},"conf":{"valor":"baja"},"query_used":{"valor":"Quito, Ecuador"},"estado_activacion":{"valor":"pendiente"},"estado_material":{"valor":"pendiente"}}},{"id":"fav-smx-quito-mall-el-jardin","tipo":"smx","ciudad":"Quito","centro":null,"stages":["ACTIVAR"],"fuera_pdm":false,"local":"Supermaxi Mall El Jardin","formatos":[{"canal":"Canal N.º 1 · Deli","formato":"Pantallas horizontales","fila":"SMX UIO MALL EL JARDIN DELI X4 (son 3 pantallas)","ref":"TOTAL!D39"},{"canal":"Canal N.º 2 · Entrada","formato":"Videowall 1x2 con pantallas horizontales","fila":"SMX UIO MALL EL JARDIN X2P 4K","ref":"TOTAL!D113"},{"canal":"Canal N.º 3 · Maxipets","formato":"Totem / vertical","fila":"SMX UIO MALL EL JARDIN MAXIPETS P","ref":"TOTAL!D196"}],"inv":"Incluida en el circuito (USD 8.500 con fee, por confirmar)","due_txt":" · 2 días hábiles antes de salir (pantallas piden 2–3 días)","fuente_txt":"Fuente: circuito de pantallas de Corporación Favorita. La ubicación del pin sale de buscar el local en OpenStreetMap y no es un dato del proveedor. Una fila del archivo puede agrupar varias pantallas.","nota":"","campos":{"direccion":{"valor":null},"proveedor":{"valor":"Corporación Favorita"},"medida":{"valor":null},"start":{"valor":"2026-12-07"},"end":{"valor":"2026-12-23"},"due":{"valor":"2026-12-03"},"mensaje":{"valor":"pantalla"},"lat":{"valor":-0.19019},"lng":{"valor":-78.487031},"conf":{"valor":"media"},"query_used":{"valor":"Mall El Jardin, Quito, Ecuador"},"estado_activacion":{"valor":"pendiente"},"estado_material":{"valor":"pendiente"}}},{"id":"fav-smx-quito-parque-ingles-san-carlos","tipo":"smx","ciudad":"Quito","centro":null,"stages":["ACTIVAR"],"fuera_pdm":false,"local":"Supermaxi Parque Ingles · San Carlos","formatos":[{"canal":"Canal N.º 1 · Deli","formato":"Pantallas horizontales","fila":"SMX UIO PARQUE INGLES - SAN CARLOS DELI X4","ref":"TOTAL!D40"},{"canal":"Canal N.º 2 · Entrada","formato":"Videowall 1x2 con pantallas horizontales","fila":"SMX UIO PARQUE INGLES - SAN CARLOS X2P","ref":"TOTAL!D114"}],"inv":"Incluida en el circuito (USD 8.500 con fee, por confirmar)","due_txt":" · 2 días hábiles antes de salir (pantallas piden 2–3 días)","fuente_txt":"Fuente: circuito de pantallas de Corporación Favorita. La ubicación del pin sale de buscar el local en OpenStreetMap y no es un dato del proveedor. Una fila del archivo puede agrupar varias pantallas.","nota":"","campos":{"direccion":{"valor":null},"proveedor":{"valor":"Corporación Favorita"},"medida":{"valor":null},"start":{"valor":"2026-12-07"},"end":{"valor":"2026-12-23"},"due":{"valor":"2026-12-03"},"mensaje":{"valor":"pantalla"},"lat":{"valor":-0.132456},"lng":{"valor":-78.499441},"conf":{"valor":"media"},"query_used":{"valor":"Parque Ingles · San Carlos, Quito, Ecuador"},"estado_activacion":{"valor":"pendiente"},"estado_material":{"valor":"pendiente"}}},{"id":"fav-smx-quito-real-audiencia","tipo":"smx","ciudad":"Quito","centro":null,"stages":["ACTIVAR"],"fuera_pdm":false,"local":"Supermaxi Real Audiencia","formatos":[{"canal":"Canal N.º 1 · Deli","formato":"Pantallas horizontales","fila":"SMX UIO REAL AUDIENCIA DELI X4","ref":"TOTAL!D41"},{"canal":"Canal N.º 2 · Entrada","formato":"Pantalla vertical / totem","fila":"SMX UIO REAL AUDIENCIA TOTEM PT","ref":"TOTAL!D155"}],"inv":"Incluida en el circuito (USD 8.500 con fee, por confirmar)","due_txt":" · 2 días hábiles antes de salir (pantallas piden 2–3 días)","fuente_txt":"Fuente: circuito de pantallas de Corporación Favorita. La ubicación del pin sale de buscar el local en OpenStreetMap y no es un dato del proveedor. Una fila del archivo puede agrupar varias pantallas.","nota":"","campos":{"direccion":{"valor":null},"proveedor":{"valor":"Corporación Favorita"},"medida":{"valor":null},"start":{"valor":"2026-12-07"},"end":{"valor":"2026-12-23"},"due":{"valor":"2026-12-03"},"mensaje":{"valor":"pantalla"},"lat":{"valor":-0.110593},"lng":{"valor":-78.482311},"conf":{"valor":"alta"},"query_used":{"valor":"Supermaxi Real Audiencia, Quito, Ecuador"},"estado_activacion":{"valor":"pendiente"},"estado_material":{"valor":"pendiente"}}},{"id":"fav-smx-quito-plaza-norte","tipo":"smx","ciudad":"Quito","centro":null,"stages":["ACTIVAR"],"fuera_pdm":false,"local":"Supermaxi Plaza Norte","formatos":[{"canal":"Canal N.º 1 · Deli","formato":"Pantallas horizontales","fila":"SMX UIO PLAZA NORTE DELI X4","ref":"TOTAL!D42"},{"canal":"Canal N.º 2 · Entrada","formato":"Videowall 1x2 con pantallas horizontales","fila":"SMX UIO PLAZA NORTE X2P","ref":"TOTAL!D115"}],"inv":"Incluida en el circuito (USD 8.500 con fee, por confirmar)","due_txt":" · 2 días hábiles antes de salir (pantallas piden 2–3 días)","fuente_txt":"Fuente: circuito de pantallas de Corporación Favorita. La ubicación del pin sale de buscar el local en OpenStreetMap y no es un dato del proveedor. Una fila del archivo puede agrupar varias pantallas.","nota":"","campos":{"direccion":{"valor":null},"proveedor":{"valor":"Corporación Favorita"},"medida":{"valor":null},"start":{"valor":"2026-12-07"},"end":{"valor":"2026-12-23"},"due":{"valor":"2026-12-03"},"mensaje":{"valor":"pantalla"},"lat":{"valor":-0.131709},"lng":{"valor":-78.482093},"conf":{"valor":"media"},"query_used":{"valor":"Plaza Norte, Quito, Ecuador"},"estado_activacion":{"valor":"pendiente"},"estado_material":{"valor":"pendiente"}}},{"id":"fav-smx-quito-san-gabriel","tipo":"smx","ciudad":"Quito","centro":null,"stages":["ACTIVAR"],"fuera_pdm":false,"local":"Supermaxi San Gabriel","formatos":[{"canal":"Canal N.º 1 · Deli","formato":"Pantallas horizontales","fila":"SMX UIO SAN GABRIEL X4 DELI","ref":"TOTAL!D43"},{"canal":"Canal N.º 2 · Entrada","formato":"Videowall 1x2 con pantallas horizontales","fila":"SMX UIO SAN GABRIEL X2P","ref":"TOTAL!D116"}],"inv":"Incluida en el circuito (USD 8.500 con fee, por confirmar)","due_txt":" · 2 días hábiles antes de salir (pantallas piden 2–3 días)","fuente_txt":"Fuente: circuito de pantallas de Corporación Favorita. La ubicación del pin sale de buscar el local en OpenStreetMap y no es un dato del proveedor. Una fila del archivo puede agrupar varias pantallas.","nota":"","campos":{"direccion":{"valor":null},"proveedor":{"valor":"Corporación Favorita"},"medida":{"valor":null},"start":{"valor":"2026-12-07"},"end":{"valor":"2026-12-23"},"due":{"valor":"2026-12-03"},"mensaje":{"valor":"pantalla"},"lat":{"valor":-0.292569},"lng":{"valor":-78.455891},"conf":{"valor":"alta"},"query_used":{"valor":"Supermaxi San Gabriel, Quito, Ecuador"},"estado_activacion":{"valor":"pendiente"},"estado_material":{"valor":"pendiente"}}},{"id":"fav-smx-quito-pomasqui","tipo":"smx","ciudad":"Quito","centro":null,"stages":["ACTIVAR"],"fuera_pdm":false,"local":"Supermaxi Pomasqui","formatos":[{"canal":"Canal N.º 1 · Deli","formato":"Pantallas horizontales","fila":"SMX UIO POMASQUI DELI X4L","ref":"TOTAL!D44"},{"canal":"Canal N.º 2 · Entrada","formato":"Videowall 1x2 con pantallas horizontales","fila":"SMX UIO POMASQUI ENTRADA X2P 4K","ref":"TOTAL!D117"}],"inv":"Incluida en el circuito (USD 8.500 con fee, por confirmar)","due_txt":" · 2 días hábiles antes de salir (pantallas piden 2–3 días)","fuente_txt":"Fuente: circuito de pantallas de Corporación Favorita. La ubicación del pin sale de buscar el local en OpenStreetMap y no es un dato del proveedor. Una fila del archivo puede agrupar varias pantallas.","nota":"","campos":{"direccion":{"valor":null},"proveedor":{"valor":"Corporación Favorita"},"medida":{"valor":null},"start":{"valor":"2026-12-07"},"end":{"valor":"2026-12-23"},"due":{"valor":"2026-12-03"},"mensaje":{"valor":"pantalla"},"lat":{"valor":-0.051196},"lng":{"valor":-78.45567},"conf":{"valor":"alta"},"query_used":{"valor":"Supermaxi Pomasqui, Quito, Ecuador"},"estado_activacion":{"valor":"pendiente"},"estado_material":{"valor":"pendiente"}}},{"id":"fav-smx-quito-carcelen","tipo":"smx","ciudad":"Quito","centro":null,"stages":["ACTIVAR"],"fuera_pdm":false,"local":"Supermaxi Carcelen","formatos":[{"canal":"Canal N.º 1 · Deli","formato":"Pantallas horizontales","fila":"SMX UIO CARCELEN X4 DELI","ref":"TOTAL!D45"},{"canal":"Canal N.º 2 · Entrada","formato":"Videowall 1x2 con pantallas horizontales","fila":"SMX UIO CARCELEN X2P 4K FIRE","ref":"TOTAL!D118"}],"inv":"Incluida en el circuito (USD 8.500 con fee, por confirmar)","due_txt":" · 2 días hábiles antes de salir (pantallas piden 2–3 días)","fuente_txt":"Fuente: circuito de pantallas de Corporación Favorita. La ubicación del pin sale de buscar el local en OpenStreetMap y no es un dato del proveedor. Una fila del archivo puede agrupar varias pantallas.","nota":"","campos":{"direccion":{"valor":null},"proveedor":{"valor":"Corporación Favorita"},"medida":{"valor":null},"start":{"valor":"2026-12-07"},"end":{"valor":"2026-12-23"},"due":{"valor":"2026-12-03"},"mensaje":{"valor":"pantalla"},"lat":{"valor":-0.09132},"lng":{"valor":-78.474514},"conf":{"valor":"alta"},"query_used":{"valor":"Supermaxi Carcelen, Quito, Ecuador"},"estado_activacion":{"valor":"pendiente"},"estado_material":{"valor":"pendiente"}}},{"id":"fav-mgx-quito-el-portal","tipo":"mgx","ciudad":"Quito","centro":null,"stages":["ACTIVAR"],"fuera_pdm":false,"local":"Megamaxi El Portal","formatos":[{"canal":"Canal N.º 1 · Deli","formato":"Pantallas horizontales","fila":"MGX UIO EL PORTAL DELI X4L","ref":"TOTAL!D46"},{"canal":"Canal N.º 3 · Maxipets","formato":"Totem / vertical","fila":"MGX UIO EL PORTAL MAXIPETS P","ref":"TOTAL!D188"},{"canal":"Canal N.º 4 · Diversos","formato":"Ropa","fila":"MGX UIO EL PORTAL MODA DEPORTES 1 L","ref":"TOTAL!D235"},{"canal":"Canal N.º 4 · Diversos","formato":"Ropa","fila":"MGX UIO EL PORTAL MODA DEPORTES 2 L","ref":"TOTAL!D237"},{"canal":"Canal N.º 4 · Diversos","formato":"Ropa","fila":"MGX UIO EL PORTAL MODA DAMAS L","ref":"TOTAL!D238"},{"canal":"Canal N.º 4 · Diversos","formato":"Tecnología","fila":"MGX UIO EL PORTAL AUDIO Y VIDEO X2L","ref":"TOTAL!D264"}],"inv":"Incluida en el circuito (USD 8.500 con fee, por confirmar)","due_txt":" · 2 días hábiles antes de salir (pantallas piden 2–3 días)","fuente_txt":"Fuente: circuito de pantallas de Corporación Favorita. La ubicación del pin sale de buscar el local en OpenStreetMap y no es un dato del proveedor. Una fila del archivo puede agrupar varias pantallas.","nota":"","campos":{"direccion":{"valor":null},"proveedor":{"valor":"Corporación Favorita"},"medida":{"valor":null},"start":{"valor":"2026-12-07"},"end":{"valor":"2026-12-23"},"due":{"valor":"2026-12-03"},"mensaje":{"valor":"pantalla"},"lat":{"valor":-0.167873},"lng":{"valor":-78.484595},"conf":{"valor":"media"},"query_used":{"valor":"El Portal, Quito, Ecuador"},"estado_activacion":{"valor":"pendiente"},"estado_material":{"valor":"pendiente"}}},{"id":"fav-mgx-quito-6-diciembre","tipo":"mgx","ciudad":"Quito","centro":null,"stages":["ACTIVAR"],"fuera_pdm":false,"local":"Megamaxi 6 Diciembre","formatos":[{"canal":"Canal N.º 1 · Deli","formato":"Pantallas horizontales","fila":"MGX UIO 6 DICIEMBRE DELI X4","ref":"TOTAL!D47"},{"canal":"Canal N.º 3 · Maxipets","formato":"Totem / vertical","fila":"MGX UIO 6 DICIEMBRE MAXIPETS P","ref":"TOTAL!D185"},{"canal":"Canal N.º 4 · Diversos","formato":"Ropa","fila":"MGX UIO 6 DICIEMBRE MODA L","ref":"TOTAL!D234"},{"canal":"Canal N.º 4 · Diversos","formato":"Cafetería","fila":"MGX UIO 6 DICIEMBRE CAFETERIA X3L","ref":"TOTAL!D252"}],"inv":"Incluida en el circuito (USD 8.500 con fee, por confirmar)","due_txt":" · 2 días hábiles antes de salir (pantallas piden 2–3 días)","fuente_txt":"Fuente: circuito de pantallas de Corporación Favorita. La ubicación del pin sale de buscar el local en OpenStreetMap y no es un dato del proveedor. Una fila del archivo puede agrupar varias pantallas.","nota":"","campos":{"direccion":{"valor":null},"proveedor":{"valor":"Corporación Favorita"},"medida":{"valor":null},"start":{"valor":"2026-12-07"},"end":{"valor":"2026-12-23"},"due":{"valor":"2026-12-03"},"mensaje":{"valor":"pantalla"},"lat":{"valor":-0.180351},"lng":{"valor":-78.477474},"conf":{"valor":"alta"},"query_used":{"valor":"Megamaxi 6 Diciembre, Quito, Ecuador"},"estado_activacion":{"valor":"pendiente"},"estado_material":{"valor":"pendiente"}}},{"id":"fav-smx-quito-granda-centeno","tipo":"smx","ciudad":"Quito","centro":null,"stages":["ACTIVAR"],"fuera_pdm":false,"local":"Supermaxi Granda Centeno","formatos":[{"canal":"Canal N.º 1 · Deli","formato":"Pantallas horizontales","fila":"SMX UIO GRANDA CENTENO DELI X4L","ref":"TOTAL!D48"},{"canal":"Canal N.º 2 · Entrada","formato":"Videowall 1x2 con pantallas horizontales","fila":"SMX UIO GRANDA CENTENO X2P 4k","ref":"TOTAL!D119"},{"canal":"Canal N.º 3 · Maxipets","formato":"Totem / vertical","fila":"SMX UIO GRANDA CENTENO MAXIPETS P","ref":"TOTAL!D194"}],"inv":"Incluida en el circuito (USD 8.500 con fee, por confirmar)","due_txt":" · 2 días hábiles antes de salir (pantallas piden 2–3 días)","fuente_txt":"Fuente: circuito de pantallas de Corporación Favorita. La ubicación del pin sale de buscar el local en OpenStreetMap y no es un dato del proveedor. Una fila del archivo puede agrupar varias pantallas.","nota":"","campos":{"direccion":{"valor":null},"proveedor":{"valor":"Corporación Favorita"},"medida":{"valor":null},"start":{"valor":"2026-12-07"},"end":{"valor":"2026-12-23"},"due":{"valor":"2026-12-03"},"mensaje":{"valor":"pantalla"},"lat":{"valor":-0.171287},"lng":{"valor":-78.491018},"conf":{"valor":"alta"},"query_used":{"valor":"Supermaxi Granda Centeno, Quito, Ecuador"},"estado_activacion":{"valor":"pendiente"},"estado_material":{"valor":"pendiente"}}},{"id":"fav-smx-quito-cci","tipo":"smx","ciudad":"Quito","centro":null,"stages":["ACTIVAR"],"fuera_pdm":false,"local":"Supermaxi CCI","formatos":[{"canal":"Canal N.º 1 · Deli","formato":"Pantallas horizontales","fila":"SMX UIO CCI VW X4 (5 PANTALLAS)","ref":"TOTAL!D49"},{"canal":"Canal N.º 2 · Entrada","formato":"Videowall 3x1 con pantallas horizontales","fila":"SMX UIO CCI VWX3L","ref":"TOTAL!D131"}],"inv":"Incluida en el circuito (USD 8.500 con fee, por confirmar)","due_txt":" · 2 días hábiles antes de salir (pantallas piden 2–3 días)","fuente_txt":"Fuente: circuito de pantallas de Corporación Favorita. La ubicación del pin sale de buscar el local en OpenStreetMap y no es un dato del proveedor. Una fila del archivo puede agrupar varias pantallas.","nota":"","campos":{"direccion":{"valor":null},"proveedor":{"valor":"Corporación Favorita"},"medida":{"valor":null},"start":{"valor":"2026-12-07"},"end":{"valor":"2026-12-23"},"due":{"valor":"2026-12-03"},"mensaje":{"valor":"pantalla"},"lat":{"valor":-0.176621},"lng":{"valor":-78.484776},"conf":{"valor":"media"},"query_used":{"valor":"CCI, Quito, Ecuador"},"estado_activacion":{"valor":"pendiente"},"estado_material":{"valor":"pendiente"}}},{"id":"fav-mgx-guayaquil-city-mall","tipo":"mgx","ciudad":"Guayaquil","centro":null,"stages":["ACTIVAR"],"fuera_pdm":false,"local":"Megamaxi City Mall","formatos":[{"canal":"Canal N.º 1 · Deli","formato":"Pantallas verticales","fila":"MGX GYE CITY MALL DELI P","ref":"TOTAL!D61"},{"canal":"Canal N.º 2 · Entrada","formato":"Pantalla vertical / totem","fila":"MGX GYE CITY MALL ENTRADA P","ref":"TOTAL!D142"}],"inv":"Incluida en el circuito (USD 8.500 con fee, por confirmar)","due_txt":" · 2 días hábiles antes de salir (pantallas piden 2–3 días)","fuente_txt":"Fuente: circuito de pantallas de Corporación Favorita. La ubicación del pin sale de buscar el local en OpenStreetMap y no es un dato del proveedor. Una fila del archivo puede agrupar varias pantallas.","nota":"","campos":{"direccion":{"valor":null},"proveedor":{"valor":"Corporación Favorita"},"medida":{"valor":null},"start":{"valor":"2026-12-07"},"end":{"valor":"2026-12-23"},"due":{"valor":"2026-12-03"},"mensaje":{"valor":"pantalla"},"lat":{"valor":-2.141674},"lng":{"valor":-79.909437},"conf":{"valor":"alta"},"query_used":{"valor":"Megamaxi City Mall, Guayaquil, Ecuador"},"estado_activacion":{"valor":"pendiente"},"estado_material":{"valor":"pendiente"}}},{"id":"fav-smx-guayaquil-la-joya","tipo":"smx","ciudad":"Guayaquil","centro":null,"stages":["ACTIVAR"],"fuera_pdm":false,"local":"Supermaxi La Joya","formatos":[{"canal":"Canal N.º 1 · Deli","formato":"Pantallas verticales","fila":"SMX GYE LA JOYA DELI PT","ref":"TOTAL!D62"},{"canal":"Canal N.º 2 · Entrada","formato":"Pantalla vertical / totem","fila":"SMX GYE LA JOYA TOTEM","ref":"TOTAL!D144"}],"inv":"Incluida en el circuito (USD 8.500 con fee, por confirmar)","due_txt":" · 2 días hábiles antes de salir (pantallas piden 2–3 días)","fuente_txt":"Fuente: circuito de pantallas de Corporación Favorita. La ubicación del pin sale de buscar el local en OpenStreetMap y no es un dato del proveedor. Una fila del archivo puede agrupar varias pantallas.","nota":"","campos":{"direccion":{"valor":null},"proveedor":{"valor":"Corporación Favorita"},"medida":{"valor":null},"start":{"valor":"2026-12-07"},"end":{"valor":"2026-12-23"},"due":{"valor":"2026-12-03"},"mensaje":{"valor":"pantalla"},"lat":{"valor":-2.049677},"lng":{"valor":-79.914429},"conf":{"valor":"alta"},"query_used":{"valor":"Supermaxi La Joya, Guayaquil, Ecuador"},"estado_activacion":{"valor":"pendiente"},"estado_material":{"valor":"pendiente"}}},{"id":"fav-smx-guayaquil-ciudad-colon","tipo":"smx","ciudad":"Guayaquil","centro":null,"stages":["ACTIVAR"],"fuera_pdm":false,"local":"Supermaxi Ciudad Colon","formatos":[{"canal":"Canal N.º 1 · Deli","formato":"Pantallas verticales","fila":"SMX GYE CIUDAD COLON DELI P","ref":"TOTAL!D63"},{"canal":"Canal N.º 2 · Entrada","formato":"Pantalla vertical / totem","fila":"SMX GYE CIUDAD COLON P ENTRADA","ref":"TOTAL!D143"}],"inv":"Incluida en el circuito (USD 8.500 con fee, por confirmar)","due_txt":" · 2 días hábiles antes de salir (pantallas piden 2–3 días)","fuente_txt":"Fuente: circuito de pantallas de Corporación Favorita. La ubicación del pin sale de buscar el local en OpenStreetMap y no es un dato del proveedor. Una fila del archivo puede agrupar varias pantallas.","nota":"","campos":{"direccion":{"valor":null},"proveedor":{"valor":"Corporación Favorita"},"medida":{"valor":null},"start":{"valor":"2026-12-07"},"end":{"valor":"2026-12-23"},"due":{"valor":"2026-12-03"},"mensaje":{"valor":"pantalla"},"lat":{"valor":-2.152276},"lng":{"valor":-79.905517},"conf":{"valor":"alta"},"query_used":{"valor":"Supermaxi Ciudad Colon, Guayaquil, Ecuador"},"estado_activacion":{"valor":"pendiente"},"estado_material":{"valor":"pendiente"}}},{"id":"fav-smx-guayaquil-garzota","tipo":"smx","ciudad":"Guayaquil","centro":null,"stages":["ACTIVAR"],"fuera_pdm":false,"local":"Supermaxi Garzota","formatos":[{"canal":"Canal N.º 1 · Deli","formato":"Pantallas verticales","fila":"SMX GYE GARZOTA DELI P","ref":"TOTAL!D64"},{"canal":"Canal N.º 2 · Entrada","formato":"Pantalla vertical / totem","fila":"SMX GYE GARZOTA INGRESO P","ref":"TOTAL!D145"}],"inv":"Incluida en el circuito (USD 8.500 con fee, por confirmar)","due_txt":" · 2 días hábiles antes de salir (pantallas piden 2–3 días)","fuente_txt":"Fuente: circuito de pantallas de Corporación Favorita. La ubicación del pin sale de buscar el local en OpenStreetMap y no es un dato del proveedor. Una fila del archivo puede agrupar varias pantallas.","nota":"","campos":{"direccion":{"valor":null},"proveedor":{"valor":"Corporación Favorita"},"medida":{"valor":null},"start":{"valor":"2026-12-07"},"end":{"valor":"2026-12-23"},"due":{"valor":"2026-12-03"},"mensaje":{"valor":"pantalla"},"lat":{"valor":-2.145395},"lng":{"valor":-79.895776},"conf":{"valor":"alta"},"query_used":{"valor":"Supermaxi Garzota, Guayaquil, Ecuador"},"estado_activacion":{"valor":"pendiente"},"estado_material":{"valor":"pendiente"}}},{"id":"fav-mgx-guayaquil-village-plaza","tipo":"mgx","ciudad":"Guayaquil","centro":null,"stages":["ACTIVAR"],"fuera_pdm":false,"local":"Megamaxi Village Plaza","formatos":[{"canal":"Canal N.º 1 · Deli","formato":"Pantallas verticales","fila":"MGX GYE VILLAGE PLAZA DELI P","ref":"TOTAL!D65"},{"canal":"Canal N.º 2 · Entrada","formato":"Pantalla vertical / totem","fila":"MGX GYE VILLAGE PLAZA P ENTRADA","ref":"TOTAL!D146"}],"inv":"Incluida en el circuito (USD 8.500 con fee, por confirmar)","due_txt":" · 2 días hábiles antes de salir (pantallas piden 2–3 días)","fuente_txt":"Fuente: circuito de pantallas de Corporación Favorita. La ubicación del pin sale de buscar el local en OpenStreetMap y no es un dato del proveedor. Una fila del archivo puede agrupar varias pantallas.","nota":"","campos":{"direccion":{"valor":null},"proveedor":{"valor":"Corporación Favorita"},"medida":{"valor":null},"start":{"valor":"2026-12-07"},"end":{"valor":"2026-12-23"},"due":{"valor":"2026-12-03"},"mensaje":{"valor":"pantalla"},"lat":{"valor":-2.140244},"lng":{"valor":-79.864061},"conf":{"valor":"media"},"query_used":{"valor":"Village Plaza, Guayaquil, Ecuador"},"estado_activacion":{"valor":"pendiente"},"estado_material":{"valor":"pendiente"}}},{"id":"fav-mgx-guayaquil-mall-del-sol","tipo":"mgx","ciudad":"Guayaquil","centro":null,"stages":["ACTIVAR"],"fuera_pdm":false,"local":"Megamaxi Mall del Sol","formatos":[{"canal":"Canal N.º 1 · Deli","formato":"Pantallas verticales","fila":"MGX GYE MALL DEL SOL DELI P","ref":"TOTAL!D66"},{"canal":"Canal N.º 2 · Entrada","formato":"Pantalla vertical / totem","fila":"MGX GYE MALL DEL SOL P TOTEM ENTRADA","ref":"TOTAL!D147"},{"canal":"Canal N.º 3 · Maxipets","formato":"Totem / vertical","fila":"MGX GYE MALL DEL SOL MAXIPETS PT","ref":"TOTAL!D177"},{"canal":"Canal N.º 4 · Diversos","formato":"Cafetería","fila":"MGX GYE MALL DEL SOL CAFETERIA X3L","ref":"TOTAL!D250"}],"inv":"Incluida en el circuito (USD 8.500 con fee, por confirmar)","due_txt":" · 2 días hábiles antes de salir (pantallas piden 2–3 días)","fuente_txt":"Fuente: circuito de pantallas de Corporación Favorita. La ubicación del pin sale de buscar el local en OpenStreetMap y no es un dato del proveedor. Una fila del archivo puede agrupar varias pantallas.","nota":"","campos":{"direccion":{"valor":null},"proveedor":{"valor":"Corporación Favorita"},"medida":{"valor":null},"start":{"valor":"2026-12-07"},"end":{"valor":"2026-12-23"},"due":{"valor":"2026-12-03"},"mensaje":{"valor":"pantalla"},"lat":{"valor":-2.155512},"lng":{"valor":-79.891557},"conf":{"valor":"alta"},"query_used":{"valor":"Megamaxi Mall del Sol, Guayaquil, Ecuador"},"estado_activacion":{"valor":"pendiente"},"estado_material":{"valor":"pendiente"}}},{"id":"fav-mgx-quito-scala","tipo":"mgx","ciudad":"Quito","centro":null,"stages":["ACTIVAR"],"fuera_pdm":false,"local":"Megamaxi Scala","formatos":[{"canal":"Canal N.º 1 · Deli","formato":"Pantallas verticales","fila":"MGX UIO SCALA P DELI","ref":"TOTAL!D73"},{"canal":"Canal N.º 3 · Maxipets","formato":"Totem / vertical","fila":"MGX UIO SCALA MAXIPETS PT","ref":"TOTAL!D191"}],"inv":"Incluida en el circuito (USD 8.500 con fee, por confirmar)","due_txt":" · 2 días hábiles antes de salir (pantallas piden 2–3 días)","fuente_txt":"Fuente: circuito de pantallas de Corporación Favorita. La ubicación del pin sale de buscar el local en OpenStreetMap y no es un dato del proveedor. Una fila del archivo puede agrupar varias pantallas.","nota":"","campos":{"direccion":{"valor":null},"proveedor":{"valor":"Corporación Favorita"},"medida":{"valor":null},"start":{"valor":"2026-12-07"},"end":{"valor":"2026-12-23"},"due":{"valor":"2026-12-03"},"mensaje":{"valor":"pantalla"},"lat":{"valor":-0.206892},"lng":{"valor":-78.425911},"conf":{"valor":"media"},"query_used":{"valor":"Scala, Quito, Ecuador"},"estado_activacion":{"valor":"pendiente"},"estado_material":{"valor":"pendiente"}}},{"id":"fav-smx-quito-america","tipo":"smx","ciudad":"Quito","centro":null,"stages":["ACTIVAR"],"fuera_pdm":false,"local":"Supermaxi America","formatos":[{"canal":"Canal N.º 1 · Deli","formato":"Pantallas verticales","fila":"SMX UIO AMERICA P","ref":"TOTAL!D74"}],"inv":"Incluida en el circuito (USD 8.500 con fee, por confirmar)","due_txt":" · 2 días hábiles antes de salir (pantallas piden 2–3 días)","fuente_txt":"Fuente: circuito de pantallas de Corporación Favorita. La ubicación del pin sale de buscar el local en OpenStreetMap y no es un dato del proveedor. Una fila del archivo puede agrupar varias pantallas.","nota":"","campos":{"direccion":{"valor":null},"proveedor":{"valor":"Corporación Favorita"},"medida":{"valor":null},"start":{"valor":"2026-12-07"},"end":{"valor":"2026-12-23"},"due":{"valor":"2026-12-03"},"mensaje":{"valor":"pantalla"},"lat":{"valor":-0.220164},"lng":{"valor":-78.512327},"conf":{"valor":"baja"},"query_used":{"valor":"Quito, Ecuador"},"estado_activacion":{"valor":"pendiente"},"estado_material":{"valor":"pendiente"}}},{"id":"fav-smx-quito-atahualpa","tipo":"smx","ciudad":"Quito","centro":null,"stages":["ACTIVAR"],"fuera_pdm":false,"local":"Supermaxi Atahualpa","formatos":[{"canal":"Canal N.º 1 · Deli","formato":"Pantallas verticales","fila":"SMX UIO ATAHUALPA DELI PT","ref":"TOTAL!D75"},{"canal":"Canal N.º 2 · Entrada","formato":"Pantalla vertical / totem","fila":"SMX UIO ATAHUALPA TOTEM INGRESO P","ref":"TOTAL!D153"}],"inv":"Incluida en el circuito (USD 8.500 con fee, por confirmar)","due_txt":" · 2 días hábiles antes de salir (pantallas piden 2–3 días)","fuente_txt":"Fuente: circuito de pantallas de Corporación Favorita. La ubicación del pin sale de buscar el local en OpenStreetMap y no es un dato del proveedor. Una fila del archivo puede agrupar varias pantallas.","nota":"","campos":{"direccion":{"valor":null},"proveedor":{"valor":"Corporación Favorita"},"medida":{"valor":null},"start":{"valor":"2026-12-07"},"end":{"valor":"2026-12-23"},"due":{"valor":"2026-12-03"},"mensaje":{"valor":"pantalla"},"lat":{"valor":-0.220164},"lng":{"valor":-78.512327},"conf":{"valor":"baja"},"query_used":{"valor":"Quito, Ecuador"},"estado_activacion":{"valor":"pendiente"},"estado_material":{"valor":"pendiente"}}},{"id":"fav-smx-quito-eloy-alfaro","tipo":"smx","ciudad":"Quito","centro":null,"stages":["ACTIVAR"],"fuera_pdm":false,"local":"Supermaxi Eloy Alfaro","formatos":[{"canal":"Canal N.º 1 · Deli","formato":"Pantallas verticales","fila":"SMX UIO ELOY ALFARO P DELI","ref":"TOTAL!D76"},{"canal":"Canal N.º 2 · Entrada","formato":"Pantalla vertical / totem","fila":"SMX UIO ELOY ALFARO ENTRADA TOTEM P","ref":"TOTAL!D154"},{"canal":"Canal N.º 3 · Maxipets","formato":"Totem / vertical","fila":"SMX ELOY ALFARO MAXIPETS P","ref":"TOTAL!D192"}],"inv":"Incluida en el circuito (USD 8.500 con fee, por confirmar)","due_txt":" · 2 días hábiles antes de salir (pantallas piden 2–3 días)","fuente_txt":"Fuente: circuito de pantallas de Corporación Favorita. La ubicación del pin sale de buscar el local en OpenStreetMap y no es un dato del proveedor. Una fila del archivo puede agrupar varias pantallas.","nota":"","campos":{"direccion":{"valor":null},"proveedor":{"valor":"Corporación Favorita"},"medida":{"valor":null},"start":{"valor":"2026-12-07"},"end":{"valor":"2026-12-23"},"due":{"valor":"2026-12-03"},"mensaje":{"valor":"pantalla"},"lat":{"valor":-0.163783},"lng":{"valor":-78.467247},"conf":{"valor":"alta"},"query_used":{"valor":"Supermaxi Eloy Alfaro, Quito, Ecuador"},"estado_activacion":{"valor":"pendiente"},"estado_material":{"valor":"pendiente"}}},{"id":"fav-smx-guayaquil-policentro","tipo":"smx","ciudad":"Guayaquil","centro":null,"stages":["ACTIVAR"],"fuera_pdm":false,"local":"Supermaxi Policentro","formatos":[{"canal":"Canal N.º 2 · Entrada","formato":"Pantalla vertical / totem","fila":"SMX GYE POLICENTRO P TOTEM","ref":"TOTAL!D141"}],"inv":"Incluida en el circuito (USD 8.500 con fee, por confirmar)","due_txt":" · 2 días hábiles antes de salir (pantallas piden 2–3 días)","fuente_txt":"Fuente: circuito de pantallas de Corporación Favorita. La ubicación del pin sale de buscar el local en OpenStreetMap y no es un dato del proveedor. Una fila del archivo puede agrupar varias pantallas.","nota":"","campos":{"direccion":{"valor":null},"proveedor":{"valor":"Corporación Favorita"},"medida":{"valor":null},"start":{"valor":"2026-12-07"},"end":{"valor":"2026-12-23"},"due":{"valor":"2026-12-03"},"mensaje":{"valor":"pantalla"},"lat":{"valor":-2.170611},"lng":{"valor":-79.89971},"conf":{"valor":"alta"},"query_used":{"valor":"Supermaxi Policentro, Guayaquil, Ecuador"},"estado_activacion":{"valor":"pendiente"},"estado_material":{"valor":"pendiente"}}},{"id":"fav-mgx-guayaquil-los-ceibos","tipo":"mgx","ciudad":"Guayaquil","centro":null,"stages":["ACTIVAR"],"fuera_pdm":false,"local":"Megamaxi Los Ceibos","formatos":[{"canal":"Canal N.º 3 · Maxipets","formato":"Totem / vertical","fila":"MGX GYE LOS CEIBOS MAXIPETS P","ref":"TOTAL!D175"}],"inv":"Incluida en el circuito (USD 8.500 con fee, por confirmar)","due_txt":" · 2 días hábiles antes de salir (pantallas piden 2–3 días)","fuente_txt":"Fuente: circuito de pantallas de Corporación Favorita. La ubicación del pin sale de buscar el local en OpenStreetMap y no es un dato del proveedor. Una fila del archivo puede agrupar varias pantallas.","nota":"","campos":{"direccion":{"valor":null},"proveedor":{"valor":"Corporación Favorita"},"medida":{"valor":null},"start":{"valor":"2026-12-07"},"end":{"valor":"2026-12-23"},"due":{"valor":"2026-12-03"},"mensaje":{"valor":"pantalla"},"lat":{"valor":-2.173711},"lng":{"valor":-79.939825},"conf":{"valor":"alta"},"query_used":{"valor":"Megamaxi Los Ceibos, Guayaquil, Ecuador"},"estado_activacion":{"valor":"pendiente"},"estado_material":{"valor":"pendiente"}}},{"id":"fav-mgx-quito-cc-el-recreo","tipo":"mgx","ciudad":"Quito","centro":null,"stages":["ACTIVAR"],"fuera_pdm":false,"local":"Megamaxi CC El Recreo","formatos":[{"canal":"Canal N.º 3 · Maxipets","formato":"Totem / vertical","fila":"MGX UIO CC EL RECREO MAXIPETS PT","ref":"TOTAL!D186"}],"inv":"Incluida en el circuito (USD 8.500 con fee, por confirmar)","due_txt":" · 2 días hábiles antes de salir (pantallas piden 2–3 días)","fuente_txt":"Fuente: circuito de pantallas de Corporación Favorita. La ubicación del pin sale de buscar el local en OpenStreetMap y no es un dato del proveedor. Una fila del archivo puede agrupar varias pantallas.","nota":"","campos":{"direccion":{"valor":null},"proveedor":{"valor":"Corporación Favorita"},"medida":{"valor":null},"start":{"valor":"2026-12-07"},"end":{"valor":"2026-12-23"},"due":{"valor":"2026-12-03"},"mensaje":{"valor":"pantalla"},"lat":{"valor":-0.252238},"lng":{"valor":-78.522009},"conf":{"valor":"media"},"query_used":{"valor":"CC El Recreo, Quito, Ecuador"},"estado_activacion":{"valor":"pendiente"},"estado_material":{"valor":"pendiente"}}},{"id":"fav-mgx-quito-el-condado","tipo":"mgx","ciudad":"Quito","centro":null,"stages":["ACTIVAR"],"fuera_pdm":false,"local":"Megamaxi El Condado","formatos":[{"canal":"Canal N.º 3 · Maxipets","formato":"Totem / vertical","fila":"MGX UIO EL CONDADO MAXIPETS PT","ref":"TOTAL!D187"}],"inv":"Incluida en el circuito (USD 8.500 con fee, por confirmar)","due_txt":" · 2 días hábiles antes de salir (pantallas piden 2–3 días)","fuente_txt":"Fuente: circuito de pantallas de Corporación Favorita. La ubicación del pin sale de buscar el local en OpenStreetMap y no es un dato del proveedor. Una fila del archivo puede agrupar varias pantallas.","nota":"","campos":{"direccion":{"valor":null},"proveedor":{"valor":"Corporación Favorita"},"medida":{"valor":null},"start":{"valor":"2026-12-07"},"end":{"valor":"2026-12-23"},"due":{"valor":"2026-12-03"},"mensaje":{"valor":"pantalla"},"lat":{"valor":-0.104401},"lng":{"valor":-78.49059},"conf":{"valor":"alta"},"query_used":{"valor":"Megamaxi El Condado, Quito, Ecuador"},"estado_activacion":{"valor":"pendiente"},"estado_material":{"valor":"pendiente"}}},{"id":"fav-mgx-quito-quicentro-sur","tipo":"mgx","ciudad":"Quito","centro":null,"stages":["ACTIVAR"],"fuera_pdm":false,"local":"Megamaxi Quicentro Sur","formatos":[{"canal":"Canal N.º 3 · Maxipets","formato":"Totem / vertical","fila":"MGX UIO QUICENTRO SUR MAXIPETS PT","ref":"TOTAL!D189"}],"inv":"Incluida en el circuito (USD 8.500 con fee, por confirmar)","due_txt":" · 2 días hábiles antes de salir (pantallas piden 2–3 días)","fuente_txt":"Fuente: circuito de pantallas de Corporación Favorita. La ubicación del pin sale de buscar el local en OpenStreetMap y no es un dato del proveedor. Una fila del archivo puede agrupar varias pantallas.","nota":"","campos":{"direccion":{"valor":null},"proveedor":{"valor":"Corporación Favorita"},"medida":{"valor":null},"start":{"valor":"2026-12-07"},"end":{"valor":"2026-12-23"},"due":{"valor":"2026-12-03"},"mensaje":{"valor":"pantalla"},"lat":{"valor":-0.285976},"lng":{"valor":-78.5432},"conf":{"valor":"media"},"query_used":{"valor":"Quicentro Sur, Quito, Ecuador"},"estado_activacion":{"valor":"pendiente"},"estado_material":{"valor":"pendiente"}}},{"id":"fav-mgx-quito-san-luis","tipo":"mgx","ciudad":"Quito","centro":null,"stages":["ACTIVAR"],"fuera_pdm":false,"local":"Megamaxi San Luis","formatos":[{"canal":"Canal N.º 3 · Maxipets","formato":"Totem / vertical","fila":"MGX UIO SAN LUIS MAXIPETS P","ref":"TOTAL!D190"}],"inv":"Incluida en el circuito (USD 8.500 con fee, por confirmar)","due_txt":" · 2 días hábiles antes de salir (pantallas piden 2–3 días)","fuente_txt":"Fuente: circuito de pantallas de Corporación Favorita. La ubicación del pin sale de buscar el local en OpenStreetMap y no es un dato del proveedor. Una fila del archivo puede agrupar varias pantallas.","nota":"","campos":{"direccion":{"valor":null},"proveedor":{"valor":"Corporación Favorita"},"medida":{"valor":null},"start":{"valor":"2026-12-07"},"end":{"valor":"2026-12-23"},"due":{"valor":"2026-12-03"},"mensaje":{"valor":"pantalla"},"lat":{"valor":-0.275208},"lng":{"valor":-78.568804},"conf":{"valor":"media"},"query_used":{"valor":"San Luis, Quito, Ecuador"},"estado_activacion":{"valor":"pendiente"},"estado_material":{"valor":"pendiente"}}},{"id":"fav-smx-quito-el-bosque","tipo":"smx","ciudad":"Quito","centro":null,"stages":["ACTIVAR"],"fuera_pdm":false,"local":"Supermaxi El Bosque","formatos":[{"canal":"Canal N.º 3 · Maxipets","formato":"Totem / vertical","fila":"SMX UIO EL BOSQUE MAXIPETS","ref":"TOTAL!D193"}],"inv":"Incluida en el circuito (USD 8.500 con fee, por confirmar)","due_txt":" · 2 días hábiles antes de salir (pantallas piden 2–3 días)","fuente_txt":"Fuente: circuito de pantallas de Corporación Favorita. La ubicación del pin sale de buscar el local en OpenStreetMap y no es un dato del proveedor. Una fila del archivo puede agrupar varias pantallas.","nota":"","campos":{"direccion":{"valor":null},"proveedor":{"valor":"Corporación Favorita"},"medida":{"valor":null},"start":{"valor":"2026-12-07"},"end":{"valor":"2026-12-23"},"due":{"valor":"2026-12-03"},"mensaje":{"valor":"pantalla"},"lat":{"valor":-0.16027},"lng":{"valor":-78.498183},"conf":{"valor":"media"},"query_used":{"valor":"El Bosque, Quito, Ecuador"},"estado_activacion":{"valor":"pendiente"},"estado_material":{"valor":"pendiente"}}},{"id":"fav-aki-quito-cangahua","tipo":"aki","ciudad":"Quito","centro":null,"stages":["ACTIVAR"],"fuera_pdm":false,"local":"Super Akí Cangahua","formatos":[{"canal":"Canal N.º 4 · Pared De Tvs De Venta","formato":"Televisores horizontales","fila":"SUPER AKI UIO CANGAHUA L tvs de venta","ref":"TOTAL!D209"}],"inv":"Incluida en el circuito (USD 8.500 con fee, por confirmar)","due_txt":" · 2 días hábiles antes de salir (pantallas piden 2–3 días)","fuente_txt":"Fuente: circuito de pantallas de Corporación Favorita. La ubicación del pin sale de buscar el local en OpenStreetMap y no es un dato del proveedor. Una fila del archivo puede agrupar varias pantallas.","nota":"","campos":{"direccion":{"valor":null},"proveedor":{"valor":"Corporación Favorita"},"medida":{"valor":null},"start":{"valor":"2026-12-07"},"end":{"valor":"2026-12-23"},"due":{"valor":"2026-12-03"},"mensaje":{"valor":"pantalla"},"lat":{"valor":-0.206842},"lng":{"valor":-78.518169},"conf":{"valor":"media"},"query_used":{"valor":"Cangahua, Quito, Ecuador"},"estado_activacion":{"valor":"pendiente"},"estado_material":{"valor":"pendiente"}}}],"sin_mapa":[]};
+
+const dm=d=>{const [,m,dd]=d.split('-');return +dd+' '+['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][+m-1]};
+const PIECE=(MASTER.meta.mensajes.pieza_generica||{}).valor;
+const actions=MASTER.acciones.map(a=>{
+ const o={id:a.id,group:a.equipo,medio:a.medio,stage:a.stage};
+ if(a.centro)o.centro=a.centro;
+ if(a.short)o.short=a.short;
+ o.name=a.nombre;o.message=a.campos.mensaje.valor;o.kind=a.kind;o.start=a.campos.start.valor;o.end=a.campos.end.valor;o.due=a.campos.due.valor;
+ if(a.material_equipo)o.matTeam=a.material_equipo;
+ o.estAct=(a.campos.estado_activacion||{}).valor;o.estMat=(a.campos.estado_material||{}).valor;
+ return Object.assign(o,a.detalle.valor);
+});
+/* Pantallas como ítems del heatmap (portado de Días Diners): una fila resumen por cadena en Medios pagos · ACTIVAR.
+   Activa si algún local está activo; material entregado solo si todos lo están; due = el más temprano pendiente. */
+(()=>{
+ const V=(x,k)=>(x.campos[k]||{}).valor,TV=MASTER.meta.tipos_via||{},groups={};
+ MASTER.puntos_via_publica.forEach(p=>{(groups[p.tipo]=groups[p.tipo]||[]).push({id:p.id,s:V(p,'start'),e:V(p,'end'),d:V(p,'due'),act:V(p,'estado_activacion'),mat:V(p,'estado_material'),addr:(p.local||p.id)+' · '+p.ciudad,stage:(p.stages||['ACTIVAR'])[0]})});
+ Object.keys(TV).filter(k=>groups[k]).forEach(k=>{
+  const list=groups[k],ss=list.map(x=>x.s).filter(Boolean).sort(),es=list.map(x=>x.e).filter(Boolean).sort(),pend=list.filter(x=>x.mat!=='entregado'),ds=pend.map(x=>x.d).filter(Boolean).sort();
+  const name=`PANTALLAS · ${TV[k].toUpperCase()} · ${list.length}`;
+  actions.push({id:'ooh-'+k,group:'medios',medio:'Pantallas Corporación Favorita',stage:list[0].stage,short:name,name,message:'Pantallas en el punto de compra',ooh:list.map(x=>x.id),
+   kind:ss.length?'range':'pending',start:ss[0]||null,end:es[es.length-1]||ss[0]||null,due:ds[0]||null,
+   estAct:list.some(x=>x.act==='activo')?'activo':'pendiente',estMat:pend.length?'pendiente':'entregado',
+   blocks:[['Elementos ('+list.length+')',list.map(x=>x.addr)]],note:'Fila resumen: el estado sale de cada local.'});
+ });
+})();
+
+const START='2026-12-03',END='2026-12-30',TODAY=(()=>{const q=new URLSearchParams(location.search).get('hoy');if(q&&/^\d{4}-\d{2}-\d{2}$/.test(q))return q;const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})(),dates=[];
+for(let d=new Date(START+'T12:00:00');d<=new Date(END+'T12:00:00');d.setDate(d.getDate()+1))dates.push(d.toISOString().slice(0,10));
+const frentes=[['medios','MEDIOS PAGOS']];
+const TEAM={medios:'Medios Pagos',im:'Influencer',aon:'AON'};
+const centros=[,['varios','VARIOS CENTROS']];
+const cards=[{id:'card1',stage:'APARECER',by:'group',defs:frentes},{id:'card2',stage:'ACTIVAR',by:'group',defs:frentes},{id:'card4',stage:'HACER VOLVER',by:'group',defs:frentes}];
+const aState=Object.fromEntries(actions.map(a=>[a.id,'pending'])),mState=Object.fromEntries(actions.filter(a=>a.due).map(a=>[a.id,'pending']));
+actions.forEach(a=>{if(a.estAct==='activo')aState[a.id]='active';if(a.estMat==='entregado'&&a.id in mState)mState[a.id]='delivered'});
+const open={},ov={},effState={},f={team:'',stage:'',msg:'',q:''},DOW=['D','L','M','X','J','V','S'],DOWL=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],MON=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const LBL={'s-act':'Activo','s-pend':'Pendiente de activación','s-mat':'Pendiente de material'},RANK={'s-act':3,'s-pend':2,'s-mat':1,'':0};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const dt=d=>new Date(d+'T12:00:00'),plural=(n,a,b)=>`${n} ${n===1?a:b}`;
+const inAct=(a,d)=>a.kind==='range'?a.start<=d&&d<=a.end:a.kind==='pulse'&&a.start===d;
+const matPend=(a,d)=>a.due===d&&mState[a.id]==='pending';
+function cell(a,d){if(matPend(a,d))return's-mat';if(inAct(a,d))return aState[a.id]==='active'?'s-act':'s-pend';return''}
+function states(a,d){const s=[];if(matPend(a,d))s.push(LBL['s-mat']);if(inAct(a,d))s.push(aState[a.id]==='active'?'Activo':'Pendiente de activación');return s}
+const active=()=>!!(f.team||f.stage||f.msg||f.q),setOpen=(k,v)=>{(active()?ov:open)[k]=v};
+const match=a=>(!f.team||a.group===f.team||(a.matTeam&&a.matTeam.toLowerCase()===f.team))&&(!f.msg||(a.msgKeys||[a.message]).includes(f.msg))&&(!f.stage||a.stage===f.stage)&&(!f.q||a.name.toLowerCase().includes(f.q.toLowerCase()));
+/* ---------- heatmap ---------- */
+const dayLabel=d=>{const x=dt(d);return`${x.getDate()} ${MON[x.getMonth()]}`};
+function row(a,pre,act){
+ const nm=pre?`<span class="pre">${esc(frentes.find(x=>x[0]===a.group)[1])} ·</span> ${esc(a.short)}`:esc(a.name.replace(' · '+a.stage,'')),m=act&&match(a);
+ return`<div class="row sub${act?(m?' rowhit':' dim'):''}"><div class="lab" data-open="${a.id}" tabindex="0" role="button"><div class="name" title="${esc(a.name)}">${nm}${a.matTeam?' <span class="tagaon">material '+a.matTeam+'</span>':''}${a.kind==='pending'?' <span class="nodate">· sin fecha</span>':''}</div></div>${dates.map((d,i)=>{const s=cell(a,d);return`<div class="cell ${s}${s?' hit':''}${s&&m?' hl':''}"${s?` style="--i:${i}" tabindex="0" aria-label="${esc(dayLabel(d)+' · '+a.name+' · '+states(a,d).join(' y '))}" data-a="${a.id}" data-d="${d}"`:''}></div>`}).join('')}</div>`;
+}
+function head(){
+ const dh=dates.map(d=>`<div class="dh"><span>${DOW[dt(d).getDay()]}</span><b>${dt(d).getDate()}</b></div>`).join('');
+ return`<div class="row months"><div></div>${(()=>{let h='',i=0;while(i<dates.length){const m=dates[i].slice(0,7);let j=i;while(j<dates.length&&dates[j].slice(0,7)===m)j++;h+=`<div class="month" style="grid-column:${i+2}/${j+2}">${MON[+m.slice(5)-1].toUpperCase()}</div>`;i=j}return h})()}</div><div class="row dhrow"><div></div>${dh}</div>`;
+}
+const LEG=`<div class="legend"><span><i class="sw s-act"></i>Activo</span><span><i class="sw s-pend"></i>Pendiente de activación</span><span><i class="sw s-mat"></i>Pendiente de material</span><span><i class="sw"></i>Sin actividad</span></div>`,groupActs={};
+function renderCard(c,focusK){
+ const items=actions.filter(a=>a.stage===c.stage),el=$(c.id),act=active();
+ const gs=c.defs.map(([k,n])=>({k:c.id+'-'+k,n,list:items.filter(a=>a[c.by]===k)})).filter(g=>g.list.length);
+ gs.forEach(g=>groupActs[g.k]=g);
+ let h=`<div class="hhead"><span>${c.id==='card1'?LEG:''}</span><span><button class="tbtn" data-all="${c.id}:1">Expandir todo</button><button class="tbtn" data-all="${c.id}:0">Contraer todo</button></span></div>`;
+ h+=`<div class="scroll"><div class="grid">${head()}`;
+ gs.forEach(g=>{
+  const list=c.by==='centro'?[...g.list].sort((x,y)=>frentes.findIndex(q=>q[0]===x.group)-frentes.findIndex(q=>q[0]===y.group)):g.list,gm=act&&list.some(match);
+  const op=effState[g.k]=act&&g.k in ov?ov[g.k]:((open[g.k]??true)||gm);
+  const cnt=c.by==='centro'?`${plural(new Set(list.map(a=>a.group)).size,'equipo','equipos')} · ${plural(list.length,'acción','acciones')}`:plural(list.length,'acción','acciones');
+  const strip=dates.map((d,i)=>{let best='';list.forEach(a=>{const s=cell(a,d);if(RANK[s]>RANK[best])best=s});const hl=act&&best&&list.some(a=>match(a)&&cell(a,d));return`<div class="cell ${best}${best?' hit':''}${hl?' hl':''}"${best?` style="--i:${i}" tabindex="0" aria-label="${esc(dayLabel(d)+' · '+g.n+' · '+LBL[best])}" data-grp="${g.k}" data-d="${d}"`:''}></div>`}).join('');
+  h+=`<div class="row grow${act?(gm?' rowhit':' dim'):''}"><div class="lab"><button class="gbtn ${op?'':'closed'}" data-gk="${g.k}" aria-expanded="${!!op}"><span class="chev">▾</span>${g.n}<span class="gcount">${cnt}</span></button></div>${strip}</div>`;
+  if(op)h+=list.map(a=>row(a,c.by==='centro',act)).join('');
+ });
+ h+=`</div></div>`;if(!gs.length)h+='<div class="hempty">Acciones pendientes de carga</div>';
+ el.innerHTML=h;
+ if(focusK)el.querySelector(`[data-gk="${focusK}"]`)?.focus();
+}
+/* ---------- panels ---------- */
+function gauge(p){
+ let t='';for(let i=0;i<=40;i++){const a=Math.PI*(1-i/40),c=Math.cos(a),s=Math.sin(a),lg=i%10===0;t+=`<line x1="${100+c*(lg?66:68)}" y1="${100-s*(lg?66:68)}" x2="${100+c*74}" y2="${100-s*74}" stroke="${i/40*100<=p?'#F88E38':'rgba(255,255,255,.18)'}" stroke-width="1"/>`}
+ return`<svg viewBox="0 12 200 100" width="100%"><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#F66C3B"/><stop offset="1" stop-color="#E67600"/></linearGradient></defs><path d="M20 100A80 80 0 0 1 180 100" pathLength="100" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="5" stroke-linecap="round"/><path d="M20 100A80 80 0 0 1 180 100" pathLength="100" fill="none" stroke="url(#gg)" stroke-width="5" stroke-linecap="round" stroke-dasharray="${p} 100" style="filter:drop-shadow(0 0 6px rgba(230,118,0,.55))"/>${t}<text x="100" y="94" text-anchor="middle" fill="#F5F3F2" font-size="32" font-weight="300">${p}%</text></svg>`;
+}
+function update(focusK){
+ if(!active())Object.keys(ov).forEach(k=>delete ov[k]);
+ const D=actions.filter(a=>a.kind!=='pending');
+ const act=D.filter(a=>aState[a.id]==='active').length,pct=D.length?Math.round(act/D.length*100):0;
+ $('gauge').innerHTML=gauge(pct);
+ $('gnote').textContent=`${act} de ${D.length} acciones activas`;
+ const el=Math.max(0,Math.min(100,Math.round((dt(TODAY)-dt('2026-12-08')+(TODAY>='2026-12-08'?864e5:0))/((dt('2026-12-30')-dt('2026-12-08'))+864e5)*100)));
+ $('elapsed').innerHTML=`<span>Días transcurridos</span><b>${el?el+'%':'Inicia el '+dayLabel('2026-12-08')}</b><div class="bar"><i style="width:${el}%"></i></div>`;
+ $('prog').innerHTML=frentes.map(([g,n])=>{const d=D.filter(a=>a.group===g||(a.matTeam&&a.matTeam.toLowerCase()===g)),a=d.filter(x=>aState[x.id]==='active').length,p=d.length?Math.round(a/d.length*100):0;return`<div class="pr${f.team?(f.team===g?' hlbar':' dim'):''}"><span>${TEAM[g]}</span><div class="bar" style="grid-column:auto"><i style="width:${p}%"></i></div><b>${d.length?p+'%':'—'}</b></div>`}).join('');
+ cards.forEach(c=>renderCard(c,focusK));
+ const n=actions.filter(match).length;$('hcount').textContent=active()?plural(n,'acción destacada','acciones destacadas'):'';
+ if(typeof viaRefresh==='function')viaRefresh();
+ if(typeof dayPaint==='function')dayPaint();
+}
+/* ---------- filters ---------- */
+function fill(id,vals,labelOf){$(id).innerHTML='<option value="">Todos</option>'+vals.map(v=>`<option value="${esc(v)}">${esc(labelOf?labelOf(v):v)}</option>`).join('')}
+const uniq=k=>[...new Set(actions.flatMap(a=>k==='message'?(a.msgKeys||[a.message]):[a[k]]))];
+fill('fTeam',frentes.map(x=>x[0]),v=>TEAM[v]);fill('fStage',['APARECER','ACTIVAR','HACER VOLVER'],v=>v[0]+v.slice(1).toLowerCase());fill('fMsg',uniq('message'));
+[['fTeam','team'],['fStage','stage'],['fMsg','msg']].forEach(([id,k])=>$(id).onchange=e=>{f[k]=e.target.value;hide();update()});
+$('fQ').oninput=e=>{f.q=e.target.value.trim();hide();update()};
+$('clear').onclick=()=>{f.team=f.msg=f.stage=f.q='';['fTeam','fStage','fMsg','fQ'].forEach(i=>$(i).value='');hide();update()};
+/* ---------- tooltip ---------- */
+const tip=$('tip');
+function show(el){
+ const d=el.dataset.d,x=dt(d);let body;
+ if(el.dataset.grp){
+  const g=groupActs[el.dataset.grp],rows=g.list.map(a=>({a,s:cell(a,d)})).filter(r=>r.s).sort((p,q)=>RANK[q.s]-RANK[p.s]);
+  body=rows.slice(0,6).map(r=>`<div class="tl">${esc(r.a.name)} <span>— ${states(r.a,d).join(' y ')}</span></div>`).join('')+(rows.length>6?`<div class="tl"><span>+${rows.length-6}</span></div>`:'')+`<div class="thint">Clic para ${DAYF===d?'quitar el foco del día':'enfocar este día y desplegar'}</div>`;
+ }else{const a=actions.find(y=>y.id===el.dataset.a);body=states(a,d).map(s=>`<div class="tst">${s}</div>`).join('')+`<div class="tmsg">${esc(a.message)}</div><div class="thint">Clic para ver más</div>`}
+ tip.innerHTML=`<div class="tdate">${DOWL[x.getDay()]} ${x.getDate()} ${MON[x.getMonth()]}</div>${body}`;
+ tip.classList.add('on');
+ const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+ tip.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';
+ let t=r.top-h-10;if(t<8)t=r.bottom+10;tip.style.top=Math.max(8,Math.min(innerHeight-h-8,t))+'px';
+}
+function hide(){tip.classList.remove('on')}
+document.querySelectorAll('.hcard').forEach(host=>{
+ host.addEventListener('mouseover',e=>{const c=e.target.closest('.hit');c?show(c):hide()});
+ host.addEventListener('mouseleave',hide);
+ host.addEventListener('focusin',e=>{const c=e.target.closest('.hit');if(c)show(c)});
+ host.addEventListener('focusout',hide);
+ host.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.hit,[data-open]')){e.preventDefault();e.target.click()}});
+ host.addEventListener('click',e=>{
+  const b=e.target.closest('[data-gk]'),all=e.target.closest('[data-all]'),sc=e.target.closest('.hit[data-grp]'),rc=e.target.closest('.hit[data-a],[data-open]');
+  if(sc){const d=sc.dataset.d;if(d!==DAYF)setOpen(sc.dataset.grp,true);DAYF=DAYF===d?null:d;hide();update(sc.dataset.grp)}
+  else if(rc){hide();openDrawer(actions.find(x=>x.id===(rc.dataset.open||rc.dataset.a)),rc)}
+  else if(b){setOpen(b.dataset.gk,!effState[b.dataset.gk]);hide();update(b.dataset.gk)}
+  else if(all){const [id,v]=all.dataset.all.split(':');Object.keys(groupActs).filter(k=>k.startsWith(id+'-')).forEach(k=>setOpen(k,v==='1'));hide();update()}
+ });
+});
+const drawer=$('drawer'),bd=$('bd');let trig=null;
+const fact=(k,v)=>v?`<div class="fact"><span>${k}</span><b>${esc(v)}</b></div>`:'';
+function openDrawer(a,el){
+ trig=el;
+ const dated=a.kind!=='pending';
+ const fechas=!dated?'Sin fecha definida':a.start===a.end?dayLabel(a.start):`${dayLabel(a.start)} — ${dayLabel(a.end)}`;
+ const mst=a.due?(mState[a.id]==='delivered'?'Entregado':'Pendiente'):'';
+ $('dBody').innerHTML=`<div class="dk">${esc(TEAM[a.group])} · ${a.stage[0]+a.stage.slice(1).toLowerCase()}</div><h3 class="dt" id="dTitle">${esc(a.name)}</h3>
+<div class="chips"><span class="dchip">${dated?(aState[a.id]==='active'?'Activo':'Pendiente de activación'):'Sin fecha'}</span>${a.due?`<span class="dchip m">Material · ${mst}</span>`:''}</div>
+<div class="quote">${esc(a.message)}</div>${fact('Fechas',fechas)}${fact('Medio',a.medio)}${fact('Dónde',a.where)}${(a.blocks||[]).filter(Boolean).map(([k,v])=>`<div class="fact"><span>${esc(k)}</span><b>${v.map(esc).join('<br>')}</b></div>`).join('')}${a.pieza?`<div class="fact"><span>Contenido de la pieza genérica</span><b>${a.pieza.map(esc).join('<br>')}</b></div>`:''}${a.channels?`<div class="fact"><span>Canales</span><b>${a.channels.map(esc).join('<br>')}</b></div>`:''}${fact('Formato',a.format)}${fact('Material',a.material)}${fact('Fecha límite de material',a.due?dayLabel(a.due)+' · '+mst:'')}${fact('Inversión',a.investment)}${a.note?`<div class="dnote">${esc(a.note)}</div>`:''}`;
+ drawer.classList.add('on');bd.classList.add('on');drawer.setAttribute('aria-hidden','false');$('dClose').focus();
+}
+function closeDrawer(){
+ if(!drawer.classList.contains('on'))return;
+ drawer.classList.remove('on');bd.classList.remove('on');drawer.setAttribute('aria-hidden','true');
+ if(trig&&document.contains(trig))trig.focus();trig=null;
+}
+$('dClose').onclick=closeDrawer;bd.onclick=closeDrawer;
+document.addEventListener('focusin',e=>{if(drawer.classList.contains('on')&&!drawer.contains(e.target))$('dClose').focus()});
+addEventListener('keydown',e=>{if(e.key==='Escape'){hide();closeDrawer()}});
+addEventListener('scroll',hide,true);
+/* ---------- emblema Diners (Matrix, volumétrico) ----------
+   Toda la geometría vive en emblemPoints(): devuelve puntos [x,y,z,brillo] de un círculo unitario extruido.
+   Para usar el SVG oficial, solo hay que reemplazar esta función. */
+function emblemPoints(){
+ /* iso Discover: esfera (la "O" de Discover) como nube de puntos sobre una esfera de Fibonacci + núcleo tenue */
+ const pts=[],n=760,ga=Math.PI*(3-Math.sqrt(5));
+ for(let i=0;i<n;i++){const y=1-2*(i+.5)/n,r=Math.sqrt(1-y*y),t=ga*i;pts.push([r*Math.cos(t),y,r*Math.sin(t),1])}
+ for(let i=0;i<160;i++){const u=Math.random()*2-1,t=Math.random()*2*Math.PI,k=.55*Math.cbrt(Math.random()),r=Math.sqrt(1-u*u);pts.push([k*r*Math.cos(t),k*u,k*r*Math.sin(t),.45])}
+ return pts;
+}
+const cv=$('emblem'),c2=cv.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const GL='ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ0123456789',rg=()=>GL[Math.random()*GL.length|0];
+const EP=emblemPoints().map(p=>({x:p[0],y:p[1],z:p[2],f:p[3],g:rg(),c:Math.random()<.5})),N=EP.length,SX=new Float32Array(N),SY=new Float32Array(N),SZ=new Float32Array(N),order=Array.from({length:N},(_,i)=>i);
+let W=0,H=0,theta=reduce?.6:0,last=0,cols=[];
+function size(){
+ const r=cv.getBoundingClientRect(),dpr=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;c2.setTransform(dpr,0,0,dpr,0,0);
+ cols=Array.from({length:Math.floor(W/14)},()=>({y:Math.random()*H,v:40+Math.random()*70}));
+ draw(0);
+}
+function draw(dt_){
+ c2.clearRect(0,0,W,H);c2.textAlign='center';c2.textBaseline='middle';
+ if(!reduce){
+  c2.font='11px monospace';c2.fillStyle='#F88E38';
+  cols.forEach((c,i)=>{c.y+=c.v*dt_;if(c.y-170>H){c.y=-Math.random()*80;c.v=40+Math.random()*70}
+   for(let k=0;k<12;k++){c2.globalAlpha=k?.09*(1-k/13):.10;c2.fillText(rg(),i*14+7,c.y-k*14)}});
+ }
+ const cx=W/2,cy=(150+H-70)/2,R=Math.max(40,Math.min(W*.3,(H-150-70-40)/2)),ct=Math.cos(theta),sn=Math.sin(theta),cp=Math.cos(.25),sp=Math.sin(.25);
+ c2.font='10px monospace';
+ for(let i=0;i<N;i++){const p=EP[i],x1=p.x*ct+p.z*sn,z1=-p.x*sn+p.z*ct,y2=p.y*cp-z1*sp,z2=p.y*sp+z1*cp,k=3/(3-z2);SX[i]=cx+x1*R*k;SY[i]=cy+y2*R*k;SZ[i]=z2}
+ order.sort((p,q)=>SZ[p]-SZ[q]);
+ for(let j=0;j<N;j++){const i=order[j],p=EP[i];if(!reduce&&Math.random()<.05)p.g=rg();
+  c2.globalAlpha=Math.max(0,Math.min(1,(.12+.88*(SZ[i]+1.2)/2.4)*p.f));c2.fillStyle=p.c?'#FF8A3D':'#FF6000';c2.fillText(p.g,SX[i],SY[i])}
+ c2.globalAlpha=.7;c2.fillStyle='#9C9087';c2.font='11px Inter,sans-serif';
+ if('letterSpacing' in c2)c2.letterSpacing='3px';
+ c2.fillText('DISCOVER · ECUADOR',cx,cy+R+22);
+ if('letterSpacing' in c2)c2.letterSpacing='0px';
+ c2.globalAlpha=1;
+}
+function loop(t){const d=Math.min(.1,(t-last)/1000);last=t;if(!document.hidden){theta+=d*.25;draw(d)}requestAnimationFrame(loop)}
+new ResizeObserver(size).observe($('hero'));
+update();size();
+(()=>{const el=$('htl'),fin='NAVIBACK';if(reduce)return;const t0=performance.now(),iv=setInterval(()=>{const t=performance.now()-t0;
+ if(t>=900){el.textContent=fin;clearInterval(iv);return}
+ el.textContent=[...fin].map((ch,i)=>ch===' '||t>250+i*(650/fin.length)?ch:rg()).join('')},45)})();
+if(!reduce)requestAnimationFrame(t=>{last=t;loop(t)});
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+/* ---------- día enfocado (portado de Días Diners): clic en una celda resumen ilumina esa columna en todos los heatmaps ---------- */
+var DAYF=null;
+function dayPaint(){
+ if(typeof dates==='undefined')return;const ix=DAYF?dates.indexOf(DAYF):-1;
+ document.querySelectorAll('#card1 .row:not(.months),#card2 .row:not(.months),#card4 .row:not(.months),#card3 .row:not(.months)').forEach(r=>{const cs=[...r.children].slice(1);cs.forEach((c,i)=>{c.classList.toggle('dcol',i===ix);if(c.classList.contains('dh')){if(i===ix)c.setAttribute('aria-current','date');else c.removeAttribute('aria-current')}})});
+ const hc=document.getElementById('hcount');if(hc){const base=hc.textContent.replace(/ · día .*$/,'').replace(/^día .*$/,'');hc.textContent=DAYF?[base,'día '+dayLabel(DAYF)+' enfocado'].filter(Boolean).join(' · '):base}
+}
+/* ---------- vía pública (014) ----------
+   Datos: PDM de ATL (extraído) + geocodificación Nominatim con nivel de confianza por punto.
+   Estados derivados de las fechas del PDM frente a TODAY. "Pendiente de material" no aplica aquí. */
+
+const VIA_GEO={};
+MASTER.puntos_via_publica.forEach(p=>{const c=p.campos;VIA_GEO[p.id]={lat:c.lat.valor,lng:c.lng.valor,conf:c.conf.valor,query_used:c.query_used.valor}});
+MASTER.centros.forEach(c=>c.badges.forEach(b=>{VIA_GEO[b.id]={lat:b.lat.valor,lng:b.lng.valor,conf:b.conf.valor,query_used:b.query_used.valor}}));
+(()=>{
+const CITIES=(MASTER.meta.ciudades_via||[]).length?MASTER.meta.ciudades_via:[...new Set(MASTER.puntos_via_publica.map(p=>p.ciudad))];
+const MM=MASTER.meta.mensajes,mv=k=>MM[k]?MM[k].valor:'',MSGK=MASTER.meta.claves_mensaje;
+const OOH_MSG=mv('filtro_valla_centro'),GEN_K=mv('llegaron'),MAN_K=mv('manana'),HOY_K=mv('hoy'),GEN_FULL=mv('llegaron_full'),VG_MSG=mv('valla_generica');
+const MONF=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const fl=d=>{const x=dt(d);return`${x.getDate()} de ${MONF[x.getMonth()]}`};
+const rng=(a,b)=>a===b?dayLabel(a):`${dt(a).getDate()}–${dayLabel(b)}`;
+const usd=n=>'USD '+n.toLocaleString('es-EC',{minimumFractionDigits:2,maximumFractionDigits:2});
+const TL=MASTER.meta.tipos_via||{valla:'Valla',hibrida:'Híbrida',led:'LED',aero:'Pantallas aeropuerto',mural:'Mural'};
+const SHP=MASTER.meta.formas_via||{valla:'v',hibrida:'h',led:'l',aero:'a',mural:'m'};
+const SL={act:'Activo',pend:'Pendiente de activación',mat:'Pendiente de material',fin:'Finalizado'},SC={act:'s-act',pend:'s-pend',mat:'s-mat',fin:'s-fin'},SR={act:3,pend:2,mat:1,fin:.5,'':0};
+const CL={alta:'Alta · cruce o edificio exacto',media:'Media · calle o hito cercano',baja:'Baja · solo calle o referencia de zona',manual:'Corregida a mano'};
+
+const stOf=p=>p.estAct==='activo'?(p.end&&TODAY>p.end?'fin':'act'):(p.estMat!=='entregado'&&p.due?'mat':p.end&&TODAY>p.end?'fin':'pend');
+/* estado de la celda de un día: la fecha de entrega de material pinta 'mat' (como en el heatmap); dentro de la ventana, el estado de activación */
+const cellSt=(p,d)=>{if(p.due&&p.due===d&&p.estMat!=='entregado')return'mat';if(p.start<=d&&d<=p.end){const s=stOf(p);return s==='act'?'act':s==='fin'?'fin':'pend'}return''};
+/* centros: badges de mapa + fecha de activación (F5) desde MASTER.centros */
+const CBY={};MASTER.centros.forEach(c=>{CBY[norm(c.pdm)]=c;CBY[norm(c.nombre)]=c});
+const centroDe=name=>{if(!name)return null;const k=norm(name);return CBY[k]||CBY[Object.keys(CBY).find(x=>k.startsWith(x))]||null};
+const actDate=name=>{const c=centroDe(name);return c&&c.activacion.valor||null};
+const actEnd=name=>{const c=centroDe(name);return c&&c.activacion_fin&&c.activacion_fin.valor||null};
+const CEN=[];
+MASTER.centros.forEach(c=>c.badges.forEach(b=>{const o={id:b.id,badge:b.badge,name:b.name,city:c.ciudad,pdm:c.pdm};if(b.lbl)o.lbl=b.lbl;if(b.group)o.group=b.group;if(b.far)o.far=true;o.act=c.activacion.valor||null;o.logo=null;o.conf=b.conf.valor||'baja';CEN.push(o)}));
+const actTxt=(name,act)=>actEnd(name)?`${dt(act).getDate()} al ${dt(actEnd(name)).getDate()} de diciembre`:fl(act);
+const cenMsg=(name,act)=>act&&actEnd(name)?`${name} · ${dt(act).getDate()} al ${dt(actEnd(name)).getDate()} diciembre`:act?`${name} · ${dt(act).getDate()} diciembre`:`${name} · fecha por confirmar`;
+const prevDay=d=>{const x=dt(d);x.setDate(x.getDate()-1);return x.toISOString().slice(0,10)};
+/* pines */
+const PINS=[];
+
+MASTER.puntos_via_publica.forEach(m=>{
+ const c=m.campos,t=m.tipo,centro=m.centro||null,act=centro?actDate(centro):null,mk=MSGK[c.mensaje.valor];
+ const msg=c.mensaje.valor==='valla_centro'?cenMsg(centro,act):mv(mk.msg),msgs=mk.msgs.map(mv);
+ const p={id:m.id,type:t,city:m.ciudad,addr:c.direccion.valor,prov:c.proveedor.valor,medida:c.medida.valor};
+ if(c.segundaje)p.seg=c.segundaje.valor;
+ Object.assign(p,{start:c.start.valor,end:c.end.valor,due:c.due.valor,endNote:m.fuera_pdm?'fin según ventana PDM':'PDM',centro,centros:t==='valla'?(centro?[centro]:[]):t==='hibrida'?m.versiones.map(x=>x.centro):[]});
+ if(t==='valla')Object.assign(p,{marca:c.marca.valor,usd:c.costo.valor});
+ if(c.version)p.version=c.version.valor;
+ Object.assign(p,{msg:t==='hibrida'?mv('hibrida_resumen'):msg,msgs,stages:m.stages});
+ if(t==='valla')Object.assign(p,{act,obs:c.observacion.valor,nuevo:!!m.nuevo});
+ if(t==='hibrida')p.vlines=[`Genérica · ${GEN_K} · ${rng(p.start,p.end)}`,...m.versiones.flatMap(x=>[`${x.centro} · ${MAN_K} · ${dayLabel(prevDay(x.fin.valor))} · por confirmar`,`${x.centro} · ${HOY_K} · ${dayLabel(x.fin.valor)}`])];
+ if(t==='led')p.vlines=[`Genérica · ${GEN_K}`,`Por centro · ${MAN_K} / ${HOY_K}`];
+ if(t==='aero')p.ubicaciones=c.ubicaciones.valor;
+ if(m.piece)p.piece=true;
+ p.nota=m.nota||'';
+ if(m.local)Object.assign(p,{local:m.local,formatos:m.formatos||[],inv:m.inv,fuenteTxt:m.fuente_txt,dueTxt:m.due_txt});
+ p.estAct=(c.estado_activacion||{}).valor;p.estMat=(c.estado_material||{}).valor;
+ PINS.push(p);
+});
+PINS.forEach(p=>{const g=VIA_GEO[p.id]||{};p.lat=g.lat;p.lng=g.lng;p.conf=g.conf||'baja';p.q=g.query_used||'';p.orig={lat:p.lat,lng:p.lng,conf:p.conf};
+ p.hay=norm([TL[p.type],p.local,(p.formatos||[]).map(x=>x.canal+' '+x.formato).join(' '),p.centro,p.centros.join(' '),p.addr,p.prov,p.msg,p.city,p.version].join(' '))});
+/* separación visual en pantalla de pines que caen en el mismo sitio (offset en px, no cambia la coordenada) */
+(()=>{
+ const dist=(a,b)=>Math.hypot((a.lat-b.lat)*111320,(a.lng-b.lng)*111320*Math.cos(a.lat*Math.PI/180));
+ CITIES.forEach(c=>{
+  const list=PINS.filter(p=>p.city===c),used=new Set();
+  list.forEach(p=>{
+   if(used.has(p.id))return;
+   const cl=list.filter(q=>!used.has(q.id)&&dist(p,q)<70);cl.forEach(q=>used.add(q.id));
+   cl.forEach((q,i)=>{q.cluster=cl.length;if(cl.length<2){q.dx=0;q.dy=0;return}const r=cl.length===2?19:22,a=-Math.PI/2+i*2*Math.PI/cl.length+(cl.length===2?Math.PI/2:0);q.dx=Math.round(Math.cos(a)*r);q.dy=Math.round(Math.sin(a)*r)});
+  cl.forEach(q=>{q.dx0=q.dx;q.dy0=q.dy});
+  });
+  list.slice().sort((a,b)=>a.lng-b.lng).forEach((p,i)=>p.i=i);
+ });
+})();
+const byCity=c=>PINS.filter(p=>p.city===c);
+const cenOf=c=>CEN.filter(x=>x.city===c);
+/* ---------- estado de filtros extra ---------- */
+f.tipo='';
+const pinActive=()=>active()||!!f.tipo;
+function pinMatch(p){
+ if(f.tipo&&p.type!==f.tipo)return false;
+ if(f.team&&f.team!=='medios')return false;
+ if(f.stage&&!p.stages.includes(f.stage))return false;
+ if(f.msg&&!p.msgs.includes(f.msg))return false;
+ if(f.q&&!p.hay.includes(norm(f.q)))return false;
+ return true;
+}
+function cenMatch(c){
+ if(f.tipo)return false;
+ if(f.team&&f.team!=='medios')return false;
+ if(f.q)return norm(c.name+' '+c.city).includes(norm(f.q));
+ return PINS.some(p=>pinMatch(p)&&p.centros.some(n=>norm(n)===norm(c.pdm)||(c.pdm==='Riocentros'&&norm(n).startsWith('riocentros'))));
+}
+/* ---------- DOM ---------- */
+const card=$('card3'),maps={},recs={},vopen={Quito:true},vov={},veff={};
+let editMode=false;const changes={};
+const cnt=c=>{const o=Object.fromEntries(Object.keys(TL).map(k=>[k,0]));byCity(c).forEach(p=>o[p.type]=(o[p.type]||0)+1);return o};
+const stCount=c=>{const o={act:0,pend:0,mat:0,fin:0};byCity(c).forEach(p=>o[stOf(p)]++);return o};
+function dayCell(c,d,i){
+ let best='',n=0;byCity(c).forEach(p=>{const s=cellSt(p,d);if(s){n++;if(SR[s]>SR[best])best=s}});
+ return`<div class="cell ${best?SC[best]+' hit':''}" ${best?`style="--i:${i}" tabindex="0" aria-label="${esc(dayLabel(d)+' · '+c+' · '+n+' puntos · '+SL[best])}" data-vd="${c}" data-d="${d}"`:''}></div>`;
+}
+function build(){
+ const L1=`<div class="vlegs"><div class="legend vleg"><span class="vlt">Estado</span><span><i class="sw s-act"></i>Activo</span><span><i class="sw s-mat"></i>Pendiente de material</span><span><i class="sw s-pend"></i>Pendiente de activación</span><span><i class="sw s-fin"></i>Finalizado</span><span><i class="sw"></i>Sin actividad</span></div><div class="legend vleg"><span class="vlt">Tipo y marcador</span>${(MASTER.meta.leyenda_via||Object.entries(TL).map(([k,v])=>[SHP[k],v])).map(([c,v])=>`<span><i class="shp ${c}"></i>${esc(v)}</span>`).join('')}${MASTER.meta.leyenda_via?'':'<span><i class="shp w"></i>Ubicación por validar</span>'}${CEN.length?'<span><i class="shp c">LOGO</i>Centro comercial (provisional)</span>':''}</div></div>`;
+ let h=L1+`<div class="vpanel" id="vPanel" hidden></div><div class="scroll"><div class="grid">${head()}</div></div>`;
+ CITIES.forEach(c=>{
+  const n=cnt(c),ct=Object.keys(TL).filter(k=>n[k]).map(k=>n[k]+' '+TL[k]).join(' · ');
+  h+=`<div class="vcity" data-city="${c}"><div class="scroll"><div class="grid"><div class="row grow" data-vrow="${c}"><div class="lab"><button class="gbtn closed" id="vg-${c}" data-vc="${c}" aria-expanded="false" aria-controls="vb-${c}"><span class="chev">▾</span>${c}<span class="gcount">${ct}</span></button><div class="vsum" id="vs-${c}"></div></div>${dates.map((d,i)=>dayCell(c,d,i)).join('')}</div></div></div><div class="vbody" id="vb-${c}" hidden><a class="vskip" href="#${CITIES[CITIES.indexOf(c)+1]?'vg-'+CITIES[CITIES.indexOf(c)+1]:'viaFoot'}">Saltar mapa de ${c}</a><div class="vsplit"><div class="vmap" id="vm-${c}" tabindex="0" role="region" aria-label="Mapa de vía pública de ${c}"></div><aside class="vside" id="vside-${c}" aria-label="Locales con pantallas de ${c}"></aside></div></div></div>`;
+ });
+ if(!CITIES.length)h+='<div class="hempty">Inventario de vía pública pendiente de carga</div>';
+ card.innerHTML=h;
+ CITIES.forEach(renderSide);
+ CITIES.forEach(c=>{const s=stCount(c);$('vs-'+c).textContent=[s.act&&plural(s.act,'activo','activos'),s.mat&&plural(s.mat,'pendiente de material','pendientes de material'),s.pend&&`${s.pend} pendientes de activación`,s.fin&&plural(s.fin,'finalizado','finalizados')].filter(Boolean).join(' · ')});
+ const foot=MASTER.meta.notas_via||[];
+ $('viaFoot').innerHTML=foot.map(t=>`<li>${esc(t)}</li>`).join('');
+}
+/* ---------- mapa ---------- */
+function pinIcon(p){
+ const st=stOf(p),cls=SHP[p.type],sz={v:[28,24],h:[26,24],l:[24,24],a:[24,24],m:[24,28]}[cls];
+ return L.divIcon({className:`pnw pnw-${cls}${p.conf==='alta'||p.conf==='manual'?'':' pn-warn'}`,iconSize:sz,iconAnchor:[sz[0]/2-(p.dx||0),sz[1]/2-(p.dy||0)],html:`<div class="pn pn-${cls} pn-${st}" style="--i:${p.i}">${cls==='h'||cls==='a'?'<i></i>':''}</div>`});
+}
+function cenIcon(c){
+ const l=c.lbl||'n',inner=c.logo?`<img src="${esc(c.logo)}" alt="${esc(c.name)}">`:esc(c.badge);
+ return L.divIcon({className:`cbw${c.conf==='alta'||c.conf==='manual'?'':' pn-warn'}`,iconSize:[0,0],iconAnchor:[0,0],html:`<i class="cd"></i><i class="cln cln-${l}"></i><div class="cb cb-${l}"${c.logo?'':' data-logo-placeholder'}>${inner}</div>`});
+}
+const pinLabel=p=>[TL[p.type],p.local||p.centro||'Genérica',p.addr,rng(p.start,p.end),SL[stOf(p)],p.conf==='alta'||p.edited?'':'ubicación por validar'].filter(Boolean).join(' · ');
+function placeTip(el,html){
+ tip.innerHTML=html;tip.classList.add('on');
+ const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+ tip.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';
+ let t=r.top-h-10;if(t<8)t=r.bottom+10;tip.style.top=Math.max(8,Math.min(innerHeight-h-8,t))+'px';
+}
+const warnLine=conf=>conf==='alta'||conf==='manual'?'':'<div class="tl"><span>Ubicación por validar</span></div>';
+function pinTip(p,el){
+ const s=stOf(p);
+ placeTip(el,`<div class="tdate">${TL[p.type]} · ${esc(p.local||p.centro||(p.type==='hibrida'?'Genérica + centros':'Genérica'))}</div><div class="tst">${SL[s]}</div><div class="tmsg">${esc(p.msg)}</div><div class="tl">${esc(rng(p.start,p.end))}</div>${warnLine(p.conf)}<div class="thint">Clic para ver más</div>`);
+}
+function cenTip(c,el){
+ placeTip(el,`<div class="tdate">Centro comercial · ${esc(c.name)}</div><div class="tmsg">${c.act?'Activación '+esc(actTxt(c.name,c.act)):'Fecha de activación por confirmar'}</div>${warnLine(c.conf)}<div class="thint">Clic para ver más</div>`);
+}
+function ensureMap(c){
+ if(maps[c])return maps[c];
+ const el=$('vm-'+c);
+ if(typeof L==='undefined'){el.innerHTML='<div class="vnomap">Mapa no disponible sin conexión</div>';return null}
+ const map=L.map(el,{zoomControl:true,scrollWheelZoom:false,zoomSnap:.5,minZoom:8,maxZoom:19});
+ /* CARTO dark_* ahora devuelve marca de agua "API KEY REQUIRED"; se usa el mosaico estándar de OSM oscurecido con filtro CSS */
+ const ESRI='https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/';
+ L.tileLayer(ESRI+'World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',{attribution:'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors',maxNativeZoom:16,maxZoom:19}).addTo(map);
+ L.tileLayer(ESRI+'World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}',{maxNativeZoom:16,maxZoom:19,className:'vlabels'}).addTo(map);
+ const p0=byCity(c)[0];map.setView([p0.lat,p0.lng],13);
+ const wheelOn=()=>map.scrollWheelZoom.enable(),wheelOff=()=>map.scrollWheelZoom.disable();
+ el.addEventListener('mousedown',wheelOn);el.addEventListener('focus',wheelOn);el.addEventListener('mouseleave',wheelOff);el.addEventListener('blur',wheelOff);
+ const r=recs[c]={pins:[],cen:[]},pts=[];
+ byCity(c).forEach(p=>{
+  const m=L.marker([p.lat,p.lng],{icon:pinIcon(p),keyboard:true,riseOnHover:true,riseOffset:2000,draggable:true}).addTo(map);
+  m.dragging.disable();
+  const e=m.getElement();e.setAttribute('role','button');e.setAttribute('aria-label',pinLabel(p));
+  m.on('mouseover',()=>pinTip(p,e));m.on('mouseout',hide);e.addEventListener('focus',()=>pinTip(p,e));e.addEventListener('blur',hide);
+  m.on('click',()=>{hide();openPin(p,e)});m.on('dragstart',hide);m.on('dragend',()=>moved(p.id,m,p));
+  r.pins.push({p,m,e,inner:e.querySelector('.pn')});pts.push([p.lat,p.lng]);
+ });
+ cenOf(c).forEach(x=>{
+  const g=VIA_GEO[x.id];if(!g)return;
+  const m=L.marker([g.lat,g.lng],{icon:cenIcon(x),keyboard:true,draggable:true,zIndexOffset:200}).addTo(map);m.dragging.disable();
+  const e=m.getElement();e.setAttribute('role','button');e.setAttribute('aria-label',`Centro comercial ${x.name}`);
+  m.on('mouseover',()=>cenTip(x,e.querySelector('.cb')));m.on('mouseout',hide);e.addEventListener('focus',()=>cenTip(x,e.querySelector('.cb')));e.addEventListener('blur',hide);
+  m.on('click',()=>{hide();openCen(x,e)});m.on('dragstart',hide);m.on('dragend',()=>moved(x.id,m,x));
+  r.cen.push({x,m,e,inner:e.querySelector('.cb')});if(!x.far)pts.push([g.lat,g.lng]);
+ });
+ maps[c]=map;r.pts=pts;
+ const med=a=>a.slice().sort((x,y)=>x-y)[a.length>>1],ml=med(pts.map(q=>q[0])),mg=med(pts.map(q=>q[1])),near=pts.filter(q=>Math.hypot((q[0]-ml)*111,(q[1]-mg)*111)<9);
+ map.invalidateSize();map.fitBounds(near.length>2?near:pts,{padding:[40,40],maxZoom:15});/* puntos a >9 km de la mediana (p.ej. San Rafael) no estiran el encuadre */
+ if(editMode)setDrag(true);
+ paintPins(c);
+ return map;
+}
+function paintPins(c){
+ const r=recs[c];if(!r)return;const pa=pinActive();let k=0;
+ const sel=!!SEL&&(SEL.ids?byCity(c).some(p=>SEL.ids.has(p.id)):SEL.city===c);
+ r.pins.forEach(q=>{const m=sel?selHit(q.p):pa&&pinMatch(q.p),on=sel||pa;q.inner.classList.toggle('pn-hit',m);q.inner.classList.toggle('pn-rip',m&&k++<15);q.inner.classList.toggle('pn-off',on&&!m);q.inner.classList.toggle('pn-sel',!!(sel&&SEL.id===q.p.id))});
+ r.cen.forEach(q=>q.e.classList.toggle('cb-off',pa&&!cenMatch(q.x)));
+}
+/* ---------- drawer ---------- */
+function showDrawer(html,el){
+ trig=el;$('dBody').innerHTML=html;drawer.classList.add('on');bd.classList.add('on');drawer.setAttribute('aria-hidden','false');$('dClose').focus();
+}
+const fact2=(k,v)=>v?`<div class="fact"><span>${k}</span><b>${esc(v)}</b></div>`:'';
+const confTxt=o=>(o.edited?CL.manual:CL[o.conf])+(o.conf==='alta'||o.edited?'':' · ubicación por validar');
+function openPin(p,el){
+ const s=stOf(p),title=p.local||`${TL[p.type]} · ${p.centro||(p.type==='hibrida'?'Genérica y centros':'Genérica')}`;
+ let extra='';
+ if(p.type==='aero')extra=`<div class="fact"><span>Ubicaciones (${p.ubicaciones.length})</span><b>${p.ubicaciones.map(esc).join('<br>')}</b></div>`;
+ if(p.formatos&&p.formatos.length)extra=`<div class="fact"><span>Formatos de pantalla en el local (${p.formatos.length})</span><b>${p.formatos.map(x=>esc(x.canal.replace(/^Canal N\.º \d+ · /,'')+' · '+x.formato)).join('<br>')}</b></div>`;
+ if(p.vlines)extra=`<div class="fact"><span>Versiones</span><b>${p.vlines.map(esc).join('<br>')}</b></div>`;
+ const brand=!p.marca?(p.type==='valla'?'por confirmar':''):(p.marca==='DISCOVER'?`${p.marca} · en el PDM; por confirmar (probable error de marca)`:p.marca);
+ const inv=p.type==='valla'?(p.usd!=null?`${usd(p.usd)} · valor PDM, por confirmar 23/11`:'por confirmar'):(p.type==='aero'||p.type==='mural'?'por confirmar':'Sin dato en la extracción del PDM');
+ showDrawer(`<div class="dk">Vía pública · ${esc(p.city)} · ${TL[p.type]}</div><h3 class="dt" id="dTitle">${esc(title)}</h3>
+<div class="chips"><span class="dchip">${SL[s]}</span>${p.conf==='alta'||p.edited?'':'<span class="dchip m">Ubicación por validar</span>'}${p.marca==='DISCOVER'?'<span class="dchip m">Marca por confirmar</span>':''}</div>
+<div class="quote">${esc(p.msg)}</div>${fact2('Tipo',TL[p.type])}${fact2('Ciudad',p.city)}${fact2('Dirección',p.addr)}${fact2('Proveedor',p.prov)}${fact2('Medida',p.medida)}${p.seg?fact2('Segundaje',p.seg):''}${p.version?fact2('Versión',p.version):''}${p.centro?fact2('Centro',p.centro):''}${p.act?fact2('Activación del centro',actTxt(p.centro,p.act)):''}${extra}${p.piece?`<div class="fact"><span>Contenido de la pieza genérica</span><b>${PIECE.map(esc).join('<br>')}</b></div>`:''}${fact2('Fechas',rng(p.start,p.end)+(p.endNote&&p.endNote!=='PDM'?' · fin según ventana PDM':''))}${p.obs?fact2('Observación ATL',p.obs):''}${fact2('Inversión',p.inv||inv)}${fact2('Marca PDM',brand)}${fact2('Entrega de material',p.due?fl(p.due)+(p.dueTxt||' · según reporte ATL')+(TODAY<=p.due?' · pendiente':''):'por confirmar con ATL')}${fact2('Confianza de ubicación',confTxt(p))}${fact2('Búsqueda',p.q)}
+<div class="dnote">${p.nota?esc(p.nota)+'<br><br>':''}${p.fuenteTxt?esc(p.fuenteTxt):'Fuente: reporte de implementación ATL del 23/11 y PDM. La ubicación del pin sale de geocodificar la dirección del PDM y no es un dato del proveedor.'}${p.cluster>1?' Este pin se separó visualmente de otros que comparten la misma esquina; la coordenada real es la misma.':''}</div>`,el);
+}
+function openCen(x,el){
+ showDrawer(`<div class="dk">Vía pública · ${esc(x.city)} · Centro comercial</div><h3 class="dt" id="dTitle">${esc(x.name)}</h3>
+<div class="chips">${x.conf==='alta'||x.edited?'':'<span class="dchip m">Ubicación por validar</span>'}</div>
+<div class="quote">${x.act?esc(cenMsg(x.name,x.act)):'Fecha de activación por confirmar'}</div>${fact2('Activación',x.act?actTxt(x.name,x.act):'Fecha por confirmar')}${fact2('Grupo',x.group)}${fact2('Confianza de ubicación',confTxt(x))}
+<div class="dnote">${x.act?'Fecha de activación según el calendario de activaciones Kick off (F5).':'Mall de los Andes solo figura en el reporte ATL (2 vallas); su fecha de activación no consta en F4 ni F5.'} El marcador es un logo provisional.${x.id==='centro-mall-andes'?'<br><br>Mall de los Andes no aparece en la lista de centros de la pieza genérica; por confirmar con ATL.':''}</div>`,el);
+}
+/* ---------- edición de ubicaciones ---------- */
+function setDrag(on){Object.values(recs).forEach(r=>[...r.pins,...r.cen].forEach(q=>on?q.m.dragging.enable():q.m.dragging.disable()))}
+const recOf=id=>{for(const r of Object.values(recs)){const q=r.pins.find(z=>z.p.id===id)||r.cen.find(z=>z.x.id===id);if(q)return q}};
+function reicon(q){q.m.setIcon(pinIcon(q.p));q.e=q.m.getElement();q.inner=q.e.querySelector('.pn');q.e.setAttribute('aria-label',pinLabel(q.p))}
+function moved(id,m,o){
+ const ll=m.getLatLng(),prev=changes[id]?changes[id].prev:{lat:o.orig?o.orig.lat:VIA_GEO[id].lat,lng:o.orig?o.orig.lng:VIA_GEO[id].lng,conf:o.conf};
+ changes[id]={lat:+ll.lat.toFixed(6),lng:+ll.lng.toFixed(6),conf:'manual',edited:true,prev};
+ o.edited=true;
+ if(o.type){o.dx=o.dy=0;const q=recOf(id);m.setIcon(pinIcon(o));q.e=m.getElement();q.inner=q.e.querySelector('.pn');q.e.setAttribute('aria-label',pinLabel(o));q.e.classList.remove('pn-warn')}else m.getElement().classList.remove('pn-warn');
+ renderPanel();
+}
+function revert(id){
+ const c=changes[id],q=recOf(id);if(!c||!q)return;
+ const o=q.p||q.x;q.m.setLatLng([c.prev.lat,c.prev.lng]);delete changes[id];o.edited=false;
+ if(q.p){o.dx=o.dx0||0;o.dy=o.dy0||0;reicon(q)}else q.e.classList.toggle('pn-warn',!(o.conf==='alta'||o.conf==='manual'));
+ renderPanel();
+}
+addEventListener('beforeunload',e=>{if(Object.keys(changes).length){e.preventDefault();e.returnValue=''}});
+function mergedGeo(){const g=JSON.parse(JSON.stringify(VIA_GEO));Object.entries(changes).forEach(([id,c])=>{g[id]=Object.assign({},g[id],{lat:c.lat,lng:c.lng,conf:'manual',edited:true,previous:c.prev})});return g}
+function setEditLabel(){const n=Object.keys(changes).length;$('vEdit').textContent=editMode?`Salir de edición (${plural(n,'cambio','cambios')})`:'Modo edición de ubicaciones'}
+function renderPanel(){
+ const el=$('vPanel');el.hidden=!editMode;setEditLabel();if(!editMode)return;
+ const ks=Object.keys(changes);
+ el.innerHTML=`<b>Modo edición de ubicaciones.</b> Arrastra un pin o un centro a su lugar correcto. ${ks.length?`<b>${plural(ks.length,'punto cambiado','puntos cambiados')}</b>`:'Todavía no hay cambios.'}<ul>${ks.map(k=>`<li><span>${esc(k)}</span> · ${changes[k].prev.lat.toFixed(5)}, ${changes[k].prev.lng.toFixed(5)} → ${changes[k].lat.toFixed(5)}, ${changes[k].lng.toFixed(5)}<button class="vrev" type="button" data-rv="${esc(k)}" aria-label="Revertir ${esc(k)}">revertir</button></li>`).join('')}</ul><button class="vexp" id="vExp" type="button">Exportar coordenadas</button> <span class="sub" id="vExpMsg" aria-live="polite"></span>`;
+ el.querySelectorAll('[data-rv]').forEach(b=>b.onclick=()=>revert(b.dataset.rv));
+ $('vExp').onclick=()=>{
+  const txt=JSON.stringify(mergedGeo(),null,1),a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download='geo-corregido.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  let msg='Descargado geo-corregido.json';
+  try{navigator.clipboard.writeText(txt).then(()=>{$('vExpMsg').textContent=msg+' y copiado al portapapeles'},()=>{$('vExpMsg').textContent=msg})}catch(e){$('vExpMsg').textContent=msg}
+ };
+}
+$('vEdit').onclick=e=>{
+ editMode=!editMode;e.currentTarget.setAttribute('aria-pressed',editMode);card.classList.toggle('vedmode',editMode);setDrag(editMode);renderPanel();
+};
+/* ---------- refresh ---------- */
+function gmOf(c){return pinActive()&&(byCity(c).some(pinMatch)||cenOf(c).some(cenMatch))}
+function refresh(){
+ const pa=pinActive();
+ if(!pa)Object.keys(vov).forEach(k=>delete vov[k]);
+ CITIES.forEach(c=>{
+  const gm=gmOf(c),op=veff[c]=pa&&c in vov?vov[c]:!!(vopen[c]||gm),btn=card.querySelector(`[data-vc="${c}"]`),body=$('vb-'+c),row=card.querySelector(`[data-vrow="${c}"]`);
+  btn.classList.toggle('closed',!op);btn.setAttribute('aria-expanded',op);
+  const wasHidden=body.hidden;body.hidden=!op;
+  row.classList.toggle('rowhit',pa&&gm);row.classList.toggle('dim',pa&&!gm);
+  row.querySelectorAll('.cell').forEach((cl,i)=>{const d=dates[i],hl=pa&&byCity(c).some(p=>pinMatch(p)&&cellSt(p,d));cl.classList.toggle('hl',hl&&cl.classList.contains('hit'))});
+  if(op){const existed=!!maps[c],m=ensureMap(c);if(m&&existed&&wasHidden)m.invalidateSize();if(recs[c])paintPins(c)}
+ });
+ CITIES.forEach(c=>{if(recs[c])paintPins(c)});
+ const n=actions.filter(match).length,base=active()?plural(n,'acción destacada','acciones destacadas'):'',np=PINS.filter(pinMatch).length;
+ $('hcount').textContent=pa?[base,plural(np,'punto de vía pública','puntos de vía pública')].filter(Boolean).join(' · '):'';
+}
+window.viaRefresh=refresh;
+/* ---------- eventos ---------- */
+function toggleCity(c){const pa=pinActive();(pa?vov:vopen)[c]=!veff[c];hide();refresh();card.querySelector(`[data-vc="${c}"]`)?.focus()}
+card.addEventListener('click',e=>{
+ const b=e.target.closest('[data-vc]'),cl=e.target.closest('.hit[data-vd]');
+ if(b)toggleCity(b.dataset.vc);else if(cl){const d=cl.dataset.d;if(d!==DAYF&&!veff[cl.dataset.vd])toggleCity(cl.dataset.vd);DAYF=DAYF===d?null:d;dayPaint()}
+});
+card.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.hit[data-vd]')){e.preventDefault();e.target.click()}});
+card.addEventListener('mouseover',e=>{const c=e.target.closest('.hit[data-vd]');if(c)showStrip(c)});
+card.addEventListener('mouseout',e=>{if(e.target.closest('.hit[data-vd]'))hide()});
+card.addEventListener('focusin',e=>{const c=e.target.closest('.hit[data-vd]');if(c)showStrip(c)});
+card.addEventListener('focusout',e=>{if(e.target.closest('.hit[data-vd]'))hide()});
+function showStrip(el){
+ const c=el.dataset.vd,d=el.dataset.d,x=dt(d),o={act:0,pend:0,mat:0,fin:0};
+ byCity(c).forEach(p=>{const s=cellSt(p,d);if(s)o[s]++});
+ placeTip(el,`<div class="tdate">${DOWL[x.getDay()]} ${x.getDate()} ${MON[x.getMonth()]}</div><div class="tl">${c}</div>${['act','mat','pend','fin'].filter(k=>o[k]).map(k=>`<div class="tl">${o[k]} <span>— ${SL[k].toLowerCase()}</span></div>`).join('')}<div class="thint">Clic para ${DAYF===d?'quitar el foco del día':'enfocar este día'}</div>`);
+}
+/* filtro extra: tipo de vía pública */
+const sel=$('fTipo');sel.innerHTML='<option value="">Todos</option>'+Object.entries(TL).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+sel.onchange=e=>{f.tipo=e.target.value;hide();refresh()};
+$('clear').addEventListener('click',()=>{f.tipo='';sel.value='';SEL=null;DAYF=null;refresh();selPaint();dayPaint()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&(SEL||DAYF)&&!document.getElementById('drawer').classList.contains('on')){SEL=null;DAYF=null;selPaint();dayPaint()}});
+/* ---------- panel lateral del mapa (portado de Días Diners): locales por cadena ---------- */
+const ELS=c=>byCity(c);
+const TORD=Object.keys(TL);
+let SEL=null;const sopen={};
+const selHit=p=>SEL.ids?SEL.ids.has(p.id):SEL.id?p.id===SEL.id:p.type===SEL.type;
+const elSub=p=>[(p.formatos&&p.formatos.length?plural(p.formatos.length,'formato','formatos'):''),SL[stOf(p)],p.conf==='alta'||p.edited?'':'por validar'].filter(Boolean).join(' · ');
+function renderSide(c){
+ const el=$('vside-'+c);if(!el)return;
+ el.innerHTML=`<div class="vsh">Locales · ${ELS(c).length}</div>`+TORD.map(t=>{const L_=ELS(c).filter(p=>p.type===t);if(!L_.length)return'';const k=c+'|'+t,op=!!sopen[k],on=SEL&&!SEL.ids&&SEL.city===c&&!SEL.id&&SEL.type===t;
+  return`<div class="vsg"><button class="vst${on?' on':''}" data-st="${esc(k)}" aria-expanded="${op}" aria-pressed="${!!on}"><span class="chev">▾</span><i class="shp ${SHP[t]}"></i>${esc(TL[t])}<b>${L_.length}</b></button><ul${op?'':' hidden'}>${L_.map(p=>`<li><button class="vsi${SEL&&(SEL.ids?SEL.ids.has(p.id):SEL.id===p.id)?' on':''}" data-si="${esc(p.id)}" aria-pressed="${!!(SEL&&(SEL.ids?SEL.ids.has(p.id):SEL.id===p.id))}"><span class="a">${esc(p.local||p.addr||p.id)}</span><span class="s">${esc(elSub(p))}</span></button></li>`).join('')}</ul></div>`}).join('');
+}
+function selPaint(){CITIES.forEach(c=>{renderSide(c);paintPins(c)})}
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function focusPin(p){const r=recs[p.city],q=r&&r.pins.find(x=>x.p.id===p.id);if(!q)return;maps[p.city].setView([p.lat,p.lng],Math.max(maps[p.city].getZoom(),15),{animate:!RM});setTimeout(()=>pinTip(p,q.e),350)}
+card.addEventListener('click',e=>{
+ const st=e.target.closest('[data-st]'),si=e.target.closest('[data-si]');if(!st&&!si)return;
+ const box=e.target.closest('.vside'),c=box.id.slice(6);
+ const refocus=(a,k)=>card.querySelector(`[${a}="${CSS.escape(k)}"]`)?.focus();
+ if(st){const k=st.dataset.st,[,t]=k.split('|'),same=SEL&&SEL.city===c&&!SEL.id&&SEL.type===t;if(same)sopen[k]=!sopen[k];else sopen[k]=true;SEL=same?null:{city:c,type:t};selPaint();refocus('data-st',k);return}
+ const p=ELS(c).find(x=>x.id===si.dataset.si);if(!p)return;
+ if(SEL&&SEL.id===p.id){SEL=null;selPaint();hide();refocus('data-si',p.id);return}
+ SEL={city:c,type:p.type,id:p.id};selPaint();refocus('data-si',p.id);focusPin(p);
+});
+/* desde el heatmap (fila PANTALLAS · …): bajar al mapa e iluminar los locales */
+function goElement(id){
+ const p=PINS.find(x=>x.id===id);if(!p||!p.city)return;
+ const c=p.city;vopen[c]=true;vov[c]=true;SEL={city:c,type:p.type,id:p.id};sopen[c+'|'+p.type]=true;refresh();renderSide(c);
+ $('vb-'+c).scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});
+ setTimeout(()=>{if(maps[c])maps[c].invalidateSize();selPaint();focusPin(p);const b=card.querySelector(`[data-si="${CSS.escape(id)}"]`);if(b){b.focus({preventScroll:true});const sd=b.closest('.vside');if(sd.scrollHeight>sd.clientHeight)b.scrollIntoView({block:'nearest'})}},450);
+}
+function goSet(ids){
+ if(ids.length===1)return goElement(ids[0]);
+ const set=new Set(ids),els=PINS.filter(p=>set.has(p.id)&&p.city),cs=CITIES.filter(c=>els.some(p=>p.city===c));if(!cs.length)return;
+ SEL={ids:set};cs.forEach(c=>{vopen[c]=true;vov[c]=true;els.filter(p=>p.city===c).forEach(p=>sopen[c+'|'+p.type]=true)});refresh();
+ $('vb-'+cs[0]).scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});
+ setTimeout(()=>{const f0=card.querySelector('#vside-'+cs[0]+' .vsi.on');if(f0)f0.focus({preventScroll:true})},500);
+ setTimeout(()=>cs.forEach(c=>{const m=maps[c];if(!m)return;m.invalidateSize();selPaint();const pts=els.filter(p=>p.city===c&&p.lat!=null).map(p=>[p.lat,p.lng]);if(pts.length)m.fitBounds(pts,{padding:[50,50],maxZoom:15})}),450);
+}
+window.goElement=goElement;window.goSet=goSet;
+if(typeof openDrawer==='function'){const _od=openDrawer;openDrawer=function(a,el){if(a&&a.ooh&&a.ooh.length){hide();return goSet(a.ooh)}_od(a,el)}}
+build();refresh();
+/* sincroniza el scroll horizontal de las filas (solo la cabecera muestra barra) */
+(()=>{const rows=[...card.querySelectorAll('.scroll')];let lock=false;rows.forEach(s=>s.addEventListener('scroll',()=>{if(lock)return;lock=true;rows.forEach(o=>{if(o!==s)o.scrollLeft=s.scrollLeft});lock=false},{passive:true}))})();
+})();
+</script>
+</body>
+</html>

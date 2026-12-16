@@ -1,0 +1,1739 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discover Naviback · Resultados</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #090807; --surface: #15110F; --surface-alt: #1B1613; --surface-2: rgba(255,255,255,0.045);
+    --ink: #F5F3F2; --ink-2: #CFC6C0; --ink-3: #9C9087; --ink-4: #968A80; --ink-mute: #9C9087; --ink-dim: #968A80;
+    --border: rgba(255,161,120,0.10); --border-strong: rgba(255,161,120,0.22); --hairline: rgba(255,161,120,0.10);
+    --brand: #E67600; --accent: #E67600;
+    --neon: #E67600; --neon-2: #F88E38; --neon-3: #F66C3B; --neon-4: #FFC58A;
+    --up: #6BCB9B; --down: #F2574A; --flat: #9C9087;
+    --c-meta: #E67600; --c-google: #FFC58A; --c-owned: #9C9087;
+    --c-total: #F5F3F2; --c-other-paid: #F5F3F2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--bg); color: var(--ink);
+    font-family: 'DM Sans', system-ui, -apple-system, Segoe UI, sans-serif;
+    font-size: 14px; line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  body { padding: 28px 36px 80px 92px; max-width: 1560px; margin: 0 auto; background: radial-gradient(ellipse 60% 420px at 45% 220px, rgba(230,118,0,0.10), transparent 70%), var(--bg); min-height: 100vh; }
+  .rail{position:fixed;left:0;top:0;bottom:0;width:56px;background:rgba(12,10,8,.92);border-right:1px solid rgba(255,161,120,.08);display:flex;flex-direction:column;align-items:center;padding:14px 0;gap:10px;z-index:20}
+  .logo{width:30px;height:30px;border-radius:8px;background:#E67600;color:#090807;display:grid;place-items:center;font-weight:600;font-size:12px;margin-bottom:14px;box-shadow:0 0 14px rgba(230,118,0,.5)}
+  .logo.disc{background:radial-gradient(circle at 34% 30%,#FFB27A 0,#FF6000 55%,#C24400 100%);border-radius:50%;box-shadow:0 0 14px rgba(255,96,0,.5)}
+  .ib{width:36px;height:36px;border-radius:10px;border:0;background:transparent;color:#9C9087;display:grid;place-items:center;cursor:default;padding:0;text-decoration:none}
+  a.ib{cursor:pointer}
+  .ib svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  .ib.on{background:rgba(230,118,0,.12);color:#E67600}
+  .ib.on svg{filter:drop-shadow(0 0 6px rgba(230,118,0,.55))}
+  .sp{flex:1}
+  .ib:focus-visible,.chip:focus-visible,.preset-btn:focus-visible,.hm-btn:focus-visible{outline:1px solid #E67600;outline-offset:2px}
+  .chip{font-family:inherit;line-height:inherit}
+  .hm-sin{display:flex;align-items:center;padding:0 12px;height:30px;border:1px dashed var(--border-strong);border-radius:3px;color:var(--ink-3);font-size:11px;letter-spacing:0.04em;cursor:default}
+  .eff-scroll{overflow-x:auto}
+  .eff-table{min-width:760px}
+  .hero-tile.is-sin .tile-hero-value{font-family:'DM Sans',sans-serif;font-size:18px;font-weight:500;color:var(--ink-3)}
+  .hero-tile.is-sin .tile-sparkline,.hero-tile.is-sin .tile-kpis{display:none}
+  .trend-strip .trend-metric .m-value.is-sin{color:var(--ink-3);font-weight:500;font-size:13px}
+  .curve-dv{stroke:var(--c-other-paid);stroke-dasharray:5 4}
+  @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+  .hero-iso{width:52px;height:52px;border-radius:50%;flex-shrink:0;position:relative;z-index:1;background:radial-gradient(circle at 34% 30%,#FFB27A 0,#FF6000 55%,#C24400 100%);box-shadow:0 0 18px rgba(255,96,0,.45)}
+  .hero-h1{font-family:'Anton',sans-serif;font-weight:400;font-size:40px;letter-spacing:0.05em;line-height:1;color:var(--ink);margin-bottom:6px}
+  .hero-banner {
+    background: linear-gradient(135deg, #0A0807 0%, #17100C 55%, #2A1408 100%);
+    border-radius: 8px;
+    padding: 26px 32px;
+    margin-bottom: 22px;
+    display: flex; align-items: center; gap: 28px;
+    position: relative; overflow: hidden;
+    border: 1px solid rgba(255,161,120,0.14);
+    box-shadow: 0 12px 40px -12px rgba(0,0,0,0.6);
+  }
+  .hero-banner::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at 85% 50%, rgba(230,118,0,0.16) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .hero-lockup {
+    display: flex; align-items: center;
+    position: relative; z-index: 1;
+    flex-shrink: 0;
+  }
+  .hero-logo {
+    height: 68px; width: auto; display: block;
+  }
+  .hero-title-block { position: relative; z-index: 1; }
+  .hero-sub {
+    font-size: 11px; letter-spacing: 0.24em;
+    color: rgba(255,255,255,0.7);
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .hero-spacer { flex: 1; }
+  .hero-meta-strip {
+    position: relative; z-index: 1;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 4px;
+  }
+  .hero-meta-strip .k {
+    font-size: 9px; letter-spacing: 0.2em;
+    color: rgba(255,255,255,0.5); text-transform: uppercase;
+  }
+  .hero-meta-strip .v {
+    font-family: 'Anton', sans-serif; font-size: 16px;
+    color: #FFFFFF; letter-spacing: 0.05em;
+  }
+  @media (max-width: 780px) {
+    .hero-banner { flex-direction: column; align-items: flex-start; gap: 18px; padding: 20px 22px; }
+    .hero-divider { display: none; }
+    .hero-meta-strip { align-items: flex-start; }
+  }
+  .topbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 18px; margin-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+    gap: 24px; flex-wrap: wrap;
+  }
+  .topbar-left { display: flex; align-items: baseline; gap: 14px; }
+  .brand-title {
+    font-family: 'Anton', system-ui, sans-serif;
+    font-size: 26px; letter-spacing: 0.02em;
+    text-transform: uppercase; color: var(--ink);
+  }
+  .brand-sub { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); }
+  .topbar-right { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .meta-strip { font-size: 11px; letter-spacing: 0.06em; color: var(--ink-3); }
+  .meta-strip strong { color: var(--ink-2); font-weight: 500; }
+  .btn {
+    font-family: inherit; font-size: 12px; letter-spacing: 0.06em;
+    padding: 8px 14px; border-radius: 4px; cursor: pointer;
+    background: var(--surface); border: 1px solid var(--border-strong);
+    color: var(--ink-2); font-weight: 500; transition: all 0.15s;
+  }
+  .btn:hover { border-color: var(--ink-3); color: var(--ink); }
+  .btn.primary { background: var(--brand); color: #090807; border-color: var(--brand); }
+  .btn.primary:hover { background: #F88E38; }
+  .filters {
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 20px 24px; border-radius: 6px; margin-bottom: 24px;
+  }
+  .filters-row { display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-end; }
+  .filter-group { display: flex; flex-direction: column; gap: 6px; }
+  .filter-label { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); font-weight: 500; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .filter-label .hint { font-size: 10px; letter-spacing: 0.02em; text-transform: none; color: var(--ink-4); font-weight: 400; font-style: italic; }
+  .greeting-strip {
+    padding: 10px 2px 16px;
+    font-size: 12px; color: var(--ink-3);
+    letter-spacing: 0.02em;
+    font-style: italic;
+  }
+  .greeting-strip strong { font-style: normal; color: var(--ink-2); font-weight: 500; }
+  .btn.ad-mini {
+    position: fixed; bottom: 12px; right: 12px;
+    padding: 3px 7px; font-size: 9px; letter-spacing: 0.08em;
+    background: var(--surface); color: var(--ink-4); border: 1px solid var(--border);
+    border-radius: 3px; opacity: 0.55; z-index: 90;
+    font-weight: 500;
+    display: none;
+  }
+  .btn.ad-mini:hover { opacity: 1; color: var(--ink-3); border-color: var(--border-strong); }
+  .btn.ad-mini.visible-admin { display: inline-block; }
+  .trend-strip {
+    margin: 20px 0 6px; padding: 12px 18px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 4px;
+    display: flex; flex-wrap: wrap; gap: 26px; align-items: center;
+  }
+  .trend-strip .trend-label {
+    font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--ink-3); font-weight: 600;
+    padding-right: 14px; border-right: 1px solid var(--border);
+  }
+  .trend-strip .trend-metric { display: flex; flex-direction: column; gap: 1px; min-width: 92px; }
+  .trend-strip .trend-metric .m-label { font-size: 9px; color: var(--ink-3); letter-spacing: 0.08em; text-transform: uppercase; }
+  .trend-strip .trend-metric .m-value { font-size: 15px; font-weight: 600; color: var(--ink); line-height: 1.1; }
+  .trend-strip .trend-metric .m-delta { font-size: 11px; font-weight: 500; }
+  .trend-strip .trend-metric .m-delta.up { color: var(--up); }
+  .trend-strip .trend-metric .m-delta.down { color: var(--down); }
+  .trend-strip .trend-metric .m-delta.flat { color: var(--flat); }
+  @media (max-width: 700px) {
+    .trend-strip { gap: 16px; }
+    .trend-strip .trend-label { border-right: none; padding-right: 0; }
+  }
+  .presets { display: flex; gap: 4px; }
+  .preset-btn {
+    font-family: inherit; padding: 6px 12px; border-radius: 3px;
+    background: var(--surface); border: 1px solid var(--border-strong);
+    font-size: 12px; color: var(--ink-2); cursor: pointer; font-weight: 500;
+  }
+  .preset-btn.active { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+  input[type="date"] {
+    font-family: inherit; font-size: 13px; padding: 6px 10px;
+    border: 1px solid var(--border-strong); border-radius: 3px;
+    color: var(--ink); background: var(--surface);
+  }
+  .range-inputs { display: flex; gap: 6px; align-items: center; }
+  .range-inputs span { color: var(--ink-3); font-size: 12px; }
+  .chip-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip {
+    padding: 6px 12px; border-radius: 100px;
+    background: var(--surface); border: 1px solid var(--border-strong);
+    font-size: 12px; color: var(--ink-2); cursor: pointer; font-weight: 500;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .chip.active { background: rgba(230,118,0,.14); color: var(--ink); border-color: #E67600; }
+  .chip .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .compare-toggle { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--ink-2); cursor: pointer; }
+  .compare-toggle input { accent-color: var(--brand); }
+  .compare-range { display: none; gap: 6px; align-items: center; margin-top: 8px; }
+  .compare-range.visible { display: flex; }
+  section { margin-bottom: 32px; }
+  .section-label { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 12px; font-weight: 500; }
+  .hero-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .hero-tile {
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 20px 22px; border-radius: 6px;
+    display: flex; flex-direction: column;
+    border-top: 3px solid var(--c-meta);
+  }
+  .hero-tile.google { border-top-color: var(--c-google); }
+  .hero-tile.owned { border-top-color: var(--c-owned); }
+  .hero-tile.total { border-top-color: var(--brand); }
+  .tile-label { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 10px; font-weight: 500; }
+  .tile-hero-value {
+    font-family: 'Anton', sans-serif;
+    font-size: 46px; line-height: 1; letter-spacing: 0.01em;
+    color: var(--ink); margin-bottom: 4px;
+  }
+  .tile-hero-value .prefix, .tile-hero-value .suffix {
+    font-family: 'DM Sans', sans-serif; font-weight: 500;
+    font-size: 20px; color: var(--ink-3);
+  }
+  .tile-hero-value .prefix { margin-right: 4px; }
+  .tile-hero-value .suffix { margin-left: 4px; }
+  .tile-context { font-size: 12px; color: var(--ink-2); margin-top: 2px; }
+  .tile-delta { font-size: 12px; margin-top: 6px; font-weight: 500; }
+  .tile-delta.up { color: var(--up); }
+  .tile-delta.down { color: var(--down); }
+  .tile-delta.flat { color: var(--flat); }
+  .tile-sparkline { margin-top: 12px; height: 36px; }
+  .tile-kpis { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .kpi-mini { font-size: 11px; }
+  .kpi-mini .k { color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.08em; font-size: 10px; margin-bottom: 2px; }
+  .kpi-mini .v { color: var(--ink); font-weight: 600; font-size: 13px; }
+  .chart-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .chart-card { background: var(--surface); border: 1px solid var(--border); padding: 18px 22px; border-radius: 6px; position: relative; }
+  .chart-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2px; }
+  .chart-title { font-family: 'Anton', sans-serif; font-size: 18px; letter-spacing: 0.01em; color: var(--ink); }
+  .chart-subtitle { font-size: 11px; color: var(--ink-3); margin-bottom: 12px; letter-spacing: 0.02em; }
+  .chart-legend { display: flex; gap: 16px; margin-bottom: 8px; font-size: 12px; color: var(--ink-2); flex-wrap: wrap; align-items: center; }
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+  .legend-dot { width: 12px; height: 3px; border-radius: 2px; }
+  .chart-container { position: relative; }
+  svg { display: block; width: 100%; overflow: visible; }
+  .grid-line { stroke: var(--border); stroke-width: 1; }
+  .axis-label { fill: var(--ink-3); font-size: 10px; }
+  .curve { fill: none; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
+  .curve-meta { stroke: var(--c-meta); }
+  .curve-google { stroke: var(--c-google); }
+  .curve-owned { stroke: var(--c-owned); }
+  .curve-total { stroke: var(--c-total); stroke-width: 3.5; }
+  .marker-line { stroke: var(--neon-2); stroke-width: 1.5; stroke-dasharray: 4 3; opacity: 0.6; }
+  .marker-label { fill: var(--neon-2); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; }
+  .crosshair { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 2 3; opacity: 0; pointer-events: none; }
+  .crosshair.visible { opacity: 0.7; }
+  .cross-dot { pointer-events: none; opacity: 0; }
+  .cross-dot.visible { opacity: 1; }
+  .tooltip {
+    position: absolute; background: #241C18; color: var(--ink); border: 1px solid var(--border-strong);
+    padding: 10px 12px; border-radius: 4px; font-size: 12px;
+    pointer-events: none; opacity: 0; transition: opacity 0.1s;
+    white-space: nowrap; z-index: 100;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+  }
+  .tooltip.visible { opacity: 0.96; }
+  .tooltip .tt-date { font-weight: 600; margin-bottom: 6px; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+  .tooltip .tt-row { display: flex; justify-content: space-between; gap: 16px; padding: 2px 0; }
+  .tooltip .tt-label { display: flex; align-items: center; gap: 6px; }
+  .tooltip .tt-value { font-weight: 600; }
+  .tooltip .tt-dot { width: 8px; height: 2px; border-radius: 1px; }
+  .mix-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px;
+  }
+  .mix-row:last-child { border-bottom: none; }
+  .mix-label { color: var(--ink); flex: 1; display: flex; align-items: center; gap: 8px; }
+  .mix-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .mix-bar-container { flex: 1.5; margin: 0 16px; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .mix-bar { height: 100%; border-radius: 3px; }
+  .mix-num { color: var(--ink); font-weight: 600; min-width: 90px; text-align: right; font-size: 12px; }
+  .mix-num .pct { color: var(--ink-3); font-weight: 400; margin-left: 6px; }
+  .eff-table { width: 100%; border-collapse: collapse; }
+  .eff-table th, .eff-table td { padding: 10px 12px; text-align: right; }
+  .eff-table th:first-child, .eff-table td:first-child { text-align: left; }
+  .eff-table thead th { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); font-weight: 500; border-bottom: 1px solid var(--border); }
+  .eff-table tbody tr { border-bottom: 1px solid var(--border); }
+  .eff-table tbody tr:last-child { border-bottom: none; }
+  .eff-table .platform { color: var(--ink); font-weight: 600; display: flex; align-items: center; gap: 8px; }
+  .eff-table .num { color: var(--ink); font-weight: 500; }
+  .eff-table .num-highlight { color: var(--ink); font-weight: 600; font-family: 'Anton', sans-serif; font-size: 16px; }
+  .plat-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .delta.up { color: var(--up); }
+  .delta.down { color: var(--down); }
+  .delta.flat { color: var(--flat); }
+  .note-row { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--neon-3); padding: 12px 16px; border-radius: 4px; margin-bottom: 8px; }
+  .note-row.attention { border-left-color: var(--neon); }
+  .note-title { font-size: 12px; font-weight: 600; color: var(--ink); margin-bottom: 3px; }
+  .note-body { font-size: 12px; color: var(--ink-2); line-height: 1.55; }
+  .bit-item {
+    display: grid; grid-template-columns: 90px 1fr;
+    gap: 16px; padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .bit-item:last-child { border-bottom: none; }
+  .bit-date {
+    font-family: 'Anton', sans-serif; font-size: 14px;
+    color: var(--ink); letter-spacing: 0.02em;
+  }
+  .bit-date .day-num { display: block; font-size: 26px; line-height: 1; margin-bottom: 2px; }
+  .bit-date .month { font-size: 10px; color: var(--ink-3); letter-spacing: 0.14em; text-transform: uppercase; }
+  .bit-body { display: flex; flex-direction: column; gap: 4px; }
+  .bit-type { font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3); display: inline-block; font-weight: 600; width: fit-content; }
+  .bit-title { font-size: 14px; font-weight: 600; color: var(--ink); }
+  .bit-desc { font-size: 12px; color: var(--ink-2); line-height: 1.55; }
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); display: none; justify-content: center; align-items: center; z-index: 200; padding: 20px; }
+  .modal-overlay.visible { display: flex; }
+  .modal { background: var(--surface); border-radius: 8px; padding: 28px; max-width: 640px; width: 100%; max-height: 90vh; overflow-y: auto; }
+  .modal-title { font-family: 'Anton', sans-serif; font-size: 22px; color: var(--ink); margin-bottom: 4px; }
+  .modal-subtitle { font-size: 12px; color: var(--ink-3); margin-bottom: 20px; }
+  .dropzone { border: 2px dashed var(--border-strong); border-radius: 6px; padding: 30px; text-align: center; margin-bottom: 12px; color: var(--ink-3); font-size: 13px; cursor: pointer; transition: all 0.15s; }
+  .dropzone:hover, .dropzone.dragover { border-color: var(--brand); background: var(--surface-alt); color: var(--ink-2); }
+  .dropzone strong { color: var(--ink); }
+  .upload-instructions { background: var(--surface-alt); padding: 14px 16px; border-radius: 4px; font-size: 12px; color: var(--ink-2); line-height: 1.6; margin-bottom: 12px; }
+  .upload-instructions strong { color: var(--ink); }
+  .upload-instructions code { background: var(--surface); padding: 1px 5px; border-radius: 2px; font-family: 'DM Sans', monospace; font-size: 11px; }
+  .upload-status { padding: 10px 14px; border-radius: 4px; font-size: 12px; margin-bottom: 8px; display: none; }
+  .upload-status.visible { display: block; }
+  .upload-status.success { background: rgba(107,203,155,0.10); color: var(--up); border: 1px solid var(--up); }
+  .upload-status.error { background: rgba(242,87,74,0.10); color: var(--down); border: 1px solid var(--down); }
+  .modal-actions { display: flex; justify-content: space-between; gap: 10px; margin-top: 16px; align-items: center; }
+  footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 11px; color: var(--ink-3); letter-spacing: 0.04em; }
+  footer strong { color: var(--ink-2); font-weight: 500; }
+  footer code { background: var(--surface-alt); padding: 2px 6px; border-radius: 3px; font-family: 'DM Sans', monospace; }
+  @media (max-width: 1100px) {
+    body { padding: 20px 16px 40px 72px; }
+    .hero-grid { grid-template-columns: repeat(2, 1fr); }
+    .chart-row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .tile-hero-value { font-size: 38px; }
+  }
+  .tile-progress-wrap { margin: 8px 0 10px; }
+  .tile-progress-bar { width: 100%; height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; }
+  .tile-progress-fill { height: 100%; border-radius: 3px; transition: width 0.4s ease; }
+  #campaign-metrics-grid { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 1100px) { #campaign-metrics-grid { grid-template-columns: repeat(2, 1fr); } } @media (max-width: 780px) { #campaign-metrics-grid { grid-template-columns: 1fr; } }
+  .hero-tile.campaign-inversion { border-top: 2px solid #E67600; }
+  .hero-tile.campaign-socios { border-top: 2px solid #F88E38; }
+  .hero-tile.audiencia-google { border-top: 2px solid #FFC58A; }
+  /* Vista rapida: hero-tiles centrado, 3 columnas */
+  #hero-tiles { grid-template-columns: repeat(3, 1fr); justify-items: stretch; }
+  @media (max-width: 1100px) { #hero-tiles { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 780px) { #hero-tiles { grid-template-columns: 1fr; } }
+  /* Meta y Google: 5 columnas de KPIs para mostrar hoy vs promedio */
+  #hero-tiles .hero-tile:not(.owned) .tile-kpis { grid-template-columns: repeat(5, 1fr); gap: 4px; }
+  #hero-tiles .hero-tile:not(.owned) .kpi-mini .v { font-size: 12px; }
+  #hero-tiles .hero-tile:not(.owned) .kpi-mini .k { font-size: 10px; }
+  @media (max-width: 780px) { #hero-tiles .hero-tile:not(.owned) .tile-kpis { grid-template-columns: repeat(3, 1fr); } }
+  .audiencia-stack { display: flex; height: 8px; border-radius: 4px; overflow: hidden; margin: 8px 0 10px; background: rgba(255,255,255,0.08); }
+  .aud-clean { background: #E67600; height: 100%; }
+  .aud-dirty { background: rgba(255,255,255,0.18); height: 100%; }
+  .aud-status { font-size: 11px; font-weight: 500; color: var(--ink-3); margin-bottom: 8px; }
+  .pend { padding: 22px 6px; color: var(--ink-3); font-size: 12px; line-height: 1.6; }
+
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;width:0;height:0"><defs><symbol id="i-est" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol><symbol id="i-res" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol><symbol id="i-mat" viewBox="0 0 24 24"><path d="M12 3l9 5v8l-9 5-9-5V8z M3 8l9 5 9-5M12 13v8"/></symbol><symbol id="i-set" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></symbol></defs></svg>
+<aside class="rail">
+<div class="logo disc" role="img" aria-label="Discover"></div>
+<a class="ib" href="index.html" title="Estado" aria-label="Estado"><svg><use href="#i-est"/></svg></a>
+<a class="ib on" href="resultados.html" title="Resultados" aria-label="Resultados" aria-current="page"><svg><use href="#i-res"/></svg></a>
+<button class="ib" title="Próximamente" aria-label="Materiales, próximamente" aria-disabled="true"><svg><use href="#i-mat"/></svg></button>
+<div class="sp"></div>
+<button class="ib" title="Próximamente" aria-label="Ajustes, próximamente" aria-disabled="true"><svg><use href="#i-set"/></svg></button>
+</aside>
+
+<div class="hero-banner">
+  <div class="hero-iso" role="img" aria-label="Discover"></div>
+  <div class="hero-title-block">
+    <h1 class="hero-h1">NAVIBACK</h1>
+    <div class="hero-sub">Resultados · Discover Ecuador</div>
+  </div>
+  <div class="hero-spacer"></div>
+  <div class="hero-meta-strip">
+    <span class="k">Ventana activa</span>
+    <span class="v" id="ts-range-hero">—</span>
+  </div>
+</div>
+<div class="topbar">
+  <div class="topbar-left">
+    <span class="brand-title">Vista de campaña</span>
+    <span class="brand-sub">Meta · Google · DV360 · GA4</span>
+  </div>
+  <div class="topbar-right">
+    <div class="meta-strip">Ventana <strong id="ts-range">—</strong></div>
+  </div>
+</div>
+
+<div class="filters">
+  <div class="filters-row">
+    <div class="filter-group">
+      <div class="filter-label">Rango <span class="hint">escoge el período a revisar</span></div>
+      <div class="presets" id="presets"><button class="preset-btn" data-preset="7d">7d</button><button class="preset-btn" data-preset="14d">14d</button><button class="preset-btn" data-preset="28d">28d</button><button class="preset-btn active" data-preset="all">Campaña</button><button class="preset-btn" data-preset="custom">Custom</button></div>
+    </div>
+    <div class="filter-group">
+      <div class="filter-label">Fechas <span class="hint">o elige un rango custom</span></div>
+      <div class="range-inputs">
+        <input type="date" id="date-from" min="2026-12-08" max="2026-12-15"><span>→</span><input type="date" id="date-to" min="2026-12-08" max="2026-12-15">
+      </div>
+    </div>
+    <div class="filter-group">
+      <div class="filter-label">Plataformas <span class="hint">selecciona o quita las que quieras ver</span></div>
+      <div class="chip-group" id="platform-chips"></div>
+    </div>
+    <div class="filter-group">
+      <div class="filter-label">Etapas <span class="hint">Aparecer, Activar y Hacer volver</span></div>
+      <div class="chip-group" id="etapa-chips"></div>
+    </div>
+    <div class="filter-group">
+      <div class="filter-label">Formatos <span class="hint">filtra por tipo de creativo</span></div>
+      <div class="chip-group" id="formato-chips"></div>
+    </div>
+  </div>
+  <div style="margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border);">
+    <label class="compare-toggle">
+      <input type="checkbox" id="compare-custom-toggle">
+      Comparar contra un rango custom (en lugar del período previo automático)
+    </label>
+    <div class="compare-range" id="compare-range">
+      <span style="font-size:11px;color:var(--ink-3);text-transform:uppercase;letter-spacing:0.1em;">Comparar vs:</span>
+      <input type="date" id="cmp-from" min="2026-12-08" max="2026-12-15"><span>→</span><input type="date" id="cmp-to" min="2026-12-08" max="2026-12-15">
+    </div>
+  </div>
+</div>
+
+<div class="trend-strip" id="trend-strip" hidden></div>
+
+<section id="campaign-metrics-section">
+  <div class="section-label">Métricas de campaña · vista general</div>
+  <div class="hero-grid" id="campaign-metrics-grid">
+    <div class="hero-tile campaign-inversion">
+      <div class="tile-label" id="cm-inv-label">Inversión Meta · presupuesto de plataforma</div>
+      <div class="tile-hero-value" id="cm-inv-pct">—</div>
+      <div class="tile-context" id="cm-inv-ctx">Pendiente de carga</div>
+      <div class="tile-progress-wrap"><div class="tile-progress-bar"><div class="tile-progress-fill" id="cm-inv-fill" style="width:0%;background:#E67600"></div></div></div>
+      <div class="tile-kpis">
+        <div class="kpi-mini"><div class="k">Gastado Meta</div><div class="v" id="cm-inv-exec">—</div></div>
+        <div class="kpi-mini"><div class="k">Presup. Meta</div><div class="v" id="cm-inv-new">—</div></div>
+        <div class="kpi-mini"><div class="k">Restante</div><div class="v" id="cm-inv-daily">—</div></div>
+        <div class="kpi-mini"><div class="k">Días rest.</div><div class="v" id="cm-inv-days">—</div></div>
+        <div class="kpi-mini"><div class="k">Meta plat/día</div><div class="v" id="cm-inv-meta">—</div></div>
+        <div class="kpi-mini"><div class="k">Google + DV360</div><div class="v" id="cm-inv-google">—</div></div>
+      </div>
+    </div>
+    <div class="hero-tile campaign-socios">
+      <div class="tile-label" id="cm-soc-label">Registros · meta integral 16.000</div>
+      <div class="tile-hero-value" id="cm-soc-val">—</div>
+      <div class="tile-subnote" id="cm-soc-subnote" style="font-size:11px;color:var(--ink-3);margin-top:-2px;margin-bottom:6px;"></div>
+      <div class="tile-context" id="cm-soc-ctx">Pendiente de carga</div>
+      <div class="tile-progress-wrap"><div class="tile-progress-bar"><div class="tile-progress-fill" id="cm-soc-fill" style="width:0%;background:#E67600"></div></div></div>
+      <div class="tile-kpis">
+        <div class="kpi-mini"><div class="k">Registros</div><div class="v" id="cm-soc-conf">—</div></div>
+        <div class="kpi-mini"><div class="k">Meta</div><div class="v" id="cm-soc-meta">16.000</div></div>
+        <div class="kpi-mini"><div class="k">Avance</div><div class="v" id="cm-soc-adv">—</div></div>
+        <div class="kpi-mini"><div class="k">Proyección</div><div class="v" id="cm-soc-proj">—</div></div>
+        <div class="kpi-mini"><div class="k">% cierre</div><div class="v" id="cm-soc-pctclose">—</div></div>
+        <div class="kpi-mini"><div class="k">Ventana</div><div class="v" id="cm-soc-window">—</div></div>
+      </div>
+    </div>
+    <div class="hero-tile audiencia-google">
+      <div class="tile-label">Salud audiencias Google · últimos 7 días</div>
+      <div class="tile-hero-value" id="cm-aud-pct">—</div>
+      <div class="tile-context" id="cm-aud-ctx">Pendiente de carga: export de Google Ads por segmento de audiencia (CSV)</div>
+      <div class="audiencia-stack"><div class="aud-clean" id="cm-aud-clean" style="width:0%"></div><div class="aud-dirty" id="cm-aud-dirty" style="width:0%"></div></div>
+      <div class="aud-status" id="cm-aud-status">Mide qué parte del gasto de Demand Gen cae dentro de la base (Customer Match y remarketing)</div>
+      <div class="tile-kpis">
+        <div class="kpi-mini"><div class="k">Base 7d</div><div class="v" id="cm-aud-clean-cost">—</div></div>
+        <div class="kpi-mini"><div class="k">Fuera 7d</div><div class="v" id="cm-aud-dirty-cost">—</div></div>
+        <div class="kpi-mini"><div class="k">Impr base</div><div class="v" id="cm-aud-clean-impr">—</div></div>
+        <div class="kpi-mini"><div class="k">Impr fuera</div><div class="v" id="cm-aud-dirty-impr">—</div></div>
+        <div class="kpi-mini"><div class="k">Hoy % base</div><div class="v" id="cm-aud-today">—</div></div>
+        <div class="kpi-mini"><div class="k">Días en base</div><div class="v" id="cm-aud-streak">—</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<section>
+  <div class="section-label">Vista rápida · <span id="range-desc">—</span></div>
+  <div class="hero-grid" id="hero-tiles"></div>
+</section>
+
+<section>
+  <div class="section-label">Heatmap por día × fuente · 8-dic → hoy</div>
+  <div class="chart-card" style="padding:16px 0 20px">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 20px 12px;border-bottom:1px solid var(--hairline,rgba(255,161,120,0.10));margin-bottom:12px">
+      <div style="display:flex;align-items:center;gap:12px;font-size:11px;color:var(--ink-mute,#9C9087);letter-spacing:0.06em;text-transform:uppercase">
+        <span id="hm-mode-label">Registros por día</span>
+        <span style="display:inline-flex;gap:2px" id="hm-scale">
+          <span style="width:12px;height:12px;border-radius:2px;background:rgba(230,118,0,0.15)"></span>
+          <span style="width:12px;height:12px;border-radius:2px;background:rgba(230,118,0,0.4)"></span>
+          <span style="width:12px;height:12px;border-radius:2px;background:rgba(230,118,0,0.65)"></span>
+          <span style="width:12px;height:12px;border-radius:2px;background:rgba(230,118,0,0.85)"></span>
+          <span style="width:12px;height:12px;border-radius:2px;background:rgba(230,118,0,1)"></span>
+        </span>
+        <span style="color:var(--ink-dim,#968A80);text-transform:none;letter-spacing:0.02em">escala por fuente</span>
+      </div>
+      <div style="display:inline-flex;background:var(--surface-2,rgba(255,255,255,0.045));border:1px solid var(--hairline,rgba(255,161,120,0.10));border-radius:999px;padding:3px" id="hm-toggle">
+        <button type="button" aria-pressed="true" data-hm-mode="leads" class="hm-btn active">REGISTROS</button>
+        <button type="button" aria-pressed="false" data-hm-mode="spend" class="hm-btn">GASTO</button>
+      </div>
+    </div>
+    <div style="overflow-x:auto;padding:0 20px">
+      <div id="hm-months" style="display:grid;grid-template-columns:130px 1fr;gap:10px;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--hairline,rgba(255,161,120,0.10));font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-mute,#9C9087);font-weight:600"></div>
+      <div id="hm-grid" style="display:grid;grid-template-columns:130px 1fr;gap:10px"></div>
+    </div>
+  </div>
+  <style>
+    #hm-toggle .hm-btn { border:0; background:transparent; color:var(--ink-mute,#9C9087); font-family:inherit; font-size:11px; font-weight:700; padding:6px 14px; border-radius:999px; cursor:pointer; letter-spacing:0.06em; }
+    #hm-toggle .hm-btn.active { background:var(--ink,#F5F3F2); color:#090807; }
+    #hm-toggle .hm-btn:hover:not(.active) { color:var(--ink,#F5F3F2); }
+    .hm-month { border-left:1px solid var(--hairline,rgba(255,161,120,0.10)); padding:2px 0 2px 6px; }
+    .hm-row-label { display:flex; flex-direction:column; justify-content:center; padding-left:8px; gap:3px; }
+    .hm-row-label .name { font-family:'Anton','DM Sans',sans-serif; font-size:20px; letter-spacing:0.5px; color:var(--ink,#F5F3F2); line-height:1; }
+    .hm-row-label .total { font-size:10px; color:var(--ink-mute,#9C9087); letter-spacing:0.06em; text-transform:uppercase; font-variant-numeric:tabular-nums; }
+    .hm-cells { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(28px,1fr); grid-template-rows:30px; gap:3px; }
+    .hm-cell { border-radius:3px; background:var(--surface-2,rgba(255,255,255,0.045)); cursor:pointer; outline:0 solid transparent; transition:outline 0.08s; }
+    .hm-cell:hover { outline:2px solid var(--ink,#F5F3F2); outline-offset:1px; z-index:2; position:relative; }
+    .hm-cell.empty { opacity:0.35; }
+    .hm-tip { position:fixed; background:#1B1613; color:var(--ink,#F5F3F2); border:1px solid var(--hairline,rgba(255,161,120,0.10)); border-radius:6px; padding:12px 14px; font-size:12px; min-width:220px; box-shadow:0 10px 30px rgba(0,0,0,0.6); pointer-events:none; opacity:0; transform:translateY(-4px); transition:opacity 0.1s,transform 0.1s; z-index:1000; font-variant-numeric:tabular-nums; }
+    .hm-tip.visible { opacity:1; transform:translateY(0); }
+    .hm-tip .date { font-family:'Anton',sans-serif; font-size:18px; letter-spacing:0.5px; margin-bottom:8px; padding-bottom:6px; border-bottom:1px solid var(--hairline,rgba(255,161,120,0.10)); }
+    .hm-tip .src { font-size:10px; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:8px; font-weight:600; }
+    .hm-tip .r { display:flex; justify-content:space-between; gap:20px; padding:3px 0; }
+    .hm-tip .k { color:var(--ink-mute,#9C9087); font-size:11px; }
+    .hm-tip .v { font-family:'Anton',sans-serif; font-size:16px; letter-spacing:0.5px; }
+    .hm-tip .v.mono { font-family:'DM Sans',monospace; font-size:12px; font-weight:500; }
+  </style>
+  <div class="hm-tip" id="hm-tip"></div>
+</section>
+
+<section>
+  <div class="section-label">Tendencia diaria</div>
+  <div class="chart-row">
+    <div class="chart-card">
+      <div class="chart-header"><span class="chart-title">Coste diario</span><span class="chart-subtitle">USD invertido por plataforma</span></div>
+      <div class="chart-legend" id="cost-legend"></div>
+      <div class="chart-container"><div id="chart-cost"></div><div class="tooltip" id="tt-cost"></div></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-header"><span class="chart-title">Registros / día</span><span class="chart-subtitle">Registro completado por plataforma (pixel Meta; GA4 pendiente)</span></div>
+      <div class="chart-legend" id="leads-legend"></div>
+      <div class="chart-container"><div id="chart-leads"></div><div class="tooltip" id="tt-leads"></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="chart-row">
+    <div class="chart-card">
+      <div class="chart-header"><span class="chart-title">Costo por registro (CPA)</span><span class="chart-subtitle">Gasto ÷ registros · por día por plataforma</span></div>
+      <div class="chart-legend" id="cpl-legend"></div>
+      <div class="chart-container"><div id="chart-cpl"></div><div class="tooltip" id="tt-cpl"></div></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-header"><span class="chart-title">CTR &amp; Frecuencia Meta</span><span class="chart-subtitle">Solo Meta paid · CTR% y frecuencia diaria</span></div>
+      <div class="chart-legend" id="ctrfreq-legend"></div>
+      <div class="chart-container"><div id="chart-ctr-freq"></div><div class="tooltip" id="tt-ctrfreq"></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">Eficiencia · <span id="range-desc-2">—</span> · delta vs. comparación</div>
+  <div class="chart-card">
+    <div class="eff-scroll"><table class="eff-table" id="eff-table">
+      <thead>
+        <tr>
+          <th>Plataforma</th><th>Gasto</th><th>Impresiones</th><th>Clicks</th>
+          <th>Registros</th><th>CPM</th><th>CPC</th><th>CTR</th><th>CVR</th><th>CPA</th><th>Freq</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table></div>
+  </div>
+</section>
+
+<section>
+  <div class="chart-row">
+    <div class="chart-card">
+      <div class="chart-header"><span class="chart-title">Mix por fuente</span><span class="chart-subtitle">% del total de registros por fuente en el rango</span></div>
+      <div id="mix-list"></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-header"><span class="chart-title">Bitácora · qué se ha hecho</span><span class="chart-subtitle">Decisiones y ajustes de la pauta</span></div>
+      <div id="bitacora-list"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>Discover Naviback</strong> · Resultados · fuentes: Meta Ads (pixel) · Google Ads · DV360 · GA4 · Última lectura Meta: <strong id="ts-meta-snap">—</strong>
+</footer>
+
+<button class="btn ad-mini" id="btn-upload" title="">AD</button>
+
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <div class="modal-title">Cargar datos</div>
+    <div class="modal-subtitle">CSV de GA4 (registros por fuente) y de Google Ads (segmentos de audiencia)</div>
+    <div class="dropzone" id="dropzone-ga4">
+      <strong>GA4</strong> · Fecha, Fuente/medio, Usuarios activos
+      <input type="file" accept=".csv" style="display:none" id="file-ga4">
+    </div>
+    <div class="dropzone" id="dropzone-google">
+      <strong>Google Ads</strong> · Día, Segmento de audiencia, Impr., Coste, Clics
+      <input type="file" accept=".csv" style="display:none" id="file-google">
+    </div>
+    <div class="upload-status" id="upload-status"></div>
+    <span id="ts-meta-snap-modal" style="display:none">—</span>
+    <div class="modal-actions">
+      <button class="btn primary" id="btn-download">Descargar HTML actualizado</button>
+      <button class="btn" id="btn-cancel">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const DATA = {"generated_at":"2026-12-15","meta_snapshot_date":"2026-12-14","date_min":"2026-12-08","date_max":"2026-12-15","days_count":8,"fecha_parcial":"2026-12-15","groups":{"paid":["Meta Paid","Google Paid","YouTube Paid","DV360 Paid","TikTok Paid","Primicias Paid"],"owned":["Salesforce","WhatsApp","App Diners","Email otros"],"organic":["Google Organic","Instagram Organic","Directo"],"all":["Meta Paid","Google Paid","YouTube Paid","DV360 Paid","TikTok Paid","Primicias Paid","Salesforce","WhatsApp","App Diners","Email otros","Google Organic","Instagram Organic","Directo","Tagging roto","Otros"]},"etapas":["APARECER","ACTIVAR","HACER VOLVER"],"formatos":["Video/Reels","Estáticos","Dinámicos","Álbum","Otros"],"google_ads_etapa":"ACTIVAR","google_ads_formato":"Estáticos","meta_integral":16000,"fecha_cierre":"2026-12-30","fuentes":{"registros_meta":"pixel","ga4":false,"google_ads":true},"sin_lectura":{"google":false,"google_registros":true,"otros_paid":true,"propios":true,"organico":true},"daily":[{"date":"2026-12-08","ga4":{"Meta Paid":190,"Google Paid":0,"YouTube Paid":0,"DV360 Paid":0,"TikTok Paid":0,"Primicias Paid":0,"Salesforce":0,"WhatsApp":0,"App Diners":0,"Email otros":0,"Google Organic":0,"Instagram Organic":0,"Directo":0,"Tagging roto":0,"Otros":0},"meta":{"APARECER":{"Video/Reels":{"spend":1.14,"impr":681,"reach":640,"clicks":14,"reg":0,"thru":410,"freq":1.06}},"ACTIVAR":{"Dinámicos":{"spend":161.91,"impr":47684,"reach":26541,"clicks":479,"reg":190,"thru":0,"freq":1.8}}},"google_ads":{"clean_cost":0,"dirty_cost":0,"clean_impr":0,"dirty_impr":0,"clean_clicks":0,"dirty_clicks":0}},{"date":"2026-12-09","ga4":{"Meta Paid":618,"Google Paid":0,"YouTube Paid":0,"DV360 Paid":0,"TikTok Paid":0,"Primicias Paid":0,"Salesforce":0,"WhatsApp":0,"App Diners":0,"Email otros":0,"Google Organic":0,"Instagram Organic":0,"Directo":0,"Tagging roto":0,"Otros":0},"meta":{"APARECER":{"Video/Reels":{"spend":17.22,"impr":8500,"reach":3799,"clicks":84,"reg":2,"thru":6532,"freq":2.24},"Álbum":{"spend":5.77,"impr":15765,"reach":10852,"clicks":19,"reg":1,"thru":0,"freq":1.45}},"ACTIVAR":{"Dinámicos":{"spend":868.33,"impr":267769,"reach":71733,"clicks":2064,"reg":615,"thru":0,"freq":3.73}}},"google_ads":{"clean_cost":0,"dirty_cost":0,"clean_impr":0,"dirty_impr":0,"clean_clicks":0,"dirty_clicks":0}},{"date":"2026-12-10","ga4":{"Meta Paid":277,"Google Paid":0,"YouTube Paid":0,"DV360 Paid":0,"TikTok Paid":0,"Primicias Paid":0,"Salesforce":0,"WhatsApp":0,"App Diners":0,"Email otros":0,"Google Organic":0,"Instagram Organic":0,"Directo":0,"Tagging roto":0,"Otros":0},"meta":{"APARECER":{"Video/Reels":{"spend":43.37,"impr":23372,"reach":11402,"clicks":76,"reg":0,"thru":9458,"freq":2.05},"Álbum":{"spend":11.66,"impr":28242,"reach":15295,"clicks":45,"reg":2,"thru":0,"freq":1.85}},"ACTIVAR":{"Dinámicos":{"spend":706.69,"impr":243491,"reach":77324,"clicks":1452,"reg":275,"thru":0,"freq":3.15}}},"google_ads":{"clean_cost":130.93,"dirty_cost":0,"clean_impr":15627,"dirty_impr":0,"clean_clicks":275,"dirty_clicks":0}},{"date":"2026-12-11","ga4":{"Meta Paid":151,"Google Paid":0,"YouTube Paid":0,"DV360 Paid":0,"TikTok Paid":0,"Primicias Paid":0,"Salesforce":0,"WhatsApp":0,"App Diners":0,"Email otros":0,"Google Organic":0,"Instagram Organic":0,"Directo":0,"Tagging roto":0,"Otros":0},"meta":{"APARECER":{"Video/Reels":{"spend":70.01,"impr":53377,"reach":26822,"clicks":98,"reg":2,"thru":9447,"freq":1.99},"Álbum":{"spend":13.83,"impr":27539,"reach":14807,"clicks":28,"reg":1,"thru":0,"freq":1.86}},"ACTIVAR":{"Dinámicos":{"spend":661.47,"impr":231206,"reach":78561,"clicks":1272,"reg":148,"thru":0,"freq":2.94}}},"google_ads":{"clean_cost":296.89,"dirty_cost":443.45,"clean_impr":44095,"dirty_impr":35924,"clean_clicks":774,"dirty_clicks":996}},{"date":"2026-12-12","ga4":{"Meta Paid":127,"Google Paid":0,"YouTube Paid":0,"DV360 Paid":0,"TikTok Paid":0,"Primicias Paid":0,"Salesforce":0,"WhatsApp":0,"App Diners":0,"Email otros":0,"Google Organic":0,"Instagram Organic":0,"Directo":0,"Tagging roto":0,"Otros":0},"meta":{"APARECER":{"Video/Reels":{"spend":70.46,"impr":63638,"reach":31232,"clicks":91,"reg":3,"thru":6511,"freq":2.04},"Álbum":{"spend":14.72,"impr":27515,"reach":14897,"clicks":33,"reg":0,"thru":0,"freq":1.85}},"ACTIVAR":{"Dinámicos":{"spend":1315.83,"impr":363216,"reach":95361,"clicks":2075,"reg":124,"thru":0,"freq":3.81}}},"google_ads":{"clean_cost":1.81,"dirty_cost":647.2,"clean_impr":1010,"dirty_impr":348934,"clean_clicks":22,"dirty_clicks":12707}},{"date":"2026-12-13","ga4":{"Meta Paid":69,"Google Paid":0,"YouTube Paid":0,"DV360 Paid":0,"TikTok Paid":0,"Primicias Paid":0,"Salesforce":0,"WhatsApp":0,"App Diners":0,"Email otros":0,"Google Organic":0,"Instagram Organic":0,"Directo":0,"Tagging roto":0,"Otros":0},"meta":{"APARECER":{"Video/Reels":{"spend":85.99,"impr":74512,"reach":36053,"clicks":116,"reg":0,"thru":9415,"freq":2.07},"Álbum":{"spend":16.71,"impr":32063,"reach":16851,"clicks":48,"reg":3,"thru":0,"freq":1.9}},"ACTIVAR":{"Dinámicos":{"spend":199.03,"impr":53862,"reach":28223,"clicks":346,"reg":66,"thru":161,"freq":1.91}}},"google_ads":{"clean_cost":41.510000000000005,"dirty_cost":335.31,"clean_impr":5381,"dirty_impr":181382,"clean_clicks":116,"dirty_clicks":6066}},{"date":"2026-12-14","ga4":{"Meta Paid":160,"Google Paid":0,"YouTube Paid":0,"DV360 Paid":0,"TikTok Paid":0,"Primicias Paid":0,"Salesforce":0,"WhatsApp":0,"App Diners":0,"Email otros":0,"Google Organic":0,"Instagram Organic":0,"Directo":0,"Tagging roto":0,"Otros":0},"meta":{"APARECER":{"Video/Reels":{"spend":79.51,"impr":67784,"reach":35095,"clicks":111,"reg":3,"thru":9794,"freq":1.93},"Álbum":{"spend":13.86,"impr":28561,"reach":15533,"clicks":35,"reg":2,"thru":0,"freq":1.84}},"ACTIVAR":{"Dinámicos":{"spend":209.35,"impr":54196,"reach":29252,"clicks":432,"reg":155,"thru":238,"freq":1.85}}},"google_ads":{"clean_cost":113.35,"dirty_cost":352.02,"clean_impr":10557,"dirty_impr":63630,"clean_clicks":205,"dirty_clicks":734}},{"date":"2026-12-15","ga4":{"Meta Paid":0,"Google Paid":0,"YouTube Paid":0,"DV360 Paid":0,"TikTok Paid":0,"Primicias Paid":0,"Salesforce":0,"WhatsApp":0,"App Diners":0,"Email otros":0,"Google Organic":0,"Instagram Organic":0,"Directo":0,"Tagging roto":0,"Otros":0},"meta":{},"google_ads":{"clean_cost":6.319999999999999,"dirty_cost":655.16,"clean_impr":743,"dirty_impr":86362,"clean_clicks":22,"dirty_clicks":1097}}],"bitacora":[],"campaign_budget":{"pres_bruto_total":37250.0,"pres_plat_total":33333.64,"pres_plat_meta":22788.4,"bruto_meta":26206.66,"gasto_meta":4566.86,"pct_ejecutado":20,"restante_meta":18221.54,"pres_plat_sin_lectura":583.34,"pres_plat_google":9961.9,"bruto_google":10460.0,"gasto_google":3023.95,"pct_ejecutado_google":30,"dias_restantes":13,"meta_plat_dia":1401.66,"fecha_corte":"2026-12-30","fecha_calculo":"2026-12-15","ventana_desde":"2026-12-08"},"audiencia_health":[{"date":"2026-12-10","clean_cost":130.93,"dirty_cost":0,"clean_impr":15627,"dirty_impr":0,"pct_clean":100.0},{"date":"2026-12-11","clean_cost":296.89,"dirty_cost":443.45,"clean_impr":44095,"dirty_impr":35924,"pct_clean":40.1},{"date":"2026-12-12","clean_cost":1.81,"dirty_cost":647.2,"clean_impr":1010,"dirty_impr":348934,"pct_clean":0.3},{"date":"2026-12-13","clean_cost":41.51,"dirty_cost":335.31,"clean_impr":5381,"dirty_impr":181382,"pct_clean":11.0},{"date":"2026-12-14","clean_cost":113.35,"dirty_cost":352.02,"clean_impr":10557,"dirty_impr":63630,"pct_clean":24.4},{"date":"2026-12-15","clean_cost":6.32,"dirty_cost":655.16,"clean_impr":743,"dirty_impr":86362,"pct_clean":1.0}],"proyeccion":{"leads_diarios":200,"leads_adicionales":2604,"dias_restantes":13,"ventana_dias":7,"cpl_ultimos7":3.14,"fecha_calculo":"2026-12-15","fecha_corte":"2026-12-30","nota":"Proyección mecánica: ritmo de registros de los últimos 7 días (200 por día) por 13 días de pauta restantes hasta el 30-dic, sin 24 ni 25. Incluye solo lo leído de pauta y no distingue días de arranque ni cambios de presupuesto posteriores."}};
+document.getElementById('ts-range').textContent = `${DATA.date_min} → ${DATA.date_max}` + (DATA.fecha_parcial ? ' · último día parcial' : '');
+var _hr = document.getElementById('ts-range-hero'); if (_hr) _hr.textContent = `${DATA.date_min} → ${DATA.date_max}` + (DATA.fecha_parcial ? ' · último día parcial' : '');
+document.getElementById('ts-meta-snap').textContent = DATA.meta_snapshot_date;
+document.getElementById('ts-meta-snap-modal').textContent = DATA.meta_snapshot_date;
+
+const overrides = JSON.parse(localStorage.getItem('nvb_overrides') || '{}');
+const STATE = {
+  from: null, to: null,
+  compareCustom: false, cmpFrom: null, cmpTo: null,
+  platforms: new Set(['meta', 'google', 'other_paid', 'owned']),
+  etapas: new Set(DATA.etapas),
+  formatos: new Set(DATA.formatos),
+};
+
+const PRESETS = [
+  { key: '7d', label: '7d', days: 7 },
+  { key: '14d', label: '14d', days: 14 },
+  { key: '28d', label: '28d', days: 28 },
+  { key: 'all', label: 'Campaña', days: null },
+  { key: 'custom', label: 'Custom', days: null },
+];
+
+function daysAgo(iso, n) {
+  const d = new Date(iso + 'T00:00:00');
+  d.setDate(d.getDate() - n);
+  return d.toISOString().slice(0, 10);
+}
+
+STATE.to = DATA.date_max;
+STATE.from = DATA.date_min;
+
+const $ = (s) => document.querySelector(s);
+const fmt = (n, dec = 0) => (n === null || n === undefined || isNaN(n)) ? '—' :
+  Number(n).toLocaleString('es-EC', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+const pct = (n) => (n >= 0 ? '+' : '') + n.toFixed(1) + '%';
+function delta(cur, ref) {
+  if (!ref) return { cls: 'flat', txt: '—' };
+  const d = ((cur - ref) / ref) * 100;
+  return { cls: Math.abs(d) < 3 ? 'flat' : (d > 0 ? 'up' : 'down'), txt: pct(d) };
+}
+function deltaInv(cur, ref) {
+  if (!ref) return { cls: 'flat', txt: '—' };
+  const d = ((cur - ref) / ref) * 100;
+  return { cls: Math.abs(d) < 3 ? 'flat' : (d < 0 ? 'up' : 'down'), txt: pct(d) };
+}
+const shortDate = (iso) => iso.slice(5);
+function dailyInRange(from, to) { return DATA.daily.filter(d => d.date >= from && d.date <= to); }
+
+// Meta helper: iterar por etapa × formato con filtros
+function metaAgg(d, etapasSet, formatosSet) {
+  let acc = { spend: 0, impressions: 0, reach: 0, clicks: 0, complete_reg: 0 };
+  if (!d.meta) return acc;
+  for (const etapa of Object.keys(d.meta)) {
+    if (!etapasSet.has(etapa)) continue;
+    const byFmt = d.meta[etapa];
+    for (const fmt of Object.keys(byFmt)) {
+      if (!formatosSet.has(fmt)) continue;
+      const m = byFmt[fmt];
+      acc.spend += m.spend || 0;
+      acc.impressions += (m.impressions ?? m.impr ?? 0);
+      acc.reach += m.reach || 0;
+      acc.clicks += m.clicks || 0;
+      acc.complete_reg += (m.complete_reg ?? m.reg ?? 0);
+    }
+  }
+  return acc;
+}
+
+function aggregate(days) {
+  const etapas = STATE.etapas;
+  const formatos = STATE.formatos;
+  const wantMeta = STATE.platforms.has('meta');
+  const wantGoogle = STATE.platforms.has('google');
+  const wantOtherPaid = STATE.platforms.has('other_paid');
+  const wantOwned = STATE.platforms.has('owned');
+
+  let meta = { spend: 0, impressions: 0, reach: 0, clicks: 0, complete_reg: 0 };
+  let googleAds = { clean_cost: 0, dirty_cost: 0, clean_impr: 0, dirty_impr: 0, clean_clicks: 0, dirty_clicks: 0 };
+  let ga4 = {};
+  for (const g of DATA.groups.all) ga4[g] = 0;
+
+  const googleWantsFormat = formatos.has(DATA.google_ads_formato);
+
+  for (const d of days) {
+    if (wantMeta) {
+      const m = metaAgg(d, etapas, formatos);
+      meta.spend += m.spend; meta.impressions += m.impressions; meta.reach += m.reach;
+      meta.clicks += m.clicks; meta.complete_reg += m.complete_reg;
+    }
+    if (wantGoogle && etapas.has(DATA.google_ads_etapa) && googleWantsFormat) {
+      for (const k of Object.keys(googleAds)) googleAds[k] += (d.google_ads[k] || 0);
+    }
+    for (const g of DATA.groups.all) {
+      const v = d.ga4[g] || 0;
+      if (g === 'Meta Paid' && !wantMeta) continue;
+      if (g === 'Google Paid' && !wantGoogle) continue;
+      if (DATA.groups.paid.includes(g) && !['Meta Paid', 'Google Paid'].includes(g) && !wantOtherPaid) continue;
+      if (DATA.groups.owned.includes(g) && !wantOwned) continue;
+      ga4[g] += v;
+    }
+  }
+
+  const google = {
+    total_cost: googleAds.clean_cost + googleAds.dirty_cost,
+    impressions: googleAds.clean_impr + googleAds.dirty_impr,
+    clicks: googleAds.clean_clicks + googleAds.dirty_clicks,
+  };
+  const paidLeadsTotal = ga4['Meta Paid'] + ga4['Google Paid'] +
+    (wantOtherPaid ? DATA.groups.paid.filter(g => !['Meta Paid', 'Google Paid'].includes(g)).reduce((s, g) => s + ga4[g], 0) : 0);
+  const ownedLeadsTotal = wantOwned ? DATA.groups.owned.reduce((s, g) => s + ga4[g], 0) : 0;
+  // Total = solo lo que esta en los chips de filtro (paid respetando plataforma + owned si esta activo).
+  // Organico, directo, tagging roto y otros quedan fuera del total (siguen en el Mix, no acumulan aca).
+  const totalLeads = paidLeadsTotal + ownedLeadsTotal;
+
+  return {
+    days: days.length, meta, googleAds, google, ga4,
+    paidLeads: paidLeadsTotal, ownedLeads: ownedLeadsTotal, totalLeads,
+    metaLeadsGA4: ga4['Meta Paid'] || 0,
+    googleLeadsGA4: ga4['Google Paid'] || 0,
+  };
+}
+
+function valueForDay(d, key) {
+  const etapas = STATE.etapas;
+  const formatos = STATE.formatos;
+  const wantMeta = STATE.platforms.has('meta');
+  const wantGoogle = STATE.platforms.has('google');
+  const wantOtherPaid = STATE.platforms.has('other_paid');
+  const wantOwned = STATE.platforms.has('owned');
+  const m = wantMeta ? metaAgg(d, etapas, formatos) : { spend: 0, impressions: 0, reach: 0, clicks: 0, complete_reg: 0 };
+  const metaLeadsGA4 = wantMeta ? (d.ga4['Meta Paid'] || 0) : 0;
+  const googleLeadsGA4 = wantGoogle ? (d.ga4['Google Paid'] || 0) : 0;
+  const gAds = wantGoogle && etapas.has(DATA.google_ads_etapa) ? d.google_ads : { clean_cost: 0, dirty_cost: 0, clean_impr: 0, dirty_impr: 0, clean_clicks: 0, dirty_clicks: 0 };
+  const gCost = gAds.clean_cost + gAds.dirty_cost;
+  const gImpr = gAds.clean_impr + gAds.dirty_impr;
+  const gClicks = gAds.clean_clicks + gAds.dirty_clicks;
+  const ownedLeads = wantOwned ? DATA.groups.owned.reduce((s, g) => s + (d.ga4[g] || 0), 0) : 0;
+  const otherPaidLeads = wantOtherPaid ? DATA.groups.paid.filter(g => !['Meta Paid', 'Google Paid'].includes(g)).reduce((s, g) => s + (d.ga4[g] || 0), 0) : 0;
+
+  switch (key) {
+    case 'meta_spend': return m.spend;
+    case 'google_cost': return gCost;
+    case 'meta_leads_ga4': return metaLeadsGA4;
+    case 'google_leads_ga4': return googleLeadsGA4;
+    case 'owned_leads': return ownedLeads;
+    case 'total_leads': return metaLeadsGA4 + googleLeadsGA4 + otherPaidLeads + ownedLeads;
+    case 'meta_cpl': return metaLeadsGA4 ? m.spend / metaLeadsGA4 : 0;
+    case 'google_cpl': return googleLeadsGA4 ? gCost / googleLeadsGA4 : 0;
+    case 'meta_ctr': return m.impressions ? m.clicks / m.impressions * 100 : 0;
+    case 'meta_freq': return m.reach ? m.impressions / m.reach : 0;
+    default: return 0;
+  }
+}
+
+function sparkline(data, color) {
+  if (!data.length) return '';
+  const W = 220, H = 36, P = 2;
+  const maxV = Math.max(...data, 1);
+  const step = data.length > 1 ? (W - 2 * P) / (data.length - 1) : 0;
+  const pts = data.map((v, i) => `${P + i * step},${H - P - (v / maxV) * (H - 2 * P)}`);
+  const path = 'M ' + pts.join(' L ');
+  const areaPath = path + ` L ${P + (data.length - 1) * step},${H - P} L ${P},${H - P} Z`;
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="width:100%;height:${H}px"><path d="${areaPath}" fill="${color}" fill-opacity="0.1"/><path d="${path}" fill="none" stroke="${color}" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+}
+
+const COLOR_MAP = {
+  'curve-dv': '#F5F3F2',
+  'curve-meta': '#E67600', 'curve-google': '#FFC58A',
+  'curve-owned': '#9C9087', 'curve-total': '#F5F3F2',
+};
+
+function lineChart(chartId, tooltipId, days, series, opts = {}) {
+  const svgEl = document.getElementById(chartId);
+  const tt = document.getElementById(tooltipId);
+  const container = svgEl.parentElement;
+  const W = 640, H = 220, P = { t: 12, r: 16, b: 30, l: 48 };
+  const seriesData = series.map(s => days.map(d => valueForDay(d, s.key)));
+  if (!days.length) {
+    svgEl.innerHTML = `<svg viewBox="0 0 ${W} ${H}"><text x="${W/2}" y="${H/2}" text-anchor="middle" fill="#9C9087" font-size="12">Sin datos en el rango</text></svg>`;
+    return;
+  }
+  const xs = days.map((_, i) => P.l + (i / Math.max(days.length - 1, 1)) * (W - P.l - P.r));
+  const allVals = seriesData.flat();
+  const maxY = Math.max(...allVals, 1);
+  const yScale = v => H - P.b - (v / maxY) * (H - P.t - P.b);
+  const yTicks = 4;
+  let gridLines = '';
+  for (let i = 0; i <= yTicks; i++) {
+    const y = P.t + (i / yTicks) * (H - P.t - P.b);
+    const v = maxY * (1 - i / yTicks);
+    let label;
+    if (opts.yPrefix === '$') label = '$' + Math.round(v);
+    else if (opts.ySuffix === '%') label = v.toFixed(1) + '%';
+    else label = Math.round(v);
+    gridLines += `<line class="grid-line" x1="${P.l}" y1="${y}" x2="${W - P.r}" y2="${y}"/>`;
+    gridLines += `<text class="axis-label" x="${P.l - 6}" y="${y + 3}" text-anchor="end">${label}</text>`;
+  }
+  let xLabels = '';
+  const xLabelStep = Math.max(1, Math.floor(days.length / 6));
+  days.forEach((d, i) => {
+    if (i % xLabelStep === 0 || i === days.length - 1) {
+      xLabels += `<text class="axis-label" x="${xs[i]}" y="${H - 10}" text-anchor="middle">${shortDate(d.date)}</text>`;
+    }
+  });
+  const curves = series.map((s) => {
+    const path = days.map((d, i) => `${i === 0 ? 'M' : 'L'} ${xs[i]} ${yScale(valueForDay(d, s.key))}`).join(' ');
+    return `<path class="curve ${s.className}" d="${path}"/>`;
+  }).join('');
+  const dots = series.map((s, si) => `<circle class="cross-dot cross-dot-${si}" r="4" fill="#FFFFFF" stroke-width="2" stroke="${COLOR_MAP[s.className]}"/>`).join('');
+  const crosshairX = `<line class="crosshair" id="cx-${chartId}" x1="0" y1="${P.t}" x2="0" y2="${H - P.b}"/>`;
+  svgEl.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="height:${H}px" id="svg-${chartId}">${gridLines}${curves}${crosshairX}${dots}${xLabels}<rect x="${P.l}" y="${P.t}" width="${W - P.l - P.r}" height="${H - P.t - P.b}" fill="transparent" pointer-events="all" id="hover-${chartId}"/></svg>`;
+  const svg = document.getElementById(`svg-${chartId}`);
+  const hoverRect = document.getElementById(`hover-${chartId}`);
+  const crossX = document.getElementById(`cx-${chartId}`);
+  const crossDots = svg.querySelectorAll('.cross-dot');
+  hoverRect.addEventListener('mousemove', (e) => {
+    const rect = svg.getBoundingClientRect();
+    const svgX = (e.clientX - rect.left) / rect.width * W;
+    let closestIdx = 0, closestDist = Infinity;
+    for (let i = 0; i < xs.length; i++) {
+      const d = Math.abs(xs[i] - svgX);
+      if (d < closestDist) { closestDist = d; closestIdx = i; }
+    }
+    const day = days[closestIdx];
+    crossX.setAttribute('x1', xs[closestIdx]);
+    crossX.setAttribute('x2', xs[closestIdx]);
+    crossX.classList.add('visible');
+    crossDots.forEach((dot, si) => {
+      dot.setAttribute('cx', xs[closestIdx]);
+      dot.setAttribute('cy', yScale(seriesData[si][closestIdx]));
+      dot.classList.add('visible');
+    });
+    let ttHtml = `<div class="tt-date">${day.date}</div>`;
+    series.forEach((s, si) => {
+      const v = seriesData[si][closestIdx];
+      const color = COLOR_MAP[s.className];
+      const formatted = opts.yPrefix === '$' ? '$' + fmt(v, 2) : (opts.ySuffix === '%' ? fmt(v, 2) + '%' : fmt(v));
+      ttHtml += `<div class="tt-row"><span class="tt-label"><span class="tt-dot" style="background:${color}"></span>${s.label}</span><span class="tt-value">${formatted}</span></div>`;
+    });
+    tt.innerHTML = ttHtml;
+    tt.classList.add('visible');
+    const contRect = container.getBoundingClientRect();
+    let ttLeft = e.clientX - contRect.left + 12;
+    let ttTop = e.clientY - contRect.top - 20;
+    if (ttLeft + 220 > contRect.width) ttLeft = e.clientX - contRect.left - 230;
+    if (ttTop < 0) ttTop = 0;
+    tt.style.left = ttLeft + 'px';
+    tt.style.top = ttTop + 'px';
+  });
+  hoverRect.addEventListener('mouseleave', () => {
+    crossX.classList.remove('visible');
+    crossDots.forEach(d => d.classList.remove('visible'));
+    tt.classList.remove('visible');
+  });
+}
+
+function render() {
+  const daysAll = dailyInRange(STATE.from, STATE.to);
+  const nDays = daysAll.length;
+  const rangeDesc = `${STATE.from} → ${STATE.to} · ${nDays}d` + (DATA.fecha_parcial && STATE.to >= DATA.fecha_parcial ? ' · último día parcial' : '');
+  document.getElementById('range-desc').textContent = rangeDesc;
+  document.getElementById('range-desc-2').textContent = rangeDesc;
+  let refDays;
+  if (STATE.compareCustom && STATE.cmpFrom && STATE.cmpTo) {
+    refDays = dailyInRange(STATE.cmpFrom, STATE.cmpTo);
+  } else {
+    const refTo = daysAgo(STATE.from, 1);
+    const refFrom = daysAgo(refTo, nDays - 1);
+    refDays = dailyInRange(refFrom, refTo);
+  }
+  const A = aggregate(daysAll);
+  const B = aggregate(refDays);
+  renderHero(A, B, daysAll);
+  renderCharts(daysAll);
+  renderEffTable(A, B);
+  renderMix(daysAll);
+  renderBitacora();
+}
+
+function renderHero(A, B, days) {
+  // Promedio del periodo
+  const metaCPM = A.meta.impressions ? A.meta.spend / (A.meta.impressions / 1000) : 0;
+  const metaCPC = A.meta.clicks ? A.meta.spend / A.meta.clicks : 0;
+  const metaCTR = A.meta.impressions ? A.meta.clicks / A.meta.impressions * 100 : 0;
+  const metaCVR = A.meta.clicks ? A.metaLeadsGA4 / A.meta.clicks * 100 : 0;
+  const metaCPL = A.metaLeadsGA4 ? A.meta.spend / A.metaLeadsGA4 : 0;
+  const googleCPM = A.google.impressions ? A.google.total_cost / (A.google.impressions / 1000) : 0;
+  const googleCPC = A.google.clicks ? A.google.total_cost / A.google.clicks : 0;
+  const googleCTR = A.google.impressions ? A.google.clicks / A.google.impressions * 100 : 0;
+  const googleCVR = A.google.clicks ? A.googleLeadsGA4 / A.google.clicks * 100 : 0;
+  const googleCPL = A.googleLeadsGA4 ? A.google.total_cost / A.googleLeadsGA4 : 0;
+
+  // Metricas HOY (ultimo dia del periodo filtrado)
+  const hoyDay = days.length ? days[days.length - 1] : null;
+  const hoyMeta = hoyDay ? (function() {
+    let s=0, i=0, c=0, r=0;
+    if (hoyDay.meta) {
+      for (const et in hoyDay.meta) for (const fm in hoyDay.meta[et]) {
+        const x = hoyDay.meta[et][fm];
+        s += x.spend||0; i += (x.impressions ?? x.impr ?? 0); c += x.clicks||0; r += x.reach||0;
+      }
+    }
+    const leads = valueForDay(hoyDay, 'meta_leads_ga4');
+    return {
+      cpm: i ? s/(i/1000) : 0,
+      cpc: c ? s/c : 0,
+      ctr: i ? c/i*100 : 0,
+      cvr: c ? leads/c*100 : 0,
+      cpl: leads ? s/leads : 0,
+    };
+  })() : {cpm:0,cpc:0,ctr:0,cvr:0,cpl:0};
+  const hoyGoogle = hoyDay ? (function() {
+    const g = hoyDay.google_ads || {};
+    const cost = (g.clean_cost||0) + (g.dirty_cost||0);
+    const impr = (g.clean_impr||0) + (g.dirty_impr||0);
+    const clk = (g.clean_clicks||0) + (g.dirty_clicks||0);
+    const leads = valueForDay(hoyDay, 'google_leads_ga4');
+    return {
+      cpm: impr ? cost/(impr/1000) : 0,
+      cpc: clk ? cost/clk : 0,
+      ctr: impr ? clk/impr*100 : 0,
+      cvr: clk ? leads/clk*100 : 0,
+      cpl: leads ? cost/leads : 0,
+    };
+  })() : {cpm:0,cpc:0,ctr:0,cvr:0,cpl:0};
+
+  const last28 = DATA.daily.slice(-28);
+  // Ratio limpio: paid vs propios dentro del universo paid+owned (los % suman 100 con los números que se ven)
+  const paidPlusOwned = A.paidLeads + A.ownedLeads;
+  const paidPlusOwnedB = B.paidLeads + B.ownedLeads;
+  const paidRatio = paidPlusOwned ? A.paidLeads / paidPlusOwned * 100 : 0;
+  const paidRatioB = paidPlusOwnedB ? B.paidLeads / paidPlusOwnedB * 100 : 0;
+  const tiles = [
+    { cls: '', label: `Meta · ${A.days}d`, value: fmt(A.metaLeadsGA4),
+      context: `$${fmt(A.meta.spend, 0)} invertidos · ${fmt(A.meta.impressions / 1000, 0)}K imp`,
+      delta: delta(A.metaLeadsGA4, B.metaLeadsGA4), deltaLabel: 'registros vs. período comparado',
+      spark: last28.map(d => valueForDay(d, 'meta_leads_ga4')), sparkColor: '#E67600',
+      kpis: [
+        { k: 'CPM hoy', v: '$' + fmt(hoyMeta.cpm, 2) },
+        { k: 'CPC hoy', v: '$' + fmt(hoyMeta.cpc, 2) },
+        { k: 'CTR hoy', v: fmt(hoyMeta.ctr, 2) + '%' },
+        { k: 'CVR hoy', v: fmt(hoyMeta.cvr, 2) + '%' },
+        { k: 'CPA hoy', v: '$' + fmt(hoyMeta.cpl, 0) },
+        { k: 'CPM prom', v: '$' + fmt(metaCPM, 2) },
+        { k: 'CPC prom', v: '$' + fmt(metaCPC, 2) },
+        { k: 'CTR prom', v: fmt(metaCTR, 2) + '%' },
+        { k: 'CVR prom', v: fmt(metaCVR, 2) + '%' },
+        { k: 'CPA prom', v: '$' + fmt(metaCPL, 0) },
+      ]
+    },
+    { cls: 'google', label: `Google · ${A.days}d`, value: fmt(A.googleLeadsGA4),
+      context: `$${fmt(A.google.total_cost, 0)} invertidos · ${fmt(A.google.impressions / 1000, 0)}K imp`,
+      delta: delta(A.googleLeadsGA4, B.googleLeadsGA4), deltaLabel: 'registros vs. período comparado',
+      spark: last28.map(d => valueForDay(d, 'google_leads_ga4')), sparkColor: '#FFC58A',
+      kpis: [
+        { k: 'CPM hoy', v: '$' + fmt(hoyGoogle.cpm, 2) },
+        { k: 'CPC hoy', v: '$' + fmt(hoyGoogle.cpc, 2) },
+        { k: 'CTR hoy', v: fmt(hoyGoogle.ctr, 2) + '%' },
+        { k: 'CVR hoy', v: fmt(hoyGoogle.cvr, 2) + '%' },
+        { k: 'CPA hoy', v: '$' + fmt(hoyGoogle.cpl, 0) },
+        { k: 'CPM prom', v: '$' + fmt(googleCPM, 2) },
+        { k: 'CPC prom', v: '$' + fmt(googleCPC, 2) },
+        { k: 'CTR prom', v: fmt(googleCTR, 2) + '%' },
+        { k: 'CVR prom', v: fmt(googleCVR, 2) + '%' },
+        { k: 'CPA prom', v: '$' + fmt(googleCPL, 0) },
+      ]
+    },
+    { cls: 'owned', label: `Paid vs Propios · ${A.days}d`, value: paidRatio.toFixed(0), suffix: '%',
+      context: `Paid ${fmt(A.paidLeads)} · Propios ${fmt(A.ownedLeads)} · Propios traen ${(100 - paidRatio).toFixed(0)}%`,
+      delta: delta(paidRatio, paidRatioB), deltaLabel: 'peso paid vs. período comparado',
+      spark: last28.map(d => {
+        const p = valueForDay(d, 'meta_leads_ga4') + valueForDay(d, 'google_leads_ga4');
+        const o = valueForDay(d, 'owned_leads');
+        return (p + o) ? p / (p + o) * 100 : 0;
+      }),
+      sparkColor: '#9C9087',
+      kpis: [
+        { k: 'Paid', v: fmt(A.paidLeads) },
+        { k: 'Propios', v: fmt(A.ownedLeads) },
+        { k: 'Paid+Prop', v: fmt(paidPlusOwned) },
+        { k: 'Meta/día', v: fmt(A.metaLeadsGA4 / (A.days || 1), 0) },
+        { k: 'Google/día', v: fmt(A.googleLeadsGA4 / (A.days || 1), 0) },
+        { k: '% propios', v: (100 - paidRatio).toFixed(0) + '%' },
+      ]
+    },
+  ];
+  const SIN = (t, ctx) => ({ cls: (t.cls ? t.cls + ' ' : '') + 'is-sin', label: t.label, value: 'Sin lectura', context: ctx, delta: { cls: 'flat', txt: '—' }, deltaLabel: 'pendiente de carga', spark: [], sparkColor: t.sparkColor, kpis: t.kpis.map(k => ({ k: k.k, v: '—' })) });
+  if (DATA.sin_lectura && DATA.sin_lectura.google) tiles[1] = SIN(tiles[1], 'Pendiente de carga: export de Google Ads (CSV). Sin conector.');
+  else if (DATA.sin_lectura && DATA.sin_lectura.google_registros) {
+    tiles[1].value = 'Sin lectura';
+    tiles[1].delta = { cls: 'flat', txt: '—' };
+    tiles[1].deltaLabel = 'registros requieren GA4';
+    tiles[1].kpis = tiles[1].kpis.map(k => /CVR|CPA/.test(k.k) ? { k: k.k, v: '—' } : k);
+  }
+  if (DATA.sin_lectura && DATA.sin_lectura.propios) tiles[2] = SIN(tiles[2], 'Paid ' + fmt(A.paidLeads) + ' registros (Meta, pixel). Propios y orgánico: pendiente de carga (GA4).');
+  document.getElementById('hero-tiles').innerHTML = tiles.map(t => `
+    <div class="hero-tile ${t.cls}">
+      <div class="tile-label">${t.label}</div>
+      <div class="tile-hero-value">${t.prefix ? `<span class="prefix">${t.prefix}</span>` : ''}${t.value}${t.suffix ? `<span class="suffix">${t.suffix}</span>` : ''}</div>
+      <div class="tile-context">${t.context}</div>
+      <div class="tile-delta ${t.delta.cls}">${t.delta.txt} · ${t.deltaLabel}</div>
+      <div class="tile-sparkline">${sparkline(t.spark, t.sparkColor)}</div>
+      <div class="tile-kpis">
+        ${t.kpis.map(k => `<div class="kpi-mini"><div class="k">${k.k}</div><div class="v">${k.v}</div></div>`).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderCharts(days) {
+  const GS = !(DATA.sin_lectura && DATA.sin_lectura.google);
+  const GR = !(DATA.sin_lectura && DATA.sin_lectura.google_registros);
+  const OW = !(DATA.sin_lectura && DATA.sin_lectura.propios);
+  const legend = (id, series, note) => {
+    document.getElementById(id).innerHTML = series.map(s => `<span class="legend-item"><span class="legend-dot" style="background:${COLOR_MAP[s.className]}"></span>${s.label}</span>`).join('') +
+      (note ? `<span class="legend-item" style="color:var(--ink-3)">${note}</span>` : '');
+  };
+  const pendCost = GS ? '' : 'Google: sin lectura';
+  const pendReg = !GS ? 'Google: sin lectura' : (!GR ? 'Registros Google: sin lectura (GA4)' : '');
+  const cost = [{ key: 'meta_spend', className: 'curve-meta', label: 'Meta' }].concat(GS ? [{ key: 'google_cost', className: 'curve-google', label: 'Google' }] : []);
+  legend('cost-legend', cost, pendCost); lineChart('chart-cost', 'tt-cost', days, cost, { yPrefix: '$' });
+  const leads = [{ key: 'meta_leads_ga4', className: 'curve-meta', label: 'Meta' }]
+    .concat(GS && GR ? [{ key: 'google_leads_ga4', className: 'curve-google', label: 'Google' }] : [])
+    .concat(OW ? [{ key: 'owned_leads', className: 'curve-owned', label: 'Propios' }] : [])
+    .concat((GS && GR) || OW ? [{ key: 'total_leads', className: 'curve-total', label: 'Total' }] : []);
+  legend('leads-legend', leads, [pendReg, OW ? '' : 'Propios: sin lectura (GA4)'].filter(Boolean).join(' · '));
+  lineChart('chart-leads', 'tt-leads', days, leads);
+  const cpl = [{ key: 'meta_cpl', className: 'curve-meta', label: 'Meta CPA' }].concat(GS && GR ? [{ key: 'google_cpl', className: 'curve-google', label: 'Google CPA' }] : []);
+  legend('cpl-legend', cpl, pendReg); lineChart('chart-cpl', 'tt-cpl', days, cpl, { yPrefix: '$' });
+  const cf = [{ key: 'meta_ctr', className: 'curve-meta', label: 'CTR%' }, { key: 'meta_freq', className: 'curve-google', label: 'Freq' }];
+  legend('ctrfreq-legend', [{ className: 'curve-meta', label: 'CTR% Meta' }, { className: 'curve-google', label: 'Frecuencia Meta' }]);
+  lineChart('chart-ctr-freq', 'tt-ctrfreq', days, cf);
+}
+function renderEffTable(A, B) {
+  const metaCPM = A.meta.impressions ? A.meta.spend / (A.meta.impressions / 1000) : 0;
+  const metaCPC = A.meta.clicks ? A.meta.spend / A.meta.clicks : 0;
+  const metaCTR = A.meta.impressions ? A.meta.clicks / A.meta.impressions * 100 : 0;
+  const metaCVR = A.meta.clicks ? A.metaLeadsGA4 / A.meta.clicks * 100 : 0;
+  const metaCPL = A.metaLeadsGA4 ? A.meta.spend / A.metaLeadsGA4 : 0;
+  const metaFreq = A.meta.reach ? A.meta.impressions / A.meta.reach : 0;
+  const googCPM = A.google.impressions ? A.google.total_cost / (A.google.impressions / 1000) : 0;
+  const googCPC = A.google.clicks ? A.google.total_cost / A.google.clicks : 0;
+  const googCTR = A.google.impressions ? A.google.clicks / A.google.impressions * 100 : 0;
+  const googCVR = A.google.clicks ? A.googleLeadsGA4 / A.google.clicks * 100 : 0;
+  const googCPL = A.googleLeadsGA4 ? A.google.total_cost / A.googleLeadsGA4 : 0;
+  const refCPMmeta = B.meta.impressions ? B.meta.spend / (B.meta.impressions / 1000) : 0;
+  const refCPCmeta = B.meta.clicks ? B.meta.spend / B.meta.clicks : 0;
+  const refCPLmeta = B.metaLeadsGA4 ? B.meta.spend / B.metaLeadsGA4 : 0;
+  const refCPMgoog = B.google.impressions ? B.google.total_cost / (B.google.impressions / 1000) : 0;
+  const refCPCgoog = B.google.clicks ? B.google.total_cost / B.google.clicks : 0;
+  const refCPLgoog = B.googleLeadsGA4 ? B.google.total_cost / B.googleLeadsGA4 : 0;
+  const rows = [
+    { name: 'Meta', dot: '#E67600', show: STATE.platforms.has('meta'),
+      spend: A.meta.spend, impr: A.meta.impressions, clicks: A.meta.clicks, leads: A.metaLeadsGA4,
+      cpm: metaCPM, cpc: metaCPC, ctr: metaCTR, cvr: metaCVR, cpl: metaCPL, freq: metaFreq,
+      dCpm: deltaInv(metaCPM, refCPMmeta), dCpc: deltaInv(metaCPC, refCPCmeta), dCpl: deltaInv(metaCPL, refCPLmeta),
+    },
+    { name: 'Google', sin: !!(DATA.sin_lectura && DATA.sin_lectura.google), regSin: !!(DATA.sin_lectura && DATA.sin_lectura.google_registros), dot: '#FFC58A', show: STATE.platforms.has('google'),
+      spend: A.google.total_cost, impr: A.google.impressions, clicks: A.google.clicks, leads: A.googleLeadsGA4,
+      cpm: googCPM, cpc: googCPC, ctr: googCTR, cvr: googCVR, cpl: googCPL, freq: null,
+      dCpm: deltaInv(googCPM, refCPMgoog), dCpc: deltaInv(googCPC, refCPCgoog), dCpl: deltaInv(googCPL, refCPLgoog),
+    },
+    { name: 'DV360', sin: true, dot: '#F5F3F2', show: STATE.platforms.has('other_paid') },
+  ].filter(r => r.show);
+  document.querySelector('#eff-table tbody').innerHTML = rows.map(r => r.sin ? `<tr><td class="platform"><span class="plat-dot" style="background:${r.dot}"></span>${r.name}</td><td class="num" colspan="10" style="text-align:left;color:var(--ink-3)">Sin lectura · pendiente de carga</td></tr>` : `
+    <tr>
+      <td class="platform"><span class="plat-dot" style="background:${r.dot}"></span>${r.name}</td>
+      <td class="num">$${fmt(r.spend, 0)}</td>
+      <td class="num">${fmt(r.impr)}</td>
+      <td class="num">${fmt(r.clicks)}</td>
+      <td class="num-highlight">${r.regSin ? '—' : fmt(r.leads)}</td>
+      <td class="num">$${fmt(r.cpm, 2)} <span class="delta ${r.dCpm.cls}" style="font-size:10px;margin-left:4px">${r.dCpm.txt}</span></td>
+      <td class="num">$${fmt(r.cpc, 2)} <span class="delta ${r.dCpc.cls}" style="font-size:10px;margin-left:4px">${r.dCpc.txt}</span></td>
+      <td class="num">${fmt(r.ctr, 2)}%</td>
+      <td class="num">${r.regSin ? '—' : fmt(r.cvr, 2) + '%'}</td>
+      <td class="num-highlight">${r.regSin ? '—' : '$' + fmt(r.cpl, 0)} ${r.regSin ? '' : '<span class="delta ' + r.dCpl.cls + '" style="font-size:10px;margin-left:4px">' + r.dCpl.txt + '</span>'}</td>
+      <td class="num">${r.freq !== null ? fmt(r.freq, 1) + 'x' : '—'}</td>
+    </tr>
+  `).join('');
+}
+
+function renderMix(days) {
+  if (DATA.fuentes && !DATA.fuentes.ga4) { document.getElementById('mix-list').innerHTML = '<div class="pend">Pendiente de carga: el mix por fuente necesita el export de GA4 (registros por fuente/medio). Hoy solo hay lectura de Meta (pixel).</div>'; return; }
+  const groupsToShow = [...DATA.groups.paid, ...DATA.groups.owned, ...DATA.groups.organic, 'Otros'];
+  const mixTotal = days.reduce((s, d) => s + groupsToShow.reduce((s2, g) => s2 + (d.ga4[g] || 0), 0), 0);
+  const mixData = groupsToShow.map(g => ({
+    name: g, value: days.reduce((s, d) => s + (d.ga4[g] || 0), 0),
+  })).filter(r => r.value > 0)
+    .map(r => ({ ...r, pct: r.value / (mixTotal || 1) * 100 }))
+    .sort((a, b) => b.value - a.value);
+  const groupColor = {
+    'Meta Paid': '#E67600', 'Google Paid': '#FFC58A',
+    'YouTube Paid': '#F5F3F2', 'DV360 Paid': '#F5F3F2',
+    'TikTok Paid': '#F5F3F2', 'Primicias Paid': '#F5F3F2',
+    'Salesforce': '#9C9087', 'WhatsApp': '#9C9087',
+    'App Diners': '#9C9087', 'Email otros': '#9C9087',
+    'Google Organic': '#7B6F66', 'Instagram Organic': '#7B6F66',
+    'Directo': '#7B6F66', 'Otros': '#7B6F66',
+  };
+  document.getElementById('mix-list').innerHTML = mixData.map(r => `
+    <div class="mix-row">
+      <div class="mix-label"><span class="mix-dot" style="background:${groupColor[r.name] || '#7B6F66'}"></span>${r.name}</div>
+      <div class="mix-bar-container"><div class="mix-bar" style="width:${r.pct}%; background:${groupColor[r.name] || '#7B6F66'}"></div></div>
+      <div class="mix-num">${fmt(r.value)}<span class="pct">${r.pct.toFixed(1)}%</span></div>
+    </div>
+  `).join('');
+}
+
+function renderBitacora() {
+  if (!DATA.bitacora) return;
+  const monthNames = ['ene','feb','mar','abr','may','jun','jul','ago','sept','oct','nov','dic'];
+  if (!DATA.bitacora.length) { document.getElementById('bitacora-list').innerHTML = '<div class="pend">Bitácora pendiente de carga</div>'; return; }
+  const html = DATA.bitacora.slice().reverse().map(b => {
+    const [y, m, d] = b.date.split('-');
+    const body = b.body_client || b.body || '';
+    return `
+      <div class="bit-item">
+        <div class="bit-date">
+          <span class="day-num">${d}</span>
+          <span class="month">${monthNames[parseInt(m)-1]} ${y}</span>
+        </div>
+        <div class="bit-body">
+          <span class="bit-type">${({ hito: 'hito', decision: 'decisión', hallazgo: 'hallazgo', accion: 'acción' })[b.type] || b.type}${b.revisar ? ' · por revisar' : ''}</span>
+          <div class="bit-title">${b.title}</div>
+          <div class="bit-desc">${body}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+  document.getElementById('bitacora-list').innerHTML = html;
+}
+
+function initFilters() {
+  document.getElementById('presets').innerHTML = PRESETS.map(p =>
+    `<button type="button" class="preset-btn" data-preset="${p.key}">${p.label}</button>`
+  ).join('');
+  document.querySelectorAll('.preset-btn').forEach(b => b.addEventListener('click', () => applyPreset(b.dataset.preset)));
+  setActivePreset('all');
+  const platforms = [
+    { key: 'meta', label: 'Meta', color: '#E67600' },
+    { key: 'google', label: 'Google', color: '#FFC58A' },
+    { key: 'other_paid', label: 'DV360', color: '#F5F3F2' },
+    { key: 'owned', label: 'Propios', color: '#9C9087' },
+  ];
+  document.getElementById('platform-chips').innerHTML = platforms.map(p =>
+    `<button type="button" class="chip active" aria-pressed="true" data-platform="${p.key}"><span class="dot" style="background:${p.color}"></span>${p.label}</button>`
+  ).join('');
+  document.querySelectorAll('[data-platform]').forEach(c => c.addEventListener('click', () => {
+    const k = c.dataset.platform;
+    if (STATE.platforms.has(k)) { STATE.platforms.delete(k); c.classList.remove('active'); c.setAttribute('aria-pressed', 'false'); }
+    else { STATE.platforms.add(k); c.classList.add('active'); c.setAttribute('aria-pressed', 'true'); }
+    render();
+  }));
+  document.getElementById('etapa-chips').innerHTML = DATA.etapas.map(e =>
+    `<button type="button" class="chip active" aria-pressed="true" data-etapa="${e}">${e}</button>`
+  ).join('');
+  document.querySelectorAll('[data-etapa]').forEach(c => c.addEventListener('click', () => {
+    const k = c.dataset.etapa;
+    if (STATE.etapas.has(k)) { STATE.etapas.delete(k); c.classList.remove('active'); c.setAttribute('aria-pressed', 'false'); }
+    else { STATE.etapas.add(k); c.classList.add('active'); c.setAttribute('aria-pressed', 'true'); }
+    render();
+  }));
+  document.getElementById('formato-chips').innerHTML = DATA.formatos.map(f =>
+    `<button type="button" class="chip active" aria-pressed="true" data-formato="${f}">${f}</button>`
+  ).join('');
+  document.querySelectorAll('[data-formato]').forEach(c => c.addEventListener('click', () => {
+    const k = c.dataset.formato;
+    if (STATE.formatos.has(k)) { STATE.formatos.delete(k); c.classList.remove('active'); c.setAttribute('aria-pressed', 'false'); }
+    else { STATE.formatos.add(k); c.classList.add('active'); c.setAttribute('aria-pressed', 'true'); }
+    render();
+  }));
+  document.getElementById('date-from').min = DATA.date_min;
+  document.getElementById('date-from').max = DATA.date_max;
+  document.getElementById('date-to').min = DATA.date_min;
+  document.getElementById('date-to').max = DATA.date_max;
+  document.getElementById('date-from').addEventListener('change', (e) => { STATE.from = e.target.value; setActivePreset('custom'); render(); });
+  document.getElementById('date-to').addEventListener('change', (e) => { STATE.to = e.target.value; setActivePreset('custom'); render(); });
+  document.getElementById('compare-custom-toggle').addEventListener('change', (e) => {
+    STATE.compareCustom = e.target.checked;
+    document.getElementById('compare-range').classList.toggle('visible', STATE.compareCustom);
+    render();
+  });
+  document.getElementById('cmp-from').min = DATA.date_min;
+  document.getElementById('cmp-from').max = DATA.date_max;
+  document.getElementById('cmp-to').min = DATA.date_min;
+  document.getElementById('cmp-to').max = DATA.date_max;
+  document.getElementById('cmp-from').addEventListener('change', (e) => { STATE.cmpFrom = e.target.value; render(); });
+  document.getElementById('cmp-to').addEventListener('change', (e) => { STATE.cmpTo = e.target.value; render(); });
+  document.getElementById('btn-upload').addEventListener('click', () => document.getElementById('modal-overlay').classList.add('visible'));
+  document.getElementById('btn-cancel').addEventListener('click', () => document.getElementById('modal-overlay').classList.remove('visible'));
+  document.getElementById('modal-overlay').addEventListener('click', (e) => {
+    if (e.target.id === 'modal-overlay') e.target.classList.remove('visible');
+  });
+  document.getElementById('btn-download').addEventListener('click', downloadUpdatedHTML);
+  setupDropzone('dropzone-ga4', 'file-ga4', handleGA4Upload);
+  setupDropzone('dropzone-google', 'file-google', handleGoogleUpload);
+}
+
+function applyPreset(key) {
+  setActivePreset(key);
+  const preset = PRESETS.find(p => p.key === key);
+  if (key === 'custom') return;
+  if (key === 'all') { STATE.from = DATA.date_min; STATE.to = DATA.date_max; }
+  else if (preset.days) {
+    STATE.to = DATA.date_max;
+    STATE.from = daysAgo(DATA.date_max, preset.days - 1);
+  }
+  document.getElementById('date-from').value = STATE.from;
+  document.getElementById('date-to').value = STATE.to;
+  render();
+}
+function setActivePreset(key) {
+  document.querySelectorAll('.preset-btn').forEach(b => { b.classList.toggle('active', b.dataset.preset === key); b.setAttribute('aria-pressed', b.dataset.preset === key ? 'true' : 'false'); });
+}
+
+function setupDropzone(zoneId, inputId, handler) {
+  const zone = document.getElementById(zoneId);
+  const input = document.getElementById(inputId);
+  zone.addEventListener('click', () => input.click());
+  zone.addEventListener('dragover', (e) => { e.preventDefault(); zone.classList.add('dragover'); });
+  zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
+  zone.addEventListener('drop', (e) => {
+    e.preventDefault(); zone.classList.remove('dragover');
+    if (e.dataTransfer.files[0]) readFile(e.dataTransfer.files[0], handler);
+  });
+  input.addEventListener('change', (e) => {
+    if (e.target.files[0]) readFile(e.target.files[0], handler);
+  });
+}
+function readFile(file, handler) {
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      handler(e.target.result, file.name);
+      showStatus('success', `✓ ${file.name} cargado. Descarga el HTML actualizado para conservarlo.`);
+      render();
+    } catch (err) {
+      showStatus('error', `✗ Error procesando ${file.name}: ${err.message}`);
+      console.error(err);
+    }
+  };
+  reader.readAsText(file, 'utf-8');
+}
+function showStatus(cls, msg) {
+  const el = document.getElementById('upload-status');
+  el.className = 'upload-status visible ' + cls;
+  el.textContent = msg;
+}
+function parseCSV(text) {
+  const rows = [];
+  const lines = text.split(/\r?\n/);
+  for (const line of lines) {
+    if (!line.trim() || line.startsWith('#')) continue;
+    const row = []; let cur = '', inQ = false;
+    for (let i = 0; i < line.length; i++) {
+      const c = line[i];
+      if (c === '"') { inQ = !inQ; continue; }
+      if (c === ',' && !inQ) { row.push(cur); cur = ''; continue; }
+      cur += c;
+    }
+    row.push(cur);
+    rows.push(row);
+  }
+  return rows;
+}
+function parseDateGA4(s) {
+  s = s.trim();
+  if (s.length === 8 && /^\d+$/.test(s)) return `${s.slice(0,4)}-${s.slice(4,6)}-${s.slice(6)}`;
+  return s;
+}
+function parseNumES(s) {
+  s = String(s).trim().replace(/"/g, '');
+  if (!s) return 0;
+  if (s.includes(',') && s.includes('.')) s = s.replace(/\./g, '').replace(',', '.');
+  else if (s.includes(',')) s = s.replace(',', '.');
+  else if (s.includes('.') && s.split('.').pop().length === 3 && /^\d+$/.test(s.replace(/\./g, ''))) s = s.replace(/\./g, '');
+  return parseFloat(s) || 0;
+}
+function canonizeSource(sm) {
+  sm = sm.trim().toLowerCase();
+  if (['meta / c', 'meta_aon /', 'fb / paid', 'meta / paid'].some(p => sm.startsWith(p))) return 'Meta Paid';
+  if (['google / cpc', 'google / paid-media', 'google / cpa'].includes(sm)) return 'Google Paid';
+  if (sm.startsWith('youtube /')) return 'YouTube Paid';
+  if (sm.startsWith('dv360 /')) return 'DV360 Paid';
+  if (sm.startsWith('tiktok /')) return 'TikTok Paid';
+  if (sm.startsWith('primicias /')) return 'Primicias Paid';
+  if (sm.startsWith('salesforce /')) return 'Salesforce';
+  if (sm.includes('whatsapp') && (sm.includes('concierge') || sm.includes('landing') || sm.includes('whatsapp-externos'))) return 'WhatsApp';
+  if (sm.startsWith('app-blupersonas') || sm.startsWith('app-blubenefits')) return 'App Diners';
+  if (sm.startsWith('responsys') || sm.includes('responsysoracle') || sm.startsWith('estados-cuenta') || sm.startsWith('notificacion') || sm === 'outlook / email') return 'Email otros';
+  if (sm === 'google / organic') return 'Google Organic';
+  if (sm.startsWith('instagram /')) return 'Instagram Organic';
+  if (sm === '(direct) / (none)') return 'Directo';
+  if (sm === '(not set)' || sm.includes('(data not available)')) return 'Tagging roto';
+  return 'Otros';
+}
+function handleGA4Upload(text, name) {
+  const rows = parseCSV(text);
+  if (!rows.length) throw new Error('CSV vacío');
+  const header = rows[0];
+  const iDate = header.indexOf('Fecha');
+  const iSource = header.indexOf('Fuente/medio');
+  const iUsers = header.indexOf('Usuarios activos');
+  if (iDate < 0 || iSource < 0 || iUsers < 0) throw new Error('Columnas Fecha/Fuente/medio/Usuarios activos no encontradas');
+  const byDay = {};
+  for (const row of rows.slice(1)) {
+    if (row.length < 3) continue;
+    const d = parseDateGA4(row[iDate] || '');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) continue;
+    const src = row[iSource];
+    const users = parseInt(row[iUsers]) || 0;
+    if (!byDay[d]) byDay[d] = {};
+    const g = canonizeSource(src);
+    byDay[d][g] = (byDay[d][g] || 0) + users;
+  }
+  for (const day of DATA.daily) {
+    if (byDay[day.date]) {
+      for (const g of DATA.groups.all) day.ga4[g] = byDay[day.date][g] || 0;
+    }
+  }
+  for (const d in byDay) {
+    if (!DATA.daily.find(x => x.date === d)) {
+      const newRow = { date: d, ga4: {}, meta: {}, google_ads: { clean_cost: 0, dirty_cost: 0, clean_impr: 0, dirty_impr: 0, clean_clicks: 0, dirty_clicks: 0 } };
+      for (const g of DATA.groups.all) newRow.ga4[g] = byDay[d][g] || 0;
+      DATA.daily.push(newRow);
+    }
+  }
+  DATA.daily.sort((a, b) => a.date.localeCompare(b.date));
+  DATA.date_max = DATA.daily[DATA.daily.length - 1].date;
+  document.getElementById('ts-range').textContent = `${DATA.date_min} → ${DATA.date_max}` + (DATA.fecha_parcial ? ' · último día parcial' : '');
+  const _heroRange = document.getElementById('ts-range-hero'); if (_heroRange) _heroRange.textContent = `${DATA.date_min} → ${DATA.date_max}`;
+}
+function handleGoogleUpload(text, name) {
+  const rows = parseCSV(text);
+  if (!rows.length) throw new Error('CSV vacío');
+  let headerIdx = rows.findIndex(r => r[0] && r[0].startsWith('Campaña'));
+  if (headerIdx < 0) throw new Error('Header "Campaña" no encontrado');
+  const header = rows[headerIdx];
+  const iDay = header.indexOf('Día');
+  let iSegment = header.indexOf('Segmento de audiencia');
+  if (iSegment < 0) iSegment = header.indexOf('Segmento');
+  const iImpr = header.indexOf('Impr.');
+  const iCost = header.indexOf('Coste');
+  const iClicks = header.indexOf('Clics');
+  if (iDay < 0 || iSegment < 0 || iCost < 0) {
+    const missing = [];
+    if (iDay < 0) missing.push('Día');
+    if (iSegment < 0) missing.push('Segmento (de audiencia)');
+    if (iCost < 0) missing.push('Coste');
+    throw new Error('Columnas no encontradas: ' + missing.join(', ') + '. Header leído: ' + header.join(' | '));
+  }
+  const byDay = {};
+  for (const row of rows.slice(headerIdx + 1)) {
+    if (row.length < 9 || !row[iDay]) continue;
+    const day = row[iDay].trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) continue;
+    const seg = (row[iSegment] || '').toLowerCase();
+    const isClean = seg.includes('remarketing') || seg.includes('customer');
+    if (!byDay[day]) byDay[day] = { clean_cost: 0, dirty_cost: 0, clean_impr: 0, dirty_impr: 0, clean_clicks: 0, dirty_clicks: 0 };
+    const bucket = isClean ? 'clean' : 'dirty';
+    byDay[day][`${bucket}_impr`] += parseInt(parseNumES(row[iImpr])) || 0;
+    byDay[day][`${bucket}_cost`] += parseNumES(row[iCost]);
+    byDay[day][`${bucket}_clicks`] += parseInt(parseNumES(row[iClicks])) || 0;
+  }
+  for (const day of DATA.daily) {
+    if (byDay[day.date]) day.google_ads = byDay[day.date];
+  }
+  for (const d in byDay) {
+    if (!DATA.daily.find(x => x.date === d)) {
+      const newRow = { date: d, ga4: {}, meta: {}, google_ads: byDay[d] };
+      for (const g of DATA.groups.all) newRow.ga4[g] = 0;
+      DATA.daily.push(newRow);
+    }
+  }
+  DATA.daily.sort((a, b) => a.date.localeCompare(b.date));
+  DATA.date_max = DATA.daily[DATA.daily.length - 1].date;
+  document.getElementById('ts-range').textContent = `${DATA.date_min} → ${DATA.date_max}` + (DATA.fecha_parcial ? ' · último día parcial' : '');
+  const _heroRange = document.getElementById('ts-range-hero'); if (_heroRange) _heroRange.textContent = `${DATA.date_min} → ${DATA.date_max}`;
+}
+
+function downloadUpdatedHTML() {
+  // Toma el HTML actual del document, y reemplaza el JSON embebido con el DATA actual (con updates aplicados)
+  const currentHTML = document.documentElement.outerHTML;
+  // Buscar `const DATA = {...};` y reemplazar con el DATA actual
+  const newDataStr = 'const DATA = ' + JSON.stringify(DATA, null, 0) + ';';
+  const updatedHTML = '<!DOCTYPE html>\n' + currentHTML.replace(
+    /const DATA = \{[\s\S]*?\};/,
+    newDataStr
+  );
+  const blob = new Blob([updatedHTML], { type: 'text/html;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'resultados.html';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showStatus('success', '✓ HTML descargado como resultados.html.');
+}
+
+function renderTrendStrip() {
+  const strip = document.getElementById('trend-strip');
+  if (!strip) return;
+  const daily = DATA.daily.slice().sort((a, b) => a.date.localeCompare(b.date));
+  if (!daily.length) { strip.hidden = true; return; }
+  const last7 = daily.slice(-7);
+  const prev7 = daily.slice(-14, -7);
+  const sumBlock = (days) => {
+    let metaLeads = 0, googleLeads = 0, paidLeads = 0, metaSpend = 0, googleSpend = 0;
+    for (const d of days) {
+      metaLeads += d.ga4['Meta Paid'] || 0;
+      googleLeads += d.ga4['Google Paid'] || 0;
+      for (const g of DATA.groups.paid) paidLeads += d.ga4[g] || 0;
+      if (d.meta) {
+        for (const etapa of Object.values(d.meta)) {
+          for (const fmt of Object.values(etapa)) metaSpend += fmt.spend || 0;
+        }
+      }
+      googleSpend += (d.google_ads && (d.google_ads.clean_cost || 0) + (d.google_ads.dirty_cost || 0)) || 0;
+    }
+    const total = metaSpend + googleSpend;
+    return { metaLeads, googleLeads, paidLeads, totalSpend: total, cpl: paidLeads ? total / paidLeads : 0 };
+  };
+  const A = sumBlock(last7);
+  const B = sumBlock(prev7);
+  const dRaw = (cur, ref) => {
+    if (!ref) return { cls: 'flat', txt: '—' };
+    const p = ((cur - ref) / ref) * 100;
+    return { cls: Math.abs(p) < 3 ? 'flat' : (p > 0 ? 'up' : 'down'), txt: (p > 0 ? '+' : '') + p.toFixed(1) + '%' };
+  };
+  const dInv = (cur, ref) => {
+    if (!ref) return { cls: 'flat', txt: '—' };
+    const p = ((cur - ref) / ref) * 100;
+    return { cls: Math.abs(p) < 3 ? 'flat' : (p < 0 ? 'up' : 'down'), txt: (p > 0 ? '+' : '') + p.toFixed(1) + '%' };
+  };
+  const nfInt = new Intl.NumberFormat('es-EC', { maximumFractionDigits: 0 });
+  const metrics = [
+    { label: 'Registros paid', value: nfInt.format(A.paidLeads), delta: dRaw(A.paidLeads, B.paidLeads) },
+    { label: 'Registros Meta', value: nfInt.format(A.metaLeads), delta: dRaw(A.metaLeads, B.metaLeads) },
+    (DATA.sin_lectura && DATA.sin_lectura.google_registros) ? { label: 'Registros Google', value: 'sin lectura', sin: true, delta: { cls: 'flat', txt: '—' } } : { label: 'Registros Google', value: nfInt.format(A.googleLeads), delta: dRaw(A.googleLeads, B.googleLeads) },
+    { label: 'Gasto leído', value: '$' + nfInt.format(A.totalSpend), delta: dRaw(A.totalSpend, B.totalSpend) },
+    { label: 'CPA paid', value: '$' + fmt(A.cpl, 2), delta: dInv(A.cpl, B.cpl) },
+  ];
+  strip.hidden = false;
+  strip.innerHTML = '<div class="trend-label">Últimos 7 días<br>vs 7 previos</div>' +
+    metrics.map(m => `<div class="trend-metric"><span class="m-label">${m.label}</span><span class="m-value${m.sin ? ' is-sin' : ''}">${m.value}</span><span class="m-delta ${m.delta.cls}">${m.delta.txt}</span></div>`).join('');
+}
+
+// Keyboard shortcut Ctrl+Shift+D revela/oculta el boton de upload (admin only)
+window.addEventListener('keydown', (e) => {
+  if (e.ctrlKey && e.shiftKey && (e.key === 'D' || e.key === 'd')) {
+    e.preventDefault();
+    const btn = document.getElementById('btn-upload');
+    if (btn) btn.classList.toggle('visible-admin');
+  }
+});
+
+// Guardia: si el HTML descargado trae el modal con clase 'visible' embebida (bug),
+// forzarlo a cerrado al arrancar. El usuario abre el modal con el flujo del boton, no por default.
+const _mo = document.getElementById('modal-overlay');
+if (_mo) _mo.classList.remove('visible');
+
+initFilters();
+applyPreset('all');
+
+var nfInt = new Intl.NumberFormat('es-EC', {maximumFractionDigits: 0});
+var $id = function(id) { return document.getElementById(id); };
+var setTxt = function(id, v) { var e = $id(id); if (e) e.textContent = v; };
+// Tarjeta REGISTROS vs meta integral (16.000) + proyección calculada (ritmo de 7 días × días de pauta restantes)
+(function() {
+  if (!DATA.daily || !DATA.daily.length) return;
+  var META = DATA.meta_integral || 16000;
+  var total = 0;
+  DATA.daily.forEach(function(d) { for (var k in (d.ga4 || {})) total += (d.ga4[k] || 0); });
+  var proy = DATA.proyeccion || {};
+  var adic = proy.leads_adicionales || 0, dia = proy.leads_diarios || 0, dias = proy.dias_restantes || 0;
+  var pctAv = Math.round(100 * total / META), proj = total + adic, pctProj = Math.round(100 * proj / META);
+  var soloMeta = !(DATA.fuentes && DATA.fuentes.ga4);
+  setTxt('cm-soc-label', 'Registros · meta integral ' + nfInt.format(META));
+  $id('cm-soc-val').innerHTML = nfInt.format(total);
+  setTxt('cm-soc-subnote', soloMeta ? 'Solo lo leído en Meta (pixel). Propios, orgánico, Google y DV360: pendiente de carga (GA4)' : 'Todas las fuentes de GA4');
+  setTxt('cm-soc-ctx', pctAv + '% de la meta · proyección al 30-dic ' + pctProj + '% · +' + nfInt.format(adic) + ' registros (' + nfInt.format(dia) + ' por día × ' + dias + ' días)');
+  $id('cm-soc-fill').style.width = Math.min(pctAv, 100) + '%';
+  setTxt('cm-soc-conf', nfInt.format(total)); setTxt('cm-soc-meta', nfInt.format(META));
+  setTxt('cm-soc-adv', pctAv + '%'); setTxt('cm-soc-proj', nfInt.format(proj)); setTxt('cm-soc-pctclose', pctProj + '%');
+})();
+// Tarjeta SALUDO DE AUDIENCIAS Google: solo con CSV de Google Ads; sin él queda "pendiente de carga"
+(function() {
+  if (!DATA.audiencia_health || !DATA.audiencia_health.length) return;
+  var health = DATA.audiencia_health.slice().sort(function(a, b) { return a.date.localeCompare(b.date); });
+  var last7 = health.slice(-7), sum = function(k) { return last7.reduce(function(s, x) { return s + x[k]; }, 0); };
+  var clean = sum('clean_cost'), dirty = sum('dirty_cost'), cost = clean + dirty;
+  var pct7 = cost ? Math.round(100 * clean / cost) : 100, today = health[health.length - 1].pct_clean;
+  var k = function(v) { return v >= 1000 ? (v / 1000).toFixed(0) + 'K' : v; };
+  var streak = 0; for (var i = health.length - 1; i >= 0; i--) { if (health[i].pct_clean >= 90) streak++; else break; }
+  var pctEl = $id('cm-aud-pct'); pctEl.innerHTML = Math.round(today) + '<span class="suffix">%</span>';
+  pctEl.style.color = today >= 90 ? '' : (today >= 70 ? '#F88E38' : '#F66C3B');   // el estado vive en el número y en la barra
+  setTxt('cm-aud-ctx', today >= 90 ? 'Entrega dentro de la base · sin expansión de audiencia' : (today >= 70 ? 'Parte del gasto sale de la base · revisar segmentación' : 'Gran parte del gasto sale de la base · revisar Auto-Apply'));
+  $id('cm-aud-clean').style.width = pct7 + '%'; $id('cm-aud-dirty').style.width = (100 - pct7) + '%';
+  setTxt('cm-aud-clean-cost', '$' + nfInt.format(clean)); setTxt('cm-aud-dirty-cost', '$' + nfInt.format(dirty));
+  setTxt('cm-aud-clean-impr', k(sum('clean_impr'))); setTxt('cm-aud-dirty-impr', k(sum('dirty_impr')));
+  setTxt('cm-aud-today', Math.round(today) + '%'); setTxt('cm-aud-streak', streak);
+})();
+renderTrendStrip();
+(function() {
+  var cb = DATA.campaign_budget; if (!cb) return;
+  var m = function(v) { return '$' + Math.round(v).toLocaleString('es-EC'); };
+  setTxt('cm-inv-label', 'Inversión Meta · presupuesto de plataforma ' + m(cb.pres_plat_meta));
+  $id('cm-inv-pct').innerHTML = cb.pct_ejecutado + '<span class="suffix">%</span>';
+  setTxt('cm-inv-ctx', m(cb.gasto_meta) + ' gastados en Meta · bruto del flow ' + m(cb.pres_bruto_total) + ' (plataforma ' + m(cb.pres_plat_total) + ')');
+  $id('cm-inv-fill').style.width = Math.min(cb.pct_ejecutado, 100) + '%';
+  setTxt('cm-inv-exec', m(cb.gasto_meta)); setTxt('cm-inv-new', m(cb.pres_plat_meta)); setTxt('cm-inv-daily', m(cb.restante_meta));
+  setTxt('cm-inv-days', cb.dias_restantes); setTxt('cm-inv-meta', m(cb.meta_plat_dia));
+  setTxt('cm-inv-google', (DATA.fuentes && DATA.fuentes.google_ads ? 'Google ' + m(cb.gasto_google) + ' / ' + m(cb.pres_plat_google) + ' · sin lectura ' + m(cb.pres_plat_sin_lectura) : m(cb.pres_plat_sin_lectura) + ' · sin lectura'));
+  setTxt('cm-soc-window', cb.dias_restantes + ' días');
+})();
+/* ========= HEATMAP día × fuente ========= */
+(function(){
+  const rows = (DATA && DATA.daily) ? DATA.daily.filter(r => r.date >= '2026-12-08') : [];
+  if (!rows.length) return;
+
+  function metaSpend(d) {
+    let s = 0;
+    if (d.meta) for (const et of Object.values(d.meta)) for (const f of Object.values(et)) s += f.spend || 0;
+    return s;
+  }
+  function goog(d) {
+    const g = d.google_ads || {};
+    return (g.clean_cost || 0) + (g.dirty_cost || 0);
+  }
+  function owned(d) {
+    const g = d.ga4 || {};
+    return (g['Salesforce']||0) + (g['WhatsApp']||0) + (g['App Diners']||0) + (g['Email otros']||0);
+  }
+  function organic(d) {
+    const g = d.ga4 || {};
+    return (g['Google Organic']||0) + (g['Instagram Organic']||0) + (g['Directo']||0);
+  }
+
+  const SL = DATA.sin_lectura || {};
+  const SOURCES = [
+    {key:'meta', name:'Meta Paid', rgb:'230,118,0', leads:d=>(d.ga4||{})['Meta Paid']||0, spend:metaSpend, hasCPL:true},
+    {key:'goog', name:'Google Paid', rgb:'255,197,138', leads:d=>(d.ga4||{})['Google Paid']||0, spend:goog, hasCPL:true, sin:!!SL.google, sinLeads:!!SL.google_registros},
+    {key:'dv', name:'DV360', rgb:'245,243,242', leads:d=>(d.ga4||{})['DV360 Paid']||0, spend:null, hasCPL:false, sin:true},
+    {key:'own', name:'Propios', rgb:'156,144,135', leads:owned, spend:null, hasCPL:false, sin:!!SL.propios},
+    {key:'org', name:'Orgánico', rgb:'123,111,102', leads:organic, spend:null, hasCPL:false, sin:!!SL.organico}
+  ];
+  const MONTHS_ES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  let mode = 'leads';
+
+  const fmtDate = iso => { const [y,m,d] = iso.split('-'); return `${parseInt(d,10)} ${MONTHS_ES[parseInt(m,10)-1]}`; };
+  const fmtUSD = n => (n==null||isNaN(n)) ? '—' : '$' + n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+
+  // Months strip
+  const monthsEl = document.getElementById('hm-months');
+  const groups = [];
+  let cur = null;
+  rows.forEach(r => { const [y,m] = r.date.split('-'); const k = `${y}-${m}`; if (!cur||cur.k!==k){cur={k,label:MONTHS_ES[parseInt(m,10)-1],count:1};groups.push(cur);} else cur.count++; });
+  monthsEl.innerHTML = '<div></div><div style="display:grid;gap:2px;grid-template-columns:' + groups.map(g=>g.count+'fr').join(' ') + '">' + groups.map(g=>`<div class="hm-month">${g.label}.</div>`).join('') + '</div>';
+
+  // Build grid
+  const grid = document.getElementById('hm-grid');
+  SOURCES.forEach(src => {
+    const label = document.createElement('div');
+    label.className = 'hm-row-label';
+    label.innerHTML = `<div class="name">${src.name.toUpperCase()}</div><div class="total" id="hm-tot-${src.key}"></div>`;
+    grid.appendChild(label);
+    if (src.sin) { const b = document.createElement('div'); b.className = 'hm-sin'; b.textContent = 'Sin lectura · pendiente de carga'; grid.appendChild(b); return; }
+    const cells = document.createElement('div');
+    cells.className = 'hm-cells';
+    rows.forEach((r,i) => {
+      const c = document.createElement('div');
+      c.className = 'hm-cell';
+      c.dataset.i = i;
+      c.dataset.src = src.key;
+      cells.appendChild(c);
+    });
+    grid.appendChild(cells);
+  });
+
+  function metric(r, src) {
+    if (mode==='leads') return src.leads(r);
+    if (mode==='spend') return src.spend ? src.spend(r) : null;
+    if (mode==='cpl') {
+      if (!src.spend) return null;
+      const l = src.leads(r), s = src.spend(r);
+      if (!l || !s) return null;
+      return s/l;
+    }
+  }
+  function total(src) {
+    if (mode==='leads') return rows.reduce((a,r)=>a+src.leads(r), 0);
+    if (mode==='spend') return src.spend ? rows.reduce((a,r)=>a+src.spend(r), 0) : null;
+    if (mode==='cpl') {
+      if (!src.spend) return null;
+      const l = rows.reduce((a,r)=>a+src.leads(r), 0);
+      const s = rows.reduce((a,r)=>a+src.spend(r), 0);
+      return l>0 ? s/l : null;
+    }
+  }
+
+  function paint() {
+    SOURCES.forEach(src => {
+      // Owned & Organic: siempre pintan leads (ignoran el toggle)
+      const effectiveMode = src.hasCPL ? mode : 'leads';
+      const localMetric = r => {
+        if (src.sinLeads && effectiveMode !== 'spend') return null;
+        if (effectiveMode==='leads') return src.leads(r);
+        if (effectiveMode==='spend') return src.spend ? src.spend(r) : null;
+        if (effectiveMode==='cpl') {
+          if (!src.spend) return null;
+          const l = src.leads(r), s = src.spend(r);
+          if (!l || !s) return null;
+          return s/l;
+        }
+      };
+      const vals = rows.map(r => localMetric(r)).filter(v => v!=null && v>0);
+      let max = Math.max(...vals, 1);
+      if (effectiveMode==='cpl' && vals.length>3) {
+        const sorted = [...vals].sort((a,b)=>a-b);
+        max = sorted[Math.floor(sorted.length*0.9)] || max;
+      }
+      document.querySelectorAll(`.hm-cell[data-src="${src.key}"]`).forEach(cell => {
+        const i = +cell.dataset.i;
+        const v = localMetric(rows[i]);
+        cell.classList.remove('empty');
+        if (v==null || v===0) { cell.style.background = 'var(--surface-2,rgba(255,255,255,0.045))'; cell.classList.add('empty'); return; }
+        const norm = Math.min(v/max, 1);
+        const alpha = 0.15 + norm*0.85;
+        cell.style.background = `rgba(${src.rgb},${alpha})`;
+      });
+      const totEl = document.getElementById('hm-tot-'+src.key);
+      if (totEl) {
+        // Total siempre en modo activo si aplica, si no leads
+        const displayMode = src.hasCPL ? mode : 'leads';
+        let t;
+        if (displayMode==='leads') t = rows.reduce((a,r)=>a+src.leads(r), 0);
+        else if (displayMode==='spend') t = src.spend ? rows.reduce((a,r)=>a+src.spend(r), 0) : null;
+        else if (displayMode==='cpl') {
+          if (!src.spend) t = null;
+          else { const l = rows.reduce((a,r)=>a+src.leads(r), 0); const s = rows.reduce((a,r)=>a+src.spend(r), 0); t = l>0 ? s/l : null; }
+        }
+        if (src.sin || src.sinLeads) totEl.textContent = 'sin lectura';
+        else if (t==null) totEl.textContent = '';
+        else if (displayMode==='leads') totEl.textContent = t.toLocaleString() + ' registros';
+        else if (displayMode==='spend') totEl.textContent = fmtUSD(t) + ' total';
+        else if (displayMode==='cpl') totEl.textContent = 'CPA avg ' + fmtUSD(t);
+      }
+    });
+    const modeLabel = document.getElementById('hm-mode-label');
+    const scale = document.getElementById('hm-scale');
+    if (mode==='leads') {
+      modeLabel.textContent = 'Registros por día';
+      scale.innerHTML = [0.15,0.4,0.65,0.85,1].map(a=>`<span style="width:12px;height:12px;border-radius:2px;background:rgba(230,118,0,${a})"></span>`).join('');
+    } else if (mode==='spend') {
+      modeLabel.textContent = 'Gasto por día';
+      scale.innerHTML = [0.15,0.4,0.65,0.85,1].map(a=>`<span style="width:12px;height:12px;border-radius:2px;background:rgba(230,118,0,${a})"></span>`).join('');
+    } else {
+      modeLabel.textContent = 'CPA por día · menor a mayor costo';
+      scale.innerHTML = [0.15,0.4,0.65,0.85,1].map(a=>`<span style="width:12px;height:12px;border-radius:2px;background:rgba(230,118,0,${a})"></span>`).join('');
+    }
+  }
+
+  const tip = document.getElementById('hm-tip');
+  document.querySelectorAll('.hm-cell').forEach(cell => {
+    cell.addEventListener('mouseenter', () => {
+      const i = +cell.dataset.i;
+      const src = SOURCES.find(s => s.key === cell.dataset.src);
+      const r = rows[i];
+      if (src.sin) { tip.innerHTML = `<div class="date">${fmtDate(r.date)}</div><div class="src" style="color:rgb(${src.rgb})">■ ${src.name}</div><div class="r"><span class="k">Sin lectura</span></div>`; tip.classList.add('visible'); const rc = cell.getBoundingClientRect(); tip.style.left = Math.min(window.innerWidth-260, Math.max(10, rc.left + rc.width/2 - 120)) + 'px'; tip.style.top = Math.max(10, rc.top - tip.offsetHeight - 8) + 'px'; return; }
+      if (src.sinLeads && mode !== 'spend') { tip.innerHTML = `<div class="date">${fmtDate(r.date)}</div><div class="src" style="color:rgb(${src.rgb})">■ ${src.name}</div><div class="r"><span class="k">Registros sin lectura · requieren GA4</span></div>`; tip.classList.add('visible'); const rc = cell.getBoundingClientRect(); tip.style.left = Math.min(window.innerWidth-320, Math.max(10, rc.left + rc.width/2 - 150)) + 'px'; tip.style.top = Math.max(10, rc.top - tip.offsetHeight - 8) + 'px'; return; }
+      const leads = src.leads(r);
+      const spend = src.spend ? src.spend(r) : null;
+      const cpl = (spend!=null && leads>0 && spend>0) ? spend/leads : null;
+      const primary = mode==='leads' ? leads : (mode==='cpl' ? cpl : spend);
+      const lbl = mode==='leads' ? 'Registros' : (mode==='cpl' ? 'CPA' : 'Gasto');
+      tip.innerHTML = `
+        <div class="date">${fmtDate(r.date)}</div>
+        <div class="src" style="color:rgb(${src.rgb})">■ ${src.name}</div>
+        <div class="r"><span class="k">${lbl}</span><span class="v">${primary==null?'—':(mode==='leads'?primary.toLocaleString():fmtUSD(primary))}</span></div>
+        ${mode!=='leads'&&leads>0?`<div class="r"><span class="k">Registros</span><span class="v mono">${leads.toLocaleString()}</span></div>`:''}
+        ${mode!=='spend'&&spend!=null&&spend>0?`<div class="r"><span class="k">Gasto</span><span class="v mono">${fmtUSD(spend)}</span></div>`:''}
+        ${mode!=='cpl'&&cpl!=null?`<div class="r"><span class="k">CPA</span><span class="v mono">${fmtUSD(cpl)}</span></div>`:''}
+      `;
+      tip.classList.add('visible');
+      const rect = cell.getBoundingClientRect();
+      tip.style.left = Math.min(window.innerWidth-260, Math.max(10, rect.left + rect.width/2 - 120)) + 'px';
+      tip.style.top = Math.max(10, rect.top - tip.offsetHeight - 8) + 'px';
+    });
+    cell.addEventListener('mouseleave', () => tip.classList.remove('visible'));
+  });
+
+  document.querySelectorAll('#hm-toggle .hm-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#hm-toggle .hm-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
+      btn.classList.add('active'); btn.setAttribute('aria-pressed', 'true');
+      mode = btn.dataset.hmMode;
+      paint();
+    });
+  });
+
+  paint();
+})();
+</script>
+
+
+
+</html>
