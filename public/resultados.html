@@ -339,7 +339,8 @@
   .tile-progress-wrap { margin: 8px 0 10px; }
   .tile-progress-bar { width: 100%; height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; }
   .tile-progress-fill { height: 100%; border-radius: 3px; transition: width 0.4s ease; }
-  #campaign-metrics-grid { grid-template-columns: repeat(3, 1fr); }
+  #campaign-metrics-grid { grid-template-columns: repeat(2, 1fr); max-width: calc((100% - 28px) * 2 / 3 + 14px); margin-inline: auto; }
+  @media (max-width: 1100px) { #campaign-metrics-grid { max-width: none; } }
   @media (max-width: 1100px) { #campaign-metrics-grid { grid-template-columns: repeat(2, 1fr); } } @media (max-width: 780px) { #campaign-metrics-grid { grid-template-columns: 1fr; } }
   .hero-tile.campaign-inversion { border-top: 2px solid #E67600; }
   .hero-tile.campaign-socios { border-top: 2px solid #F88E38; }
@@ -464,21 +465,6 @@
         <div class="kpi-mini"><div class="k">Proyección</div><div class="v" id="cm-soc-proj">—</div></div>
         <div class="kpi-mini"><div class="k">% cierre</div><div class="v" id="cm-soc-pctclose">—</div></div>
         <div class="kpi-mini"><div class="k">Ventana</div><div class="v" id="cm-soc-window">—</div></div>
-      </div>
-    </div>
-    <div class="hero-tile audiencia-google">
-      <div class="tile-label">Salud audiencias Google · últimos 7 días</div>
-      <div class="tile-hero-value" id="cm-aud-pct">—</div>
-      <div class="tile-context" id="cm-aud-ctx">Pendiente de carga: export de Google Ads por segmento de audiencia (CSV)</div>
-      <div class="audiencia-stack"><div class="aud-clean" id="cm-aud-clean" style="width:0%"></div><div class="aud-dirty" id="cm-aud-dirty" style="width:0%"></div></div>
-      <div class="aud-status" id="cm-aud-status">Mide qué parte del gasto de Demand Gen cae dentro de la base (Customer Match y remarketing)</div>
-      <div class="tile-kpis">
-        <div class="kpi-mini"><div class="k">Base 7d</div><div class="v" id="cm-aud-clean-cost">—</div></div>
-        <div class="kpi-mini"><div class="k">Fuera 7d</div><div class="v" id="cm-aud-dirty-cost">—</div></div>
-        <div class="kpi-mini"><div class="k">Impr base</div><div class="v" id="cm-aud-clean-impr">—</div></div>
-        <div class="kpi-mini"><div class="k">Impr fuera</div><div class="v" id="cm-aud-dirty-impr">—</div></div>
-        <div class="kpi-mini"><div class="k">Hoy % base</div><div class="v" id="cm-aud-today">—</div></div>
-        <div class="kpi-mini"><div class="k">Días en base</div><div class="v" id="cm-aud-streak">—</div></div>
       </div>
     </div>
   </div>
@@ -1517,7 +1503,7 @@ var setTxt = function(id, v) { var e = $id(id); if (e) e.textContent = v; };
 })();
 // Tarjeta SALUDO DE AUDIENCIAS Google: solo con CSV de Google Ads; sin él queda "pendiente de carga"
 (function() {
-  if (!DATA.audiencia_health || !DATA.audiencia_health.length) return;
+  if (!$id('cm-aud-pct') || !DATA.audiencia_health || !DATA.audiencia_health.length) return;   // tarjeta omitida
   var health = DATA.audiencia_health.slice().sort(function(a, b) { return a.date.localeCompare(b.date); });
   var last7 = health.slice(-7), sum = function(k) { return last7.reduce(function(s, x) { return s + x[k]; }, 0); };
   var clean = sum('clean_cost'), dirty = sum('dirty_cost'), cost = clean + dirty;
