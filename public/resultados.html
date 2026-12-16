@@ -339,8 +339,7 @@
   .tile-progress-wrap { margin: 8px 0 10px; }
   .tile-progress-bar { width: 100%; height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; }
   .tile-progress-fill { height: 100%; border-radius: 3px; transition: width 0.4s ease; }
-  #campaign-metrics-grid { grid-template-columns: repeat(2, 1fr); max-width: calc((100% - 28px) * 2 / 3 + 14px); margin-inline: auto; }
-  @media (max-width: 1100px) { #campaign-metrics-grid { max-width: none; } }
+  #campaign-metrics-grid { grid-template-columns: repeat(3, 1fr); }
   @media (max-width: 1100px) { #campaign-metrics-grid { grid-template-columns: repeat(2, 1fr); } } @media (max-width: 780px) { #campaign-metrics-grid { grid-template-columns: 1fr; } }
   .hero-tile.campaign-inversion { border-top: 2px solid #E67600; }
   .hero-tile.campaign-socios { border-top: 2px solid #F88E38; }
@@ -466,6 +465,13 @@
         <div class="kpi-mini"><div class="k">% cierre</div><div class="v" id="cm-soc-pctclose">—</div></div>
         <div class="kpi-mini"><div class="k">Ventana</div><div class="v" id="cm-soc-window">—</div></div>
       </div>
+    </div>
+    <div class="hero-tile campaign-alcance" style="border-top:2px solid #FFC58A">
+      <div class="tile-label">Alcance multimedios</div>
+      <div class="tile-hero-value" id="cm-alcance-val">42,63<span class="suffix">%</span></div>
+      <div class="tile-context">Alcance reportado de la campaña</div>
+      <div class="tile-progress-wrap"><div class="tile-progress-bar"><div class="tile-progress-fill" style="width:42.63%;background:#FFC58A"></div></div></div>
+      <div class="tile-subnote" style="font-size:11px;color:var(--ink-3)">Dato general · no varía con los filtros</div>
     </div>
   </div>
 </section>
