@@ -46,7 +46,10 @@
   .trend-strip .trend-metric .m-value.is-sin{color:var(--ink-3);font-weight:500;font-size:13px}
   .curve-dv{stroke:var(--c-other-paid);stroke-dasharray:5 4}
   @media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
-  .hero-iso{width:52px;height:52px;border-radius:50%;flex-shrink:0;position:relative;z-index:1;background:radial-gradient(circle at 34% 30%,#FFB27A 0,#FF6000 55%,#C24400 100%);box-shadow:0 0 18px rgba(255,96,0,.45)}
+  .hero-banner.globo{height:320px;padding:32px 36px;align-items:flex-end;background:#0B0907}
+  .hero-banner.globo::before{background:radial-gradient(circle at 50% 50%,rgba(230,118,0,.16) 0%,transparent 55%)}
+  .hero-banner.globo canvas{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 5px rgba(230,118,0,.35))}
+  @media (max-width: 1100px){.hero-banner.globo{height:420px;padding:24px 22px;flex-direction:column;align-items:flex-start;justify-content:space-between}.hero-banner.globo .hero-meta-strip{align-items:flex-start}}
   .hero-h1{font-family:'Anton',sans-serif;font-weight:400;font-size:40px;letter-spacing:0.05em;line-height:1;color:var(--ink);margin-bottom:6px}
   .hero-banner {
     background: linear-gradient(135deg, #0A0807 0%, #17100C 55%, #2A1408 100%);
@@ -372,8 +375,8 @@
 <button class="ib" title="Próximamente" aria-label="Ajustes, próximamente" aria-disabled="true"><svg><use href="#i-set"/></svg></button>
 </aside>
 
-<div class="hero-banner">
-  <div class="hero-iso" role="img" aria-label="Discover"></div>
+<div class="hero-banner globo" id="hero">
+  <canvas id="emblem" aria-hidden="true"></canvas>
   <div class="hero-title-block">
     <h1 class="hero-h1">NAVIBACK</h1>
     <div class="hero-sub">Resultados · Discover Ecuador</div>
@@ -1727,4 +1730,44 @@ renderTrendStrip();
 
 
 
+<script>
+(()=>{
+const $=id=>document.getElementById(id);let vis=true;
+function emblemPoints(){
+ /* iso Discover: esfera (la "O" de Discover) como nube de puntos sobre una esfera de Fibonacci + núcleo tenue */
+ const pts=[],n=760,ga=Math.PI*(3-Math.sqrt(5));
+ for(let i=0;i<n;i++){const y=1-2*(i+.5)/n,r=Math.sqrt(1-y*y),t=ga*i;pts.push([r*Math.cos(t),y,r*Math.sin(t),1])}
+ for(let i=0;i<160;i++){const u=Math.random()*2-1,t=Math.random()*2*Math.PI,k=.55*Math.cbrt(Math.random()),r=Math.sqrt(1-u*u);pts.push([k*r*Math.cos(t),k*u,k*r*Math.sin(t),.45])}
+ return pts;
+}
+const cv=$('emblem'),c2=cv.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const GL='ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ0123456789',rg=()=>GL[Math.random()*GL.length|0];
+const EP=emblemPoints().map(p=>({x:p[0],y:p[1],z:p[2],f:p[3],g:rg(),c:Math.random()<.5})),N=EP.length,SX=new Float32Array(N),SY=new Float32Array(N),SZ=new Float32Array(N),order=Array.from({length:N},(_,i)=>i);
+let W=0,H=0,theta=reduce?.6:0,last=0,cols=[];
+function size(){
+ const r=cv.getBoundingClientRect(),dpr=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;c2.setTransform(dpr,0,0,dpr,0,0);
+ cols=Array.from({length:Math.floor(W/14)},()=>({y:Math.random()*H,v:40+Math.random()*70}));
+ draw(0);
+}
+function draw(dt_){
+ c2.clearRect(0,0,W,H);c2.textAlign='center';c2.textBaseline='middle';
+ if(!reduce){
+  c2.font='11px monospace';c2.fillStyle='#F88E38';
+  cols.forEach((c,i)=>{c.y+=c.v*dt_;if(c.y-170>H){c.y=-Math.random()*80;c.v=40+Math.random()*70}
+   for(let k=0;k<12;k++){c2.globalAlpha=k?.09*(1-k/13):.10;c2.fillText(rg(),i*14+7,c.y-k*14)}});
+ }
+ const mob=innerWidth<=1100,cx=W/2,cy=mob?H*.52:H/2,R=mob?Math.min(W*.34,115):H*.4,ct=Math.cos(theta),sn=Math.sin(theta),cp=Math.cos(.25),sp=Math.sin(.25);
+ c2.font='10px monospace';
+ for(let i=0;i<N;i++){const p=EP[i],x1=p.x*ct+p.z*sn,z1=-p.x*sn+p.z*ct,y2=p.y*cp-z1*sp,z2=p.y*sp+z1*cp,k=3/(3-z2);SX[i]=cx+x1*R*k;SY[i]=cy+y2*R*k;SZ[i]=z2}
+ order.sort((p,q)=>SZ[p]-SZ[q]);
+ for(let j=0;j<N;j++){const i=order[j],p=EP[i];if(!reduce&&Math.random()<.05)p.g=rg();
+  c2.globalAlpha=Math.max(0,Math.min(1,(.12+.88*(SZ[i]+1.2)/2.4)*p.f));c2.fillStyle=p.c?'#FF8A3D':'#FF6000';c2.fillText(p.g,SX[i],SY[i])}
+ c2.globalAlpha=1;
+}
+function loop(t){const d=Math.min(.1,(t-last)/1000);last=t;if(vis&&!document.hidden){theta+=d*.25;draw(d)}requestAnimationFrame(loop)}
+new ResizeObserver(size).observe($('hero'));
+new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting}).observe($('hero'));
+if(!reduce)requestAnimationFrame(t=>{last=t;loop(t)});
+})();
+</script>
 </html>
